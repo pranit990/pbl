@@ -23,13 +23,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const palette =
       variant === 'info'
-        ? 'border-2 border-black bg-[#FB923C] text-black shadow-[4px_4px_0px_#000]'
-        : 'border-2 border-black bg-[#FDE047] text-black shadow-[4px_4px_0px_#000]';
+        ? 'border border-[#BAE6FD] bg-[#F0F9FF] text-[#0284C7] shadow-lg'
+        : 'border border-[#38BDF8] bg-white text-[#0F172A] shadow-lg';
 
     const iconName = variant === 'info' ? 'log-out' : 'check-circle-2';
 
     const toast = document.createElement('div');
-    toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-extrabold transition-all duration-300 translate-x-6 opacity-0 ${palette}`;
+    toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300 translate-x-6 opacity-0 ${palette}`;
     toast.innerHTML = `<i data-lucide="${iconName}" class="h-4 w-4 shrink-0"></i><span>${message}</span>`;
 
     toastContainer.appendChild(toast);
@@ -161,20 +161,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const themeClasses = {
     emerald: {
-      badge: 'border-2 border-black bg-[#FDE047] text-black',
-      dot: 'bg-black',
+      badge: 'border border-[#BAE6FD] bg-[#ECFEFF] text-[#0284C7]',
+      dot: 'bg-[#06B6D4]',
     },
     teal: {
-      badge: 'border-2 border-black bg-[#67E8F9] text-black',
-      dot: 'bg-black',
+      badge: 'border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]',
+      dot: 'bg-[#0284C7]',
     },
     indigo: {
-      badge: 'border-2 border-black bg-[#FB923C] text-black',
-      dot: 'bg-black',
+      badge: 'border border-[#BAE6FD] bg-[#F0F9FF] text-[#0369A1]',
+      dot: 'bg-[#38BDF8]',
     },
     purple: {
-      badge: 'border-2 border-black bg-[#BAE6FD] text-black',
-      dot: 'bg-black',
+      badge: 'border border-[#BAE6FD] bg-white text-[#0F172A]',
+      dot: 'bg-[#0EA5E9]',
     },
   };
 
@@ -215,23 +215,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  function renderSorterResult(queryText) {
+  function renderSorterResult(queryText, customDisplayName) {
     const result = classifyWaste(queryText);
     if (!result) return;
 
     const palette = themeClasses[result.theme] || themeClasses.indigo;
 
-    if (resultItemName) resultItemName.textContent = result.displayName;
+    if (resultItemName) resultItemName.textContent = customDisplayName || result.displayName;
     if (resultBinLabel) resultBinLabel.textContent = result.bin;
     if (resultBinBadge) {
-      resultBinBadge.className = `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${palette.badge}`;
+      resultBinBadge.className = `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${palette.badge}`;
     }
     if (resultBinDot) {
       resultBinDot.className = `h-2 w-2 rounded-full ${palette.dot}`;
     }
     if (resultRoute) resultRoute.textContent = result.route;
     if (resultTip) {
-      resultTip.innerHTML = `<strong class="text-black">Prep tip:</strong> ${result.tip}`;
+      resultTip.innerHTML = `<strong class="text-[#0F172A]">Prep tip:</strong> ${result.tip}`;
     }
   }
 
@@ -243,13 +243,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   sorterChips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const item = chip.getAttribute('data-item') || chip.textContent.trim();
-      if (sorterInput) sorterInput.value = item;
+      const itemKey = chip.getAttribute('data-item') || chip.textContent.trim();
+      const displayLabel = chip.textContent.trim();
+      if (sorterInput) sorterInput.value = displayLabel;
 
-      sorterChips.forEach((c) => c.classList.remove('ring-2', 'ring-black', 'ring-offset-1'));
-      chip.classList.add('ring-2', 'ring-black', 'ring-offset-1');
+      sorterChips.forEach((c) => c.classList.remove('border-[#06B6D4]', 'bg-[#ECFEFF]', 'text-[#0284C7]'));
+      chip.classList.add('border-[#06B6D4]', 'bg-[#ECFEFF]', 'text-[#0284C7]');
 
-      renderSorterResult(item);
+      renderSorterResult(itemKey, displayLabel);
     });
   });
 
@@ -369,12 +370,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tabSignIn && tabSignUp) {
       tabSignIn.className = isSignIn
-        ? 'rounded-lg border-2 border-black bg-[#22D3EE] px-3 py-2 text-xs font-extrabold text-black transition-all'
-        : 'rounded-lg border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-700 transition-all hover:text-black';
+        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
+        : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
 
       tabSignUp.className = !isSignIn
-        ? 'rounded-lg border-2 border-black bg-[#FDE047] px-3 py-2 text-xs font-extrabold text-black transition-all'
-        : 'rounded-lg border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-700 transition-all hover:text-black';
+        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
+        : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
     }
   }
 

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Building2, Menu, Plus, RotateCcw } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 import { NAV_ITEMS } from './Sidebar';
 
 export default function Header({
@@ -14,6 +16,7 @@ export default function Header({
   unreadCount,
   onMarkNotificationsRead,
 }) {
+  const { t } = useLanguage();
   const [notifOpen, setNotifOpen] = useState(false);
   const notifRef = useRef(null);
 
@@ -42,7 +45,7 @@ export default function Header({
   };
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b-[2.5px] border-black bg-[#ECFEFF]/95 px-4 py-3 backdrop-blur-md sm:px-6">
+    <header className="no-print sticky top-0 z-30 border-b border-[#E0F2FE] bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
         {/* Left: Mobile Menu + Title & Date */}
         <div className="flex items-center gap-3">
@@ -50,33 +53,28 @@ export default function Header({
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open menu"
-            className="pop-btn rounded-xl bg-[#FDE047] p-2 lg:hidden"
+            className="rounded-xl border border-[#BAE6FD] bg-white p-2 text-[#0284C7] hover:bg-[#F0F9FF] lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="font-display text-lg font-extrabold tracking-tight text-black sm:text-xl">
-                {currentNav.label}
-              </h1>
-              <span className="hidden rounded-full border-2 border-black bg-[#FEF08A] px-2.5 py-0.5 text-[11px] font-extrabold text-black sm:inline-block">
-                {currentNav.subtitle}
-              </span>
-            </div>
-            <p className="text-xs font-bold text-slate-700">{todayFormatted}</p>
+            <h1 className="font-display text-lg font-bold tracking-tight text-[#0F172A] sm:text-xl">
+              {t(currentNav.labelKey)}
+            </h1>
+            <p className="text-xs text-[#475569]">{todayFormatted}</p>
           </div>
         </div>
 
-        {/* Right: Facility Switcher + Actions */}
+        {/* Right: Facility Switcher + Language + Log Waste + Notifications + Reset */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Facility Switcher Dropdown */}
+          {/* Facility Switcher */}
           <div className="relative flex items-center">
-            <Building2 className="pointer-events-none absolute left-3 h-4 w-4 text-black" />
+            <Building2 className="pointer-events-none absolute left-3 h-4 w-4 text-[#0284C7]" />
             <select
               aria-label="Switch Facility"
               value={facilityId}
               onChange={(e) => onSelectFacility(e.target.value)}
-              className="rounded-xl border-2 border-black bg-white py-2 pl-9 pr-8 text-xs font-extrabold text-black shadow-pop-sm focus:bg-[#FEF9C3] focus:outline-none sm:text-sm"
+              className="rounded-xl border border-[#BAE6FD] bg-white py-2 pl-9 pr-8 text-xs font-semibold text-[#0F172A] transition hover:border-[#38BDF8] focus:border-[#06B6D4] focus:outline-none sm:text-sm"
             >
               {Object.values(facilities).map((fac) => (
                 <option key={fac.id} value={fac.id}>
@@ -86,14 +84,17 @@ export default function Header({
             </select>
           </div>
 
-          {/* Primary CTA: + Log Today's Waste */}
+          {/* Multilingual Switcher */}
+          <LanguageSwitcher compact />
+
+          {/* Primary CTA: + Log Waste */}
           <button
             type="button"
             onClick={onOpenLogModal}
-            className="pop-btn bg-[#FB923C] px-3.5 py-2 text-xs sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#06B6D4] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0EA5E9] sm:text-sm"
           >
             <Plus className="h-4 w-4" />
-            <span>Log Today&apos;s Waste</span>
+            <span>{t('dash.logWasteBtn')}</span>
           </button>
 
           {/* Notification Bell */}
@@ -101,40 +102,38 @@ export default function Header({
             <button
               type="button"
               onClick={toggleNotifs}
-              aria-label="Notifications"
-              className="pop-btn relative bg-white p-2"
+              aria-label={t('dash.notifications')}
+              className="relative rounded-xl border border-[#BAE6FD] bg-white p-2 text-[#475569] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0F172A]"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-black bg-[#FB923C] text-[10px] font-extrabold text-black">
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#06B6D4] text-[10px] font-bold text-white">
                   {unreadCount}
                 </span>
               )}
             </button>
 
             {notifOpen && (
-              <div className="pop-card absolute right-0 top-12 z-50 w-80 bg-white p-3">
-                <div className="flex items-center justify-between border-b-2 border-black pb-2">
-                  <span className="font-display text-xs font-extrabold uppercase tracking-wider text-black">
-                    Live Activity Feed
+              <div className="absolute right-0 top-12 z-50 w-80 rounded-2xl border border-[#BAE6FD] bg-white p-3 shadow-lg">
+                <div className="flex items-center justify-between border-b border-[#E0F2FE] pb-2">
+                  <span className="font-display text-xs font-bold text-[#0F172A]">
+                    {t('dash.notifications')}
                   </span>
-                  <span className="rounded-full border border-black bg-[#67E8F9] px-2 py-0.5 text-[10px] font-extrabold">
-                    Real-Time
+                  <span className="rounded-full bg-[#ECFEFF] px-2 py-0.5 text-[10px] font-semibold text-[#0284C7]">
+                    Live
                   </span>
                 </div>
                 <div className="mt-2 max-h-64 space-y-2 overflow-y-auto">
                   {notifications.length === 0 ? (
-                    <p className="py-4 text-center text-xs font-semibold text-slate-500">
-                      No recent events yet.
-                    </p>
+                    <p className="py-4 text-center text-xs text-[#475569]">No recent events.</p>
                   ) : (
                     notifications.slice(0, 8).map((n) => (
                       <div
                         key={n.id}
-                        className="rounded-xl border border-black bg-[#F0FDFA] p-2.5 text-xs"
+                        className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-2.5 text-xs"
                       >
-                        <p className="font-bold text-black">{n.text}</p>
-                        <p className="mt-0.5 text-[10px] font-semibold text-slate-600">{n.time}</p>
+                        <p className="font-medium text-[#0F172A]">{n.text}</p>
+                        <p className="mt-0.5 text-[10px] text-[#475569]">{n.time}</p>
                       </div>
                     ))
                   )}
@@ -147,11 +146,11 @@ export default function Header({
           <button
             type="button"
             onClick={onResetDemo}
-            title="Reset Demo Data"
-            className="pop-btn bg-[#E0F2FE] px-3 py-2 text-xs"
+            title={t('dash.resetDemo')}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0F172A]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Reset Demo</span>
+            <span className="hidden sm:inline">{t('dash.resetDemo')}</span>
           </button>
         </div>
       </div>

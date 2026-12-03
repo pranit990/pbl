@@ -533,14 +533,7 @@ export default function App() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
             >
-              {activeTab === 'overview' && (
-                <OverviewModule
-                  metrics={metrics}
-                  facility={currentFacility}
-                  onNavigateTab={setActiveTab}
-                  pendingRdfPoolKg={pendingRdfPoolKg}
-                />
-              )}
+              {activeTab === 'overview' && <OverviewModule metrics={metrics} />}
               {activeTab === 'segregation' && (
                 <SegregationLogModule
                   logs={currentFacility.logs}
@@ -626,16 +619,18 @@ export default function App() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 40 }}
               transition={{ duration: 0.2 }}
-              className={`pointer-events-auto flex items-center gap-2.5 rounded-xl border-2 border-black px-4 py-3 text-xs font-extrabold text-black shadow-pop ${
-                t.tone === 'info' ? 'bg-[#67E8F9]' : 'bg-[#FDE047]'
+              className={`pointer-events-auto flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold text-[#0F172A] shadow-lg ${
+                t.tone === 'info'
+                  ? 'border-[#BAE6FD] bg-[#F0F9FF]'
+                  : 'border-[#38BDF8] bg-white'
               }`}
             >
               {t.tone === 'info' ? (
-                <Info className="h-4 w-4 shrink-0" />
+                <Info className="h-4 w-4 shrink-0 text-[#0284C7]" />
               ) : t.message.includes('Reset') ? (
-                <RotateCcw className="h-4 w-4 shrink-0" />
+                <RotateCcw className="h-4 w-4 shrink-0 text-[#0284C7]" />
               ) : (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#065F46]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#06B6D4]" />
               )}
               <span>{t.message}</span>
             </motion.div>

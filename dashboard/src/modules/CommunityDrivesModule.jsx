@@ -38,10 +38,8 @@ export default function CommunityDrivesModule({
     return d.toISOString().slice(0, 10);
   });
 
-  // Compost quick log
   const [compostKg, setCompostKg] = useState('18');
 
-  // New Swap / Repair / Donate post
   const [showPostForm, setShowPostForm] = useState(false);
   const [postTag, setPostTag] = useState('Repair & Donate');
   const [postTitle, setPostTitle] = useState('');
@@ -87,7 +85,7 @@ export default function CommunityDrivesModule({
       schedule: postSchedule.trim() || 'Upcoming Weekend',
       details:
         postDetails.trim() ||
-        'Drop usable items at the clubhouse desk for repair, neighbor swap, or staff donation.',
+        'Drop usable items at the clubhouse desk for repair, neighbor swap, or donation.',
     });
     setPostTitle('');
     setPostDetails('');
@@ -98,29 +96,27 @@ export default function CommunityDrivesModule({
 
   return (
     <div className="space-y-6">
-      {/* 1. Local Kabadiwala & Authorized E-Waste Booking + Society On-Site Composting */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left 7 Cols: Kabadiwala & E-Waste Booking */}
-        <div className="pop-card bg-white p-5 sm:p-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-4">
+        {/* Local Kabadiwala & E-Waste Booking */}
+        <div className="pop-card p-6 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0F2FE] pb-4">
             <div>
-              <h2 className="font-display text-lg font-extrabold text-black">
-                Local Kabadiwala &amp; Authorized E-Waste Hub
+              <h2 className="font-display text-lg font-bold text-[#0F172A]">
+                Local Kabadiwala &amp; NCR E-Waste Hub
               </h2>
-              <p className="text-xs font-semibold text-slate-600">
-                Delhi NCR &amp; Ghaziabad doorstep scrap &amp; toxic e-waste pickups
+              <p className="text-xs text-[#475569]">
+                Delhi NCR &amp; Ghaziabad doorstep scrap and licensed e-waste pickups
               </p>
             </div>
 
-            {/* Mode Toggle */}
-            <div className="flex rounded-xl border-2 border-black bg-[#ECFEFF] p-1">
+            <div className="flex rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] p-1">
               <button
                 type="button"
                 onClick={() => handleModeSwitch('kabadiwala')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   bookingMode === 'kabadiwala'
-                    ? 'border border-black bg-[#FDE047] text-black shadow-pop-sm'
-                    : 'text-slate-700'
+                    ? 'bg-[#06B6D4] text-white'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 <Recycle className="h-3.5 w-3.5" />
@@ -129,10 +125,10 @@ export default function CommunityDrivesModule({
               <button
                 type="button"
                 onClick={() => handleModeSwitch('ewaste')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   bookingMode === 'ewaste'
-                    ? 'border border-black bg-[#67E8F9] text-black shadow-pop-sm'
-                    : 'text-slate-700'
+                    ? 'bg-[#0EA5E9] text-white'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 <Cpu className="h-3.5 w-3.5" />
@@ -141,7 +137,6 @@ export default function CommunityDrivesModule({
             </div>
           </div>
 
-          {/* Partner Cards */}
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {activePartners.map((partner) => {
               const selected = selectedPartner === partner.name;
@@ -150,32 +145,31 @@ export default function CommunityDrivesModule({
                   key={partner.id}
                   type="button"
                   onClick={() => setSelectedPartner(partner.name)}
-                  className={`rounded-xl border-2 border-black p-3.5 text-left transition ${
-                    selected ? 'bg-[#FEF9C3] shadow-pop-sm' : 'bg-[#F8FAFC] hover:bg-[#ECFEFF]'
+                  className={`rounded-xl border p-3.5 text-left transition ${
+                    selected
+                      ? 'border-[#06B6D4] bg-[#ECFEFF]'
+                      : 'border-[#E0F2FE] bg-[#F0F9FF] hover:border-[#BAE6FD]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-display text-xs font-extrabold text-black">
+                    <span className="font-display text-xs font-bold text-[#0F172A]">
                       {partner.name}
                     </span>
-                    {selected && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#065F46]" />}
+                    {selected && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#06B6D4]" />}
                   </div>
-                  <p className="mt-1 flex items-center gap-1 text-[11px] font-bold text-slate-700">
-                    <MapPin className="h-3 w-3 shrink-0" />
+                  <p className="mt-1 flex items-center gap-1 text-[11px] font-medium text-[#475569]">
+                    <MapPin className="h-3 w-3 shrink-0 text-[#06B6D4]" />
                     {partner.area}
                   </p>
-                  <p className="mt-1.5 text-[11px] font-medium text-slate-700">
-                    {partner.materials}
-                  </p>
-                  <div className="mt-2 inline-block rounded border border-black bg-white px-2 py-0.5 text-[10px] font-extrabold text-black">
+                  <p className="mt-1.5 text-[11px] text-[#475569]">{partner.materials}</p>
+                  <span className="mt-2 inline-block rounded-full border border-[#BAE6FD] bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#0284C7]">
                     {partner.rateSummary || partner.certification}
-                  </div>
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Booking Form */}
           <form onSubmit={handleBookingSubmit} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12">
             <div className="sm:col-span-6">
               <input
@@ -185,7 +179,7 @@ export default function CommunityDrivesModule({
                 placeholder={
                   bookingMode === 'kabadiwala'
                     ? 'Items (e.g., 15 kg newspapers, cartons)...'
-                    : 'Items (e.g., old phone, chargers, LEDs)...'
+                    : 'Items (e.g., old phone, chargers)...'
                 }
                 className="pop-input"
               />
@@ -200,40 +194,42 @@ export default function CommunityDrivesModule({
               />
             </div>
             <div className="sm:col-span-3">
-              <button type="submit" className="pop-btn w-full bg-[#FB923C] px-3 py-2.5 text-xs">
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#06B6D4] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0EA5E9]"
+              >
                 <Truck className="h-3.5 w-3.5" />
                 Book Pickup
               </button>
             </div>
           </form>
 
-          {/* Scheduled Bookings */}
-          <div className="mt-4 space-y-2 border-t-2 border-black pt-3">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+          <div className="mt-4 space-y-2 border-t border-[#E0F2FE] pt-3">
+            <p className="text-xs font-semibold text-[#475569]">
               Scheduled Pickups ({communityState.bookings.length})
             </p>
             {communityState.bookings.map((b) => (
               <div
                 key={b.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-black bg-[#F0FDFA] px-3.5 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] px-3.5 py-2.5 text-xs"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded border border-black bg-white px-1.5 py-0.5 text-[10px] font-extrabold">
+                    <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
                       {b.mode === 'ewaste' ? 'E-WASTE' : 'KABADI'}
                     </span>
-                    <span className="font-extrabold text-black">{b.partnerName}</span>
-                    <span className="font-semibold text-slate-600">• {b.pickupDate}</span>
+                    <span className="font-bold text-[#0F172A]">{b.partnerName}</span>
+                    <span className="text-[#475569]">• {b.pickupDate}</span>
                   </div>
-                  <p className="mt-0.5 text-[11px] font-medium text-slate-700">{b.itemsSummary}</p>
+                  <p className="mt-0.5 text-[11px] text-[#475569]">{b.itemsSummary}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onToggleBookingStatus(b.id)}
-                  className={`rounded-full border border-black px-2.5 py-1 text-[11px] font-extrabold ${
+                  className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
                     b.status === 'Collected'
-                      ? 'bg-[#10B981] text-white'
-                      : 'bg-[#FEF08A] text-black hover:bg-[#67E8F9]'
+                      ? 'border-[#06B6D4] bg-[#06B6D4] text-white'
+                      : 'border-[#BAE6FD] bg-white text-[#0284C7] hover:bg-[#ECFEFF]'
                   }`}
                 >
                   {b.status === 'Collected' ? 'Collected ✓' : `${b.status} (Mark Done)`}
@@ -243,58 +239,52 @@ export default function CommunityDrivesModule({
           </div>
         </div>
 
-        {/* Right 5 Cols: Society On-Site Composting Tracker */}
-        <div className="pop-card flex flex-col justify-between bg-[#D1FAE5] p-5 sm:p-6 lg:col-span-5">
+        {/* Society On-Site Composting Tracker */}
+        <div className="pop-card flex flex-col justify-between bg-[#F0F9FF] p-6 lg:col-span-5">
           <div>
-            <div className="flex items-center justify-between border-b-2 border-black pb-3">
-              <div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-black bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#065F46]">
-                  <Leaf className="h-3 w-3" />
-                  Zero-Haul Wet Treatment
-                </span>
-                <h3 className="font-display mt-1.5 text-lg font-extrabold text-black">
-                  Society On-Site Composting Tracker
-                </h3>
-              </div>
+            <div className="border-b border-[#BAE6FD] pb-3">
+              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
+                <Leaf className="h-3 w-3" />
+                Zero-Haul Wet Treatment
+              </span>
+              <h3 className="font-display mt-2 text-lg font-bold text-[#0F172A]">
+                Society On-Site Composting Tracker
+              </h3>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border-2 border-black bg-white p-3.5 shadow-pop-sm">
-                <p className="text-[11px] font-bold text-slate-600">Wet Waste Composted</p>
-                <p className="font-display mt-1 text-2xl font-extrabold text-black">
+              <div className="rounded-xl border border-[#E0F2FE] bg-white p-3.5">
+                <p className="text-xs text-[#475569]">Wet Waste Composted</p>
+                <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={metrics.wetKg} suffix=" kg" />
-                </p>
-                <p className="mt-0.5 text-[11px] font-bold text-[#065F46]">
-                  Kept off municipal trucks
                 </p>
               </div>
 
-              <div className="rounded-xl border-2 border-black bg-[#FEF08A] p-3.5 shadow-pop-sm">
-                <p className="text-[11px] font-bold text-slate-800">Garden Compost Yield</p>
-                <p className="font-display mt-1 text-2xl font-extrabold text-black">
+              <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-3.5">
+                <p className="text-xs text-[#0284C7]">Garden Compost Yield</p>
+                <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={compostOutputKg} suffix=" kg" />
-                </p>
-                <p className="mt-0.5 text-[11px] font-bold text-slate-800">
-                  ~25% organic manure
                 </p>
               </div>
             </div>
 
-            <div className="mt-3 rounded-xl border-2 border-black bg-white p-3.5 text-xs">
-              <div className="flex justify-between font-bold">
-                <span>Active Society Units</span>
-                <span className="text-[#065F46]">Aerobic Pit A &amp; B (Normal Temp)</span>
+            <div className="mt-3 rounded-xl border border-[#E0F2FE] bg-white p-3.5 text-xs">
+              <div className="flex justify-between">
+                <span className="text-[#475569]">Active Units</span>
+                <span className="font-semibold text-[#0284C7]">Aerobic Pit A &amp; B</span>
               </div>
-              <div className="mt-2 flex justify-between font-bold">
-                <span>Methane Avoided</span>
-                <span>{Math.round(metrics.wetKg * 0.8)} kg CO₂e saved</span>
+              <div className="mt-2 flex justify-between">
+                <span className="text-[#475569]">Methane Avoided</span>
+                <span className="font-semibold text-[#0F172A]">
+                  {Math.round(metrics.wetKg * 0.8)} kg CO₂e
+                </span>
               </div>
             </div>
           </div>
 
-          <form onSubmit={handleCompostSubmit} className="mt-4 border-t-2 border-black pt-4">
-            <label className="mb-1.5 block text-xs font-extrabold uppercase text-black">
-              Log Today&apos;s On-Site Compost Batch (kg)
+          <form onSubmit={handleCompostSubmit} className="mt-4 border-t border-[#BAE6FD] pt-4">
+            <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+              Log On-Site Compost Batch (kg)
             </label>
             <div className="flex gap-2">
               <input
@@ -304,9 +294,12 @@ export default function CommunityDrivesModule({
                 required
                 value={compostKg}
                 onChange={(e) => setCompostKg(e.target.value)}
-                className="pop-input font-display font-extrabold"
+                className="pop-input font-display font-bold"
               />
-              <button type="submit" className="pop-btn shrink-0 bg-[#FDE047] px-4 py-2 text-xs">
+              <button
+                type="submit"
+                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#06B6D4] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0EA5E9]"
+              >
                 <Plus className="h-3.5 w-3.5" />
                 Add Batch
               </button>
@@ -315,43 +308,39 @@ export default function CommunityDrivesModule({
         </div>
       </div>
 
-      {/* 2. Swap, Repair & Donate Board */}
-      <div className="pop-card bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-4">
+      {/* Swap, Repair & Donate Board */}
+      <div className="pop-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0F2FE] pb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-black bg-[#FFEDD5] px-2.5 py-0.5 text-[11px] font-extrabold text-black">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7]">
               <HeartHandshake className="h-3.5 w-3.5" />
-              Neighborhood Circular Action
+              Neighborhood Action
             </span>
-            <h3 className="font-display mt-1.5 text-lg font-extrabold text-black">
+            <h3 className="font-display mt-1.5 text-lg font-bold text-[#0F172A]">
               Swap, Repair &amp; Donate Board
             </h3>
-            <p className="text-xs font-semibold text-slate-600">
-              Join society E-Waste Drop-Offs, Book &amp; Toy Swaps, Cloth-Bag Drives, or list usable items for repair &amp; donation.
-            </p>
           </div>
 
           <button
             type="button"
             onClick={() => setShowPostForm((s) => !s)}
-            className="pop-btn bg-[#67E8F9] px-4 py-2 text-xs"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2 text-xs font-semibold text-[#0284C7] hover:bg-[#ECFEFF]"
           >
             <Plus className="h-4 w-4" />
             {showPostForm ? 'Cancel' : 'Post Drive / Donate Item'}
           </button>
         </div>
 
-        {/* Post Form */}
         {showPostForm && (
           <form
             onSubmit={handleCreatePost}
-            className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border-2 border-black bg-[#FEF9C3] p-4 sm:grid-cols-12"
+            className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4 sm:grid-cols-12"
           >
             <div className="sm:col-span-3">
               <select
                 value={postTag}
                 onChange={(e) => setPostTag(e.target.value)}
-                className="pop-input font-bold"
+                className="pop-input"
               >
                 {DRIVE_TAGS.map((t) => (
                   <option key={t} value={t}>
@@ -366,7 +355,7 @@ export default function CommunityDrivesModule({
                 required
                 value={postTitle}
                 onChange={(e) => setPostTitle(e.target.value)}
-                placeholder="Title (e.g., Study Table & Storybooks for Donation)..."
+                placeholder="Title (e.g., Study Table & Books)..."
                 className="pop-input"
               />
             </div>
@@ -375,7 +364,7 @@ export default function CommunityDrivesModule({
                 type="text"
                 value={postSchedule}
                 onChange={(e) => setPostSchedule(e.target.value)}
-                placeholder="Day & time or tower pickup..."
+                placeholder="Day & time..."
                 className="pop-input"
               />
             </div>
@@ -384,55 +373,57 @@ export default function CommunityDrivesModule({
                 type="text"
                 value={postDetails}
                 onChange={(e) => setPostDetails(e.target.value)}
-                placeholder="Details (condition, repair note, or donation recipient)..."
+                placeholder="Details..."
                 className="pop-input"
               />
             </div>
             <div className="sm:col-span-3">
-              <button type="submit" className="pop-btn w-full bg-[#FB923C] px-4 py-2.5 text-xs">
-                Publish to Board
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-[#06B6D4] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0EA5E9]"
+              >
+                Publish
               </button>
             </div>
           </form>
         )}
 
-        {/* Drives & Listings Grid */}
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
           {communityState.drives.map((drive) => (
             <motion.div
               key={drive.id}
               layout
-              className="flex flex-col justify-between rounded-2xl border-2 border-black bg-[#ECFEFF] p-4 shadow-pop-sm"
+              className="flex flex-col justify-between rounded-2xl border border-[#E0F2FE] bg-[#F0F9FF] p-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-black bg-[#FDE047] px-2.5 py-0.5 text-[11px] font-extrabold text-black">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
                     <Repeat className="h-3 w-3" />
                     {drive.tag}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold text-slate-700">
-                    <Users className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#475569]">
+                    <Users className="h-3.5 w-3.5 text-[#06B6D4]" />
                     {drive.rsvps} RSVP&apos;d
                   </span>
                 </div>
-                <h4 className="font-display mt-2.5 text-base font-extrabold text-black">
+                <h4 className="font-display mt-2.5 text-base font-bold text-[#0F172A]">
                   {drive.title}
                 </h4>
-                <p className="mt-1 flex items-center gap-1 text-xs font-bold text-[#0E7490]">
+                <p className="mt-1 flex items-center gap-1 text-xs font-medium text-[#0284C7]">
                   <Calendar className="h-3.5 w-3.5" />
                   {drive.schedule} • {drive.organizer}
                 </p>
-                <p className="mt-2 text-xs font-medium leading-relaxed text-slate-800">
-                  {drive.details}
-                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#475569]">{drive.details}</p>
               </div>
 
-              <div className="mt-4 border-t border-black/20 pt-3">
+              <div className="mt-4 border-t border-[#BAE6FD] pt-3">
                 <button
                   type="button"
                   onClick={() => onToggleDriveRsvp(drive.id)}
-                  className={`pop-btn w-full px-3 py-2 text-xs ${
-                    drive.joined ? 'bg-[#10B981] text-white' : 'bg-white'
+                  className={`w-full rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                    drive.joined
+                      ? 'border-[#06B6D4] bg-[#06B6D4] text-white'
+                      : 'border-[#BAE6FD] bg-white text-[#0284C7] hover:bg-[#ECFEFF]'
                   }`}
                 >
                   {drive.joined ? 'Joined / Going ✓' : 'RSVP / Volunteer'}

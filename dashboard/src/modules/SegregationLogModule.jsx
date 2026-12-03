@@ -67,24 +67,24 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
   return (
     <div className="space-y-6">
       {/* Inline Quick Log Form */}
-      <form onSubmit={handleQuickSubmit} className="pop-card bg-[#FEF9C3] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
+      <form onSubmit={handleQuickSubmit} className="pop-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0F2FE] pb-3">
           <div>
-            <h2 className="font-display text-base font-extrabold text-black">
+            <h2 className="font-display text-base font-bold text-[#0F172A]">
               Smart Source-Segregation Entry
             </h2>
-            <p className="text-xs font-bold text-slate-700">
-              Every log recalculates diversion %, CO₂ saved, EPR credits, and pickup inventory immediately.
+            <p className="text-xs text-[#475569]">
+              Adding an entry recalculates all KPIs, charts, and compliance certificates automatically.
             </p>
           </div>
-          <span className="rounded-full border-2 border-black bg-[#67E8F9] px-3 py-1 text-xs font-extrabold text-black">
-            {logs.length} Entries Recorded
+          <span className="rounded-full bg-[#ECFEFF] px-3 py-1 text-xs font-semibold text-[#0284C7]">
+            {logs.length} Entries
           </span>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div>
-            <label className="mb-1 block text-[11px] font-extrabold uppercase text-black">Date</label>
+            <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Date</label>
             <input
               type="date"
               required
@@ -95,11 +95,11 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-extrabold uppercase text-black">Category</label>
+            <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Category</label>
             <select
               value={category}
               onChange={(e) => handleCategoryChange(e.target.value)}
-              className="pop-input font-bold"
+              className="pop-input"
             >
               {Object.keys(CATEGORY_META).map((c) => (
                 <option key={c} value={c}>
@@ -110,11 +110,11 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-extrabold uppercase text-black">Sub-Type</label>
+            <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Sub-Type</label>
             <select
               value={subType}
               onChange={(e) => setSubType(e.target.value)}
-              className="pop-input font-bold"
+              className="pop-input"
             >
               {(SUBTYPE_OPTIONS[category] || []).map((o) => (
                 <option key={o.label} value={o.label}>
@@ -125,7 +125,7 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-extrabold uppercase text-black">Weight (kg)</label>
+            <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Weight (kg)</label>
             <input
               type="number"
               min="1"
@@ -133,12 +133,15 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
               required
               value={weightKg}
               onChange={(e) => setWeightKg(e.target.value)}
-              className="pop-input font-extrabold"
+              className="pop-input font-semibold"
             />
           </div>
 
           <div className="flex items-end">
-            <button type="submit" className="pop-btn w-full bg-[#FB923C] px-4 py-2.5 text-sm">
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0EA5E9]"
+            >
               <Plus className="h-4 w-4" />
               Add Entry
             </button>
@@ -150,16 +153,15 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Optional notes (e.g., Block C collection, rinsed bottles)..."
+            placeholder="Optional notes..."
             className="pop-input"
           />
         </div>
       </form>
 
-      {/* Filter & Search Bar + Interactive Data Table */}
-      <div className="pop-card overflow-hidden bg-white">
-        <div className="flex flex-col justify-between gap-3 border-b-2 border-black bg-[#E0F2FE] p-4 sm:flex-row sm:items-center">
-          {/* Category Filter Pills */}
+      {/* Filter & Search Bar + Table */}
+      <div className="pop-card overflow-hidden">
+        <div className="flex flex-col justify-between gap-3 border-b border-[#E0F2FE] bg-[#F0F9FF] p-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap gap-2">
             {FILTER_OPTIONS.map((pill) => {
               const active = filterCat === pill.id;
@@ -168,8 +170,10 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
                   key={pill.id}
                   type="button"
                   onClick={() => setFilterCat(pill.id)}
-                  className={`rounded-full border-2 border-black px-3.5 py-1 text-xs font-extrabold transition ${
-                    active ? 'bg-[#FDE047] shadow-pop-sm' : 'bg-white hover:bg-[#CFFAFE]'
+                  className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+                    active
+                      ? 'border-[#06B6D4] bg-[#06B6D4] text-white'
+                      : 'border-[#BAE6FD] bg-white text-[#475569] hover:border-[#38BDF8] hover:text-[#0F172A]'
                   }`}
                 >
                   {pill.label}
@@ -178,9 +182,8 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
             })}
           </div>
 
-          {/* Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-black" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]" />
             <input
               type="text"
               value={search}
@@ -194,7 +197,7 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[740px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b-2 border-black bg-[#CFFAFE] text-xs font-extrabold uppercase tracking-wider text-black">
+              <tr className="border-b border-[#E0F2FE] bg-[#ECFEFF] text-xs font-semibold text-[#0284C7]">
                 <th className="px-4 py-3">Date</th>
                 <th className="px-4 py-3">Category</th>
                 <th className="px-4 py-3">Sub-type &amp; Notes</th>
@@ -203,11 +206,11 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
                 <th className="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-[#E0F2FE]">
               {filteredLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-sm font-bold text-slate-600">
-                    No matching waste logs found. Try clearing your filter or adding a new entry above.
+                  <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#475569]">
+                    No matching waste logs found.
                   </td>
                 </tr>
               ) : (
@@ -215,39 +218,39 @@ export default function SegregationLogModule({ logs, onAddLog, onDeleteLog }) {
                   const meta = CATEGORY_META[row.category] || CATEGORY_META['Mixed/Contaminated'];
                   const co2 = (Number(row.weightKg) || 0) * meta.co2Factor;
                   return (
-                    <tr key={row.id} className="transition hover:bg-[#F0FDFA]">
-                      <td className="whitespace-nowrap px-4 py-3 text-xs font-bold text-slate-800">
+                    <tr key={row.id} className="transition hover:bg-[#F0F9FF]">
+                      <td className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-[#0F172A]">
                         {formatShortDate(row.date)}
-                        <div className="text-[10px] font-medium text-slate-500">{row.date}</div>
+                        <div className="text-[10px] font-normal text-[#475569]">{row.date}</div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border-2 border-black px-2.5 py-0.5 text-xs font-extrabold ${meta.badgeBg}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] px-2.5 py-0.5 text-xs font-semibold ${meta.badgeBg}`}
                         >
                           <span
-                            className="h-2 w-2 rounded-full border border-black"
+                            className="h-2 w-2 rounded-full"
                             style={{ backgroundColor: meta.color }}
                           />
                           {meta.short}
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-bold text-black">{row.subType}</div>
-                        <div className="text-xs font-medium text-slate-600">{row.notes}</div>
+                        <div className="font-semibold text-[#0F172A]">{row.subType}</div>
+                        <div className="text-xs text-[#475569]">{row.notes}</div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
-                        <div className="font-display font-extrabold text-black">{row.weightKg} kg</div>
-                        <div className="text-[11px] font-bold text-emerald-700">
+                        <div className="font-display font-bold text-[#0F172A]">{row.weightKg} kg</div>
+                        <div className="text-[11px] font-medium text-[#0284C7]">
                           {co2 > 0 ? `+${co2.toFixed(1)} kg CO₂` : '0 kg CO₂'}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-xs font-bold text-slate-800">{meta.route}</td>
+                      <td className="px-4 py-3 text-xs text-[#475569]">{meta.route}</td>
                       <td className="px-4 py-3 text-right">
                         <button
                           type="button"
                           onClick={() => onDeleteLog(row.id)}
                           aria-label={`Delete ${row.subType} entry`}
-                          className="inline-flex items-center justify-center rounded-lg border-2 border-black bg-[#FFE4E6] p-1.5 text-black transition hover:bg-[#F43F5E] hover:text-white"
+                          className="inline-flex items-center justify-center rounded-lg border border-[#E0F2FE] bg-white p-1.5 text-[#475569] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0284C7]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

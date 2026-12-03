@@ -14,7 +14,8 @@ import {
   X,
 } from 'lucide-react';
 import AnimatedNumber from '../components/AnimatedNumber';
-import { ECO_STORE_CATEGORIES, ECO_STORE_PRODUCTS } from '../data/ecoStoreData';
+import { ECO_STORE_PRODUCTS } from '../data/ecoStoreData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const PRODUCT_ICONS = {
   sparkles: Sparkles,
@@ -30,9 +31,18 @@ export default function EcoStoreModule({
   onRedeemProduct,
   onGoToEarnPoints,
 }) {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [ordersOpen, setOrdersOpen] = useState(false);
   const [shortfallAlert, setShortfallAlert] = useState(null);
+
+  const categoryTabs = [
+    { id: 'All', label: t('store.catAll') },
+    { id: 'Home Decor', label: t('store.catDecor') },
+    { id: 'Plastic-Free Switch', label: t('store.catPlasticFree') },
+    { id: 'Bags & Utility', label: t('store.catBags') },
+    { id: 'Stationery', label: t('store.catStationery') },
+  ];
 
   const filteredProducts =
     selectedCategory === 'All'
@@ -40,45 +50,40 @@ export default function EcoStoreModule({
       : ECO_STORE_PRODUCTS.filter((p) => p.category === selectedCategory);
 
   const handleRedeem = (product) => {
+    const productName = t(product.nameKey);
     if (ecoState.points < product.points) {
       const needed = product.points - ecoState.points;
-      setShortfallAlert({
-        productName: product.name,
-        needed,
-      });
+      setShortfallAlert({ productName, needed });
       return;
     }
-
     setShortfallAlert(null);
-    onRedeemProduct(product);
+    onRedeemProduct({ ...product, name: productName });
   };
 
   return (
     <div className="space-y-6">
       {/* Top Wallet + Actions Bar */}
-      <div className="pop-card flex flex-wrap items-center justify-between gap-4 bg-[#FEF9C3] p-5">
+      <div className="pop-card flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-black bg-white px-4 py-2.5 shadow-pop-sm">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-[#FDE047]">
-              <Coins className="h-5 w-5 text-black" />
+          <div className="flex items-center gap-3 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#06B6D4] text-white">
+              <Coins className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
-                Eco-Points Wallet
+              <p className="text-[11px] font-semibold text-[#475569]">
+                {t('store.walletLabel')}
               </p>
-              <p className="font-display text-2xl font-extrabold text-black">
+              <p className="font-display text-2xl font-bold text-[#0F172A]">
                 <AnimatedNumber value={ecoState.points} suffix=" pts" />
               </p>
             </div>
           </div>
 
           <div>
-            <h2 className="font-display text-lg font-extrabold text-black">
-              Upcycled &amp; Zero-Waste Eco-Store
+            <h2 className="font-display text-lg font-bold text-[#0F172A]">
+              {t('store.title')}
             </h2>
-            <p className="text-xs font-bold text-slate-700">
-              Recycled goods by Delhi NCR / Indian NGOs &amp; practical plastic-free switch essentials.
-            </p>
+            <p className="text-xs text-[#475569]">{t('store.subtitle')}</p>
           </div>
         </div>
 
@@ -86,51 +91,51 @@ export default function EcoStoreModule({
           <button
             type="button"
             onClick={onGoToEarnPoints}
-            className="pop-btn bg-[#67E8F9] px-4 py-2.5 text-xs sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-xs font-semibold text-[#0284C7] transition hover:border-[#38BDF8] hover:bg-[#ECFEFF] sm:text-sm"
           >
             <Sparkles className="h-4 w-4" />
-            Earn Points
+            {t('store.earnMore')}
           </button>
           <button
             type="button"
             onClick={() => setOrdersOpen(true)}
-            className="pop-btn bg-[#FB923C] px-4 py-2.5 text-xs sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#06B6D4] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0EA5E9] sm:text-sm"
           >
             <Package className="h-4 w-4" />
-            My Orders ({ecoState.orders.length})
+            {t('store.myOrders')} ({ecoState.orders.length})
           </button>
         </div>
       </div>
 
-      {/* Insufficient Points Deficit Alert */}
+      {/* Insufficient Points Alert */}
       <AnimatePresence>
         {shortfallAlert && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="pop-card flex flex-wrap items-center justify-between gap-3 bg-[#FFE4E6] p-4"
+            className="pop-card flex flex-wrap items-center justify-between gap-3 border-[#38BDF8] bg-[#F0F9FF] p-4"
           >
             <div className="flex items-center gap-3">
-              <AlertCircle className="h-5 w-5 shrink-0 text-[#BE123C]" />
-              <p className="text-xs font-extrabold text-black sm:text-sm">
-                You need <span className="underline">{shortfallAlert.needed} more Eco-Points</span>{' '}
-                to redeem <strong>{shortfallAlert.productName}</strong>.
+              <AlertCircle className="h-5 w-5 shrink-0 text-[#0284C7]" />
+              <p className="text-xs font-medium text-[#0F172A] sm:text-sm">
+                {t('store.needMorePts')}: <strong>+{shortfallAlert.needed} pts</strong> —{' '}
+                {shortfallAlert.productName}
               </p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={onGoToEarnPoints}
-                className="pop-btn bg-[#FDE047] px-3.5 py-1.5 text-xs"
+                className="rounded-xl bg-[#06B6D4] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0EA5E9]"
               >
-                Earn More Points →
+                {t('store.earnMore')} →
               </button>
               <button
                 type="button"
                 onClick={() => setShortfallAlert(null)}
-                aria-label="Dismiss shortfall message"
-                className="rounded-lg border-2 border-black bg-white p-1"
+                aria-label="Dismiss message"
+                className="rounded-lg border border-[#BAE6FD] bg-white p-1 text-[#475569]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -141,18 +146,20 @@ export default function EcoStoreModule({
 
       {/* Category Filter Pills */}
       <div className="flex flex-wrap gap-2">
-        {ECO_STORE_CATEGORIES.map((cat) => {
-          const active = selectedCategory === cat;
+        {categoryTabs.map((cat) => {
+          const active = selectedCategory === cat.id;
           return (
             <button
-              key={cat}
+              key={cat.id}
               type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`rounded-full border-2 border-black px-4 py-1.5 text-xs font-extrabold transition ${
-                active ? 'bg-[#FDE047] shadow-pop-sm' : 'bg-white hover:bg-[#CFFAFE]'
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                active
+                  ? 'border-[#06B6D4] bg-[#06B6D4] text-white'
+                  : 'border-[#BAE6FD] bg-white text-[#475569] hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0F172A]'
               }`}
             >
-              {cat}
+              {cat.label}
             </button>
           );
         })}
@@ -168,64 +175,60 @@ export default function EcoStoreModule({
           return (
             <div
               key={product.id}
-              className="pop-card-hover flex flex-col justify-between bg-white p-5"
+              className="pop-card-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div
-                  className={`flex items-center justify-between rounded-xl border-2 border-black p-4 ${product.accentBg}`}
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-black bg-white shadow-pop-sm">
-                    <Icon className="h-6 w-6 text-black" />
+                <div className="flex items-center justify-between rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BAE6FD] bg-white text-[#06B6D4]">
+                    <Icon className="h-5 w-5" />
                   </span>
                   <div className="text-right">
-                    <span className="inline-block rounded-full border border-black bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-black">
-                      {product.category}
+                    <span className="inline-block rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[10px] font-semibold text-[#0284C7]">
+                      {categoryTabs.find((c) => c.id === product.category)?.label || product.category}
                     </span>
-                    <div className="font-display mt-1 text-lg font-extrabold text-black">
-                      {product.points} Eco-Points
+                    <div className="font-display mt-1 text-lg font-bold text-[#0F172A]">
+                      {product.points} pts
                     </div>
                   </div>
                 </div>
 
-                <h3 className="font-display mt-4 text-base font-extrabold leading-snug text-black">
-                  {product.name}
+                <h3 className="font-display mt-4 text-base font-bold leading-snug text-[#0F172A]">
+                  {t(product.nameKey)}
                 </h3>
 
                 <div className="mt-3 space-y-2 text-xs">
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-black/20 bg-[#F8FAFC] px-2.5 py-1.5">
-                    <span className="font-bold text-slate-600">Partner</span>
-                    <span className="text-right font-extrabold text-black">{product.partner}</span>
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E0F2FE] bg-[#F8FAFC] px-2.5 py-1.5">
+                    <span className="text-[#475569]">{t('store.partnerLabel')}</span>
+                    <span className="text-right font-semibold text-[#0F172A]">{product.partner}</span>
                   </div>
-                  <div className="rounded-lg border border-black/20 bg-[#F0FDFA] px-2.5 py-2">
-                    <span className="font-extrabold text-[#065F46]">Impact: </span>
-                    <span className="font-semibold text-slate-800">{product.impact}</span>
+                  <div className="rounded-lg border border-[#E0F2FE] bg-[#F0F9FF] px-2.5 py-2">
+                    <span className="font-semibold text-[#0284C7]">{t('store.impactLabel')}: </span>
+                    <span className="text-[#475569]">{t(product.impactKey)}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-5 border-t-2 border-black pt-4">
-                <div className="mb-3 flex items-center justify-between text-xs font-bold">
-                  <span className="text-slate-700">Price: ₹{product.priceInr}</span>
-                  <span
-                    className={
-                      canAfford
-                        ? 'font-extrabold text-[#065F46]'
-                        : 'font-extrabold text-[#BE123C]'
-                    }
-                  >
-                    {canAfford ? 'Available to Redeem' : `Need ${shortfall} more pts`}
+              <div className="mt-5 border-t border-[#E0F2FE] pt-4">
+                <div className="mb-3 flex items-center justify-between text-xs font-medium">
+                  <span className="text-[#475569]">
+                    {t('store.priceLabel')}: ₹{product.priceInr}
+                  </span>
+                  <span className={canAfford ? 'font-semibold text-[#0284C7]' : 'text-[#475569]'}>
+                    {canAfford ? t('store.readyToRedeem') : `${t('store.needMorePts')} (+${shortfall})`}
                   </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleRedeem(product)}
-                  className={`pop-btn w-full px-4 py-2.5 text-xs ${
-                    canAfford ? 'bg-[#FB923C]' : 'bg-[#E2E8F0]'
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                    canAfford
+                      ? 'bg-[#06B6D4] text-white hover:bg-[#0EA5E9]'
+                      : 'border border-[#BAE6FD] bg-[#F0F9FF] text-[#0284C7] hover:bg-[#ECFEFF]'
                   }`}
                 >
                   <Coins className="h-4 w-4" />
-                  Redeem with Points ({product.points} pts)
+                  {t('store.redeemBtn')} ({product.points})
                 </button>
               </div>
             </div>
@@ -242,7 +245,7 @@ export default function EcoStoreModule({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOrdersOpen(false)}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#0F172A]/25 backdrop-blur-sm"
             />
             <motion.div
               initial={{ x: '100%' }}
@@ -251,23 +254,21 @@ export default function EcoStoreModule({
               transition={{ type: 'spring', damping: 28, stiffness: 300 }}
               role="dialog"
               aria-modal="true"
-              aria-label="My Eco-Store Orders"
-              className="relative z-10 flex h-full w-full max-w-md flex-col border-l-[3px] border-black bg-[#ECFEFF] p-6 shadow-2xl"
+              aria-label={t('store.myOrders')}
+              className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E0F2FE] bg-white p-6 shadow-xl"
             >
-              <div className="flex items-center justify-between border-b-2 border-black pb-4">
+              <div className="flex items-center justify-between border-b border-[#E0F2FE] pb-4">
                 <div>
-                  <h3 className="font-display text-lg font-extrabold text-black">
-                    My Eco-Store Orders
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    {t('store.myOrders')}
                   </h3>
-                  <p className="text-xs font-bold text-slate-700">
-                    Redeemed upcycled &amp; zero-waste items for your home
-                  </p>
+                  <p className="text-xs text-[#475569]">Redeemed upcycled &amp; zero-waste items</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOrdersOpen(false)}
                   aria-label="Close orders drawer"
-                  className="pop-btn rounded-xl bg-white p-2"
+                  className="rounded-xl border border-[#E0F2FE] bg-white p-2 text-[#475569] hover:bg-[#F0F9FF]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -275,39 +276,39 @@ export default function EcoStoreModule({
 
               <div className="mt-4 flex-1 space-y-3 overflow-y-auto pr-1">
                 {ecoState.orders.length === 0 ? (
-                  <div className="rounded-2xl border-2 border-black bg-white p-6 text-center">
-                    <Package className="mx-auto h-8 w-8 text-slate-500" />
-                    <p className="font-display mt-2 text-sm font-extrabold text-black">
-                      No orders redeemed yet
+                  <div className="rounded-2xl border border-[#E0F2FE] bg-[#F0F9FF] p-6 text-center">
+                    <Package className="mx-auto h-8 w-8 text-[#06B6D4]" />
+                    <p className="font-display mt-2 text-sm font-bold text-[#0F172A]">
+                      No orders yet
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-slate-600">
-                      Redeem any product from the Eco-Store using your Eco-Points wallet.
+                    <p className="mt-1 text-xs text-[#475569]">
+                      Redeem any Eco-Store item using your Eco-Points wallet.
                     </p>
                   </div>
                 ) : (
                   ecoState.orders.map((ord) => (
                     <div
                       key={ord.id}
-                      className="rounded-2xl border-2 border-black bg-white p-4 shadow-pop-sm"
+                      className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-md border border-black bg-[#FEF08A] px-2 py-0.5 text-[11px] font-extrabold">
+                        <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
                           {ord.id}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#065F46]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0284C7]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           {ord.status}
                         </span>
                       </div>
-                      <h4 className="font-display mt-2 text-sm font-extrabold text-black">
+                      <h4 className="font-display mt-2 text-sm font-bold text-[#0F172A]">
                         {ord.productName}
                       </h4>
-                      <p className="mt-0.5 text-xs font-semibold text-slate-600">
-                        Partner: {ord.partner}
+                      <p className="mt-0.5 text-xs text-[#475569]">
+                        {t('store.partnerLabel')}: {ord.partner}
                       </p>
-                      <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2 text-xs font-bold">
+                      <div className="mt-2 flex items-center justify-between border-t border-[#BAE6FD] pt-2 text-xs font-medium text-[#0F172A]">
                         <span>{ord.date}</span>
-                        <span className="text-black">-{ord.pointsSpent} Eco-Points</span>
+                        <span className="font-semibold text-[#0284C7]">-{ord.pointsSpent} pts</span>
                       </div>
                     </div>
                   ))

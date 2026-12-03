@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, CheckCircle2, ShoppingBag } from 'lucide-react';
 import InteractiveTour from './components/InteractiveTour';
+import LanguageSwitcher from './components/LanguageSwitcher';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import EarnPointsModule from './modules/EarnPointsModule';
 import EcoStoreModule from './modules/EcoStoreModule';
 import {
@@ -13,6 +15,7 @@ import {
 import './index.css';
 
 function LandingEcoHub() {
+  const { t } = useLanguage();
   const [tab, setTab] = useState('store');
   const [ecoState, setEcoState] = useState(loadEcoPointsState);
   const [toasts, setToasts] = useState([]);
@@ -38,7 +41,7 @@ function LandingEcoHub() {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     setToasts((prev) => [...prev, { id, message }]);
     setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
+      setToasts((prev) => prev.filter((tItem) => tItem.id !== id));
     }, 3400);
   };
 
@@ -58,7 +61,7 @@ function LandingEcoHub() {
     };
     setEcoState(next);
     saveEcoPointsState(next);
-    pushToast(`Redeemed "${product.name}" (-${product.points} Eco-Points)!`);
+    pushToast(`Redeemed "${product.name}" (-${product.points} pts)!`);
   };
 
   const handleSubmitSegregationPhoto = ({
@@ -84,45 +87,44 @@ function LandingEcoHub() {
     };
     setEcoState(next);
     saveEcoPointsState(next);
-    pushToast(`Proof verified! +${pointsEarned} Eco-Points added to your wallet.`);
+    pushToast(`Verified! +${pointsEarned} Eco-Points added.`);
   };
 
   return (
     <div className="space-y-6">
-      {/* Sub-navigation Tabs: Eco-Store | Earn Points */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex rounded-2xl border-2 border-black bg-white p-1.5 shadow-[4px_4px_0px_#000]">
+        <div className="inline-flex rounded-2xl border border-[#BAE6FD] bg-white p-1">
           <button
             type="button"
             onClick={() => setTab('store')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
               tab === 'store'
-                ? 'border-2 border-black bg-[#FDE047] text-black shadow-[2px_2px_0px_#000]'
-                : 'border-2 border-transparent text-slate-700 hover:text-black'
+                ? 'bg-[#06B6D4] text-white'
+                : 'text-[#475569] hover:bg-[#F0F9FF] hover:text-[#0F172A]'
             }`}
           >
             <ShoppingBag className="h-4 w-4" />
-            Eco-Store Marketplace
+            {t('store.tabStore')}
           </button>
           <button
             type="button"
             onClick={() => setTab('earn')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
               tab === 'earn'
-                ? 'border-2 border-black bg-[#67E8F9] text-black shadow-[2px_2px_0px_#000]'
-                : 'border-2 border-transparent text-slate-700 hover:text-black'
+                ? 'bg-[#06B6D4] text-white'
+                : 'text-[#475569] hover:bg-[#F0F9FF] hover:text-[#0F172A]'
             }`}
           >
             <Camera className="h-4 w-4" />
-            Earn Points (Photo Upload)
+            {t('store.tabEarn')}
           </button>
         </div>
 
         <a
           href="./dashboard/dist/#ecostore"
-          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-black bg-white px-4 py-2 text-xs font-extrabold text-black shadow-[3px_3px_0px_#000] transition hover:bg-[#FEF9C3]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-white px-4 py-2 text-xs font-semibold text-[#0284C7] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF]"
         >
-          Open in Full Dashboard →
+          {t('auth.openDashboard')} →
         </a>
       </div>
 
@@ -140,22 +142,21 @@ function LandingEcoHub() {
         />
       )}
 
-      {/* Widget Toast Overlay */}
       <div
         aria-live="polite"
         className="pointer-events-none fixed bottom-20 right-5 z-[65] flex max-w-sm flex-col gap-2"
       >
         <AnimatePresence>
-          {toasts.map((t) => (
+          {toasts.map((tItem) => (
             <motion.div
-              key={t.id}
+              key={tItem.id}
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 40 }}
-              className="pointer-events-auto flex items-center gap-2.5 rounded-xl border-2 border-black bg-[#FDE047] px-4 py-3 text-xs font-extrabold text-black shadow-[4px_4px_0px_#000]"
+              className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#38BDF8] bg-white px-4 py-3 text-xs font-semibold text-[#0F172A] shadow-lg"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#065F46]" />
-              <span>{t.message}</span>
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+              <span>{tItem.message}</span>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -164,11 +165,35 @@ function LandingEcoHub() {
   );
 }
 
+const langDesktopRoot = document.getElementById('landing-lang-root');
+if (langDesktopRoot) {
+  createRoot(langDesktopRoot).render(
+    <StrictMode>
+      <LanguageProvider>
+        <LanguageSwitcher />
+      </LanguageProvider>
+    </StrictMode>
+  );
+}
+
+const langMobileRoot = document.getElementById('landing-lang-mobile-root');
+if (langMobileRoot) {
+  createRoot(langMobileRoot).render(
+    <StrictMode>
+      <LanguageProvider>
+        <LanguageSwitcher align="left" />
+      </LanguageProvider>
+    </StrictMode>
+  );
+}
+
 const tourContainer = document.getElementById('landing-tour-root');
 if (tourContainer) {
   createRoot(tourContainer).render(
     <StrictMode>
-      <InteractiveTour />
+      <LanguageProvider>
+        <InteractiveTour />
+      </LanguageProvider>
     </StrictMode>
   );
 }
@@ -177,7 +202,9 @@ const ecoStoreContainer = document.getElementById('landing-ecostore-root');
 if (ecoStoreContainer) {
   createRoot(ecoStoreContainer).render(
     <StrictMode>
-      <LandingEcoHub />
+      <LanguageProvider>
+        <LandingEcoHub />
+      </LanguageProvider>
     </StrictMode>
   );
 }

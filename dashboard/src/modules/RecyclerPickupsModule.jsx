@@ -13,7 +13,6 @@ export default function RecyclerPickupsModule({
 }) {
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('Tomorrow, 9:00 AM');
 
-  // Deduct completed verified pickups from accumulated dry recyclable inventory (floor at 85 kg demo stock if all picked up)
   const completedPickupKg = pickups
     .filter((p) => p.statusIndex === PICKUP_STEPS.length - 1)
     .reduce((sum, p) => sum + p.weightKg, 0);
@@ -24,21 +23,9 @@ export default function RecyclerPickupsModule({
   const netPayoutInr = grossAvailableInr - commissionInr;
 
   const inventoryBreakdown = [
-    {
-      label: 'Cardboard & Paper',
-      kg: Math.round(metrics.dryCardboardKg),
-      color: 'bg-[#DBEAFE]',
-    },
-    {
-      label: 'PET & HDPE Plastic',
-      kg: Math.round(metrics.dryPlasticKg),
-      color: 'bg-[#CFFAFE]',
-    },
-    {
-      label: 'Metal & Glass',
-      kg: Math.round(metrics.dryMetalGlassKg),
-      color: 'bg-[#FEF9C3]',
-    },
+    { label: 'Cardboard & Paper', kg: Math.round(metrics.dryCardboardKg) },
+    { label: 'PET & HDPE Plastic', kg: Math.round(metrics.dryPlasticKg) },
+    { label: 'Metal & Glass', kg: Math.round(metrics.dryMetalGlassKg) },
   ];
 
   const handleBook = (recycler) => {
@@ -54,32 +41,28 @@ export default function RecyclerPickupsModule({
 
   return (
     <div className="space-y-6">
-      {/* Top Ready-for-Pickup Inventory Banner */}
-      <div className="pop-card bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-black pb-4">
+      {/* Ready-for-Pickup Inventory */}
+      <div className="pop-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E0F2FE] pb-4">
           <div>
-            <span className="inline-block rounded-full border-2 border-black bg-[#DBEAFE] px-3 py-0.5 text-xs font-extrabold text-[#1E3A8A]">
-              Live Clean Dry Inventory
+            <span className="inline-block rounded-full bg-[#ECFEFF] px-3 py-0.5 text-xs font-semibold text-[#0284C7]">
+              Clean Dry Inventory
             </span>
-            <h2 className="font-display mt-2 text-xl font-extrabold text-black">
-              Ready-for-Pickup Dry Recyclables: <AnimatedNumber value={availableDryKg} suffix=" kg" />
+            <h2 className="font-display mt-2 text-xl font-bold text-[#0F172A]">
+              Ready for Pickup: <AnimatedNumber value={availableDryKg} suffix=" kg" />
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="rounded-xl border-2 border-black bg-[#FEF08A] px-4 py-2 text-right">
-              <p className="text-[10px] font-extrabold uppercase text-slate-700">
-                Net Payout (After 8% Fee)
-              </p>
-              <p className="font-display text-lg font-extrabold text-black">
+            <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2 text-right">
+              <p className="text-[11px] font-semibold text-[#475569]">Net Payout (After 8% Fee)</p>
+              <p className="font-display text-lg font-bold text-[#0284C7]">
                 {formatINR(netPayoutInr)}
               </p>
             </div>
-            <div className="rounded-xl border-2 border-black bg-[#E0F2FE] px-4 py-2 text-right">
-              <p className="text-[10px] font-extrabold uppercase text-slate-700">
-                8% Cyclie Commission
-              </p>
-              <p className="font-display text-lg font-extrabold text-black">
+            <div className="rounded-xl border border-[#E0F2FE] bg-white px-4 py-2 text-right">
+              <p className="text-[11px] font-semibold text-[#475569]">8% Cyclie Commission</p>
+              <p className="font-display text-lg font-bold text-[#0F172A]">
                 {formatINR(commissionInr)}
               </p>
             </div>
@@ -90,13 +73,13 @@ export default function RecyclerPickupsModule({
           {inventoryBreakdown.map((item) => (
             <div
               key={item.label}
-              className={`rounded-xl border-2 border-black p-4 shadow-pop-sm ${item.color}`}
+              className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-4"
             >
-              <p className="text-xs font-extrabold text-slate-800">{item.label}</p>
-              <div className="font-display mt-1 text-2xl font-extrabold text-black">
+              <p className="text-xs font-semibold text-[#475569]">{item.label}</p>
+              <div className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                 {item.kg.toLocaleString('en-IN')} kg
               </div>
-              <p className="mt-1 text-[11px] font-bold text-slate-700">
+              <p className="mt-1 text-xs text-[#0284C7]">
                 Est. {formatINR(item.kg * 14)} gross
               </p>
             </div>
@@ -104,23 +87,23 @@ export default function RecyclerPickupsModule({
         </div>
       </div>
 
-      {/* Verified Local Recyclers Marketplace */}
+      {/* Verified Local Recyclers */}
       <div>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-lg font-extrabold text-black">
+            <h3 className="font-display text-lg font-bold text-[#0F172A]">
               Direct-to-Recycler Marketplace
             </h3>
-            <p className="text-xs font-bold text-slate-700">
-              Skip middlemen—book a verified recycler directly at transparent per-kg rates.
+            <p className="text-xs text-[#475569]">
+              Book verified local recyclers directly at transparent per-kg rates.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold text-black">Pickup Slot:</span>
+            <span className="text-xs font-semibold text-[#475569]">Slot:</span>
             <select
               value={selectedTimeSlot}
               onChange={(e) => setSelectedTimeSlot(e.target.value)}
-              className="rounded-xl border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold text-black shadow-pop-sm"
+              className="rounded-xl border border-[#BAE6FD] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A]"
             >
               <option>Today, 4:30 PM</option>
               <option>Tomorrow, 9:00 AM</option>
@@ -131,25 +114,25 @@ export default function RecyclerPickupsModule({
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {VERIFIED_RECYCLERS.map((rec) => (
-            <div key={rec.id} className="pop-card-hover flex flex-col justify-between bg-[#F0FDFA] p-5">
+            <div key={rec.id} className="pop-card-hover flex flex-col justify-between p-5">
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="font-display text-base font-extrabold text-black">{rec.name}</h4>
-                  <span className="inline-flex items-center gap-1 rounded-full border-2 border-black bg-[#FEF08A] px-2 py-0.5 text-xs font-extrabold text-black">
-                    <Star className="h-3 w-3 fill-black" />
+                  <h4 className="font-display text-base font-bold text-[#0F172A]">{rec.name}</h4>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-xs font-semibold text-[#0284C7]">
+                    <Star className="h-3 w-3 fill-[#06B6D4] text-[#06B6D4]" />
                     {rec.rating}
                   </span>
                 </div>
-                <p className="mt-1 flex items-center gap-1 text-xs font-bold text-slate-700">
-                  <MapPin className="h-3.5 w-3.5 text-black" />
-                  {rec.distance} • ETA: {rec.eta}
+                <p className="mt-1 flex items-center gap-1 text-xs text-[#475569]">
+                  <MapPin className="h-3.5 w-3.5 text-[#06B6D4]" />
+                  {rec.distance} • {rec.eta}
                 </p>
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {rec.accepted.map((mat) => (
                     <span
                       key={mat}
-                      className="rounded-lg border border-black bg-white px-2 py-0.5 text-[11px] font-bold text-black"
+                      className="rounded-lg border border-[#E0F2FE] bg-[#F0F9FF] px-2 py-0.5 text-[11px] font-medium text-[#0284C7]"
                     >
                       {mat}
                     </span>
@@ -157,17 +140,17 @@ export default function RecyclerPickupsModule({
                 </div>
               </div>
 
-              <div className="mt-5 border-t-2 border-black pt-4">
+              <div className="mt-5 border-t border-[#E0F2FE] pt-4">
                 <div className="mb-3 flex items-baseline justify-between">
-                  <span className="text-xs font-bold text-slate-700">Rate Offered</span>
-                  <span className="font-display text-lg font-extrabold text-black">
+                  <span className="text-xs text-[#475569]">Rate Offered</span>
+                  <span className="font-display text-lg font-bold text-[#0F172A]">
                     ₹{rec.pricePerKg}/kg
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleBook(rec)}
-                  className="pop-btn w-full bg-[#FB923C] px-4 py-2.5 text-xs"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0EA5E9]"
                 >
                   <Truck className="h-4 w-4" />
                   Schedule Instant Pickup ({availableDryKg} kg)
@@ -178,14 +161,14 @@ export default function RecyclerPickupsModule({
         </div>
       </div>
 
-      {/* Live Pickup Orders & 4-Step Animated Tracker */}
-      <div className="pop-card bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
-          <h3 className="font-display text-lg font-extrabold text-black">
-            Live Pickup Orders Tracker ({pickups.length})
+      {/* Live Pickup Orders Tracker */}
+      <div className="pop-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0F2FE] pb-3">
+          <h3 className="font-display text-lg font-bold text-[#0F172A]">
+            Live Pickup Orders ({pickups.length})
           </h3>
-          <span className="rounded-full border-2 border-black bg-[#67E8F9] px-3 py-0.5 text-xs font-extrabold text-black">
-            4-Step Verified Dispatch
+          <span className="rounded-full bg-[#ECFEFF] px-3 py-0.5 text-xs font-semibold text-[#0284C7]">
+            4-Step Tracker
           </span>
         </div>
 
@@ -199,22 +182,22 @@ export default function RecyclerPickupsModule({
                 layout
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl border-2 border-black bg-[#ECFEFF] p-4 shadow-pop-sm"
+                className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg border border-black bg-white px-2 py-0.5 text-xs font-extrabold">
+                      <span className="rounded-lg border border-[#BAE6FD] bg-white px-2 py-0.5 text-xs font-semibold text-[#0284C7]">
                         {order.id}
                       </span>
-                      <span className="font-display text-base font-extrabold text-black">
+                      <span className="font-display text-base font-bold text-[#0F172A]">
                         {order.recyclerName}
                       </span>
-                      <span className="text-xs font-bold text-slate-700">
+                      <span className="text-xs font-medium text-[#475569]">
                         • {order.weightKg} kg ({formatINR(order.grossValue - commission)} net)
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-bold text-slate-700">
+                    <p className="mt-1 text-xs text-[#475569]">
                       {order.materialSummary} • Slot: {order.scheduledFor}
                     </p>
                   </div>
@@ -223,19 +206,18 @@ export default function RecyclerPickupsModule({
                     <button
                       type="button"
                       onClick={() => onAdvancePickup(order.id)}
-                      className="pop-btn bg-[#FDE047] px-3.5 py-2 text-xs"
+                      className="rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2 text-xs font-semibold text-[#0284C7] transition hover:border-[#06B6D4] hover:bg-[#ECFEFF]"
                     >
                       Simulate Next Step →
                     </button>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-black bg-[#10B981] px-3 py-1.5 text-xs font-extrabold text-white">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#06B6D4] px-3 py-1.5 text-xs font-semibold text-white">
                       <PackageCheck className="h-4 w-4" />
                       Verified &amp; Settled
                     </span>
                   )}
                 </div>
 
-                {/* 4-Step Animated Progress Stepper */}
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {PICKUP_STEPS.map((stepLabel, idx) => {
                     const done = idx <= order.statusIndex;
@@ -243,12 +225,12 @@ export default function RecyclerPickupsModule({
                     return (
                       <div
                         key={stepLabel}
-                        className={`flex items-center gap-2 rounded-xl border-2 border-black px-3 py-2 text-xs font-extrabold transition-all ${
+                        className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                           done
                             ? current && !isComplete
-                              ? 'bg-[#FB923C] text-black shadow-pop-sm'
-                              : 'bg-[#10B981] text-white'
-                            : 'bg-white text-slate-500'
+                              ? 'border-[#06B6D4] bg-[#06B6D4] text-white'
+                              : 'border-[#BAE6FD] bg-[#ECFEFF] text-[#0284C7]'
+                            : 'border-[#E0F2FE] bg-white text-[#64748B]'
                         }`}
                       >
                         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />

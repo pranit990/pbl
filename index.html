@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyclie — Zero-Landfill B2B Waste & Recycling Logistics</title>
-  <meta name="description" content="Sort at the source. Recycle faster. Leave nothing for the landfill. Cyclie routes separated scrap straight to verified recyclers and non-recyclable wrappers to cement kilns." />
+  <title>Cyclie — Smart Waste & Recycling Logistics</title>
+  <meta name="description" content="Separate wet, dry, and non-recyclable waste at apartments, schools, and offices. Clean scrap routes directly to recyclers and wrappers to cement kilns." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,17 +18,14 @@
       theme: {
         extend: {
           colors: {
-            pop: {
-              cyan: '#22D3EE',
-              cyanLight: '#CFFAFE',
-              sky: '#7DD3FC',
-              skyLight: '#E0F2FE',
-              yellow: '#FDE047',
-              yellowLight: '#FEF9C3',
-              orange: '#FB923C',
-              orangeLight: '#FFEDD5',
-            },
-            ink: '#0F172A',
+            skyIce: '#F0F9FF',
+            cyanTint: '#ECFEFF',
+            cyanMain: '#06B6D4',
+            skyMain: '#0EA5E9',
+            skyBorder: '#BAE6FD',
+            softBorder: '#E0F2FE',
+            heading: '#0F172A',
+            muted: '#475569',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -46,75 +43,73 @@
   <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-pop-cyanLight text-black antialiased selection:bg-[#FDE047] selection:text-black">
+<body class="bg-white text-heading antialiased selection:bg-[#ECFEFF] selection:text-[#0284C7]">
 
   <!-- =========================================================
-       1. STICKY NAVIGATION MENU (BRIGHT CYAN + BLACK BORDER)
+       1. MINIMAL STICKY TOP NAVIGATION
   ========================================================== -->
-  <header class="sticky top-0 z-40 w-full border-b-[2.5px] border-black bg-[#ECFEFF]/95 backdrop-blur-md">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-      <!-- Left: Minimalist Brand Logo + Cyclie -->
-      <a href="#" class="flex shrink-0 items-center gap-2 focus:outline-none">
-        <span class="pop-border pop-shadow-sm flex h-9 w-9 items-center justify-center rounded-xl bg-[#FB923C] text-black">
+  <header class="sticky top-0 z-40 w-full border-b border-softBorder bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <!-- Left: Minimal Brand Logo -->
+      <a href="#" class="flex shrink-0 items-center gap-2.5 focus:outline-none">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyanMain text-white">
           <i data-lucide="recycle" class="h-5 w-5"></i>
         </span>
-        <span class="font-display text-lg font-extrabold tracking-tight text-black xl:text-xl">Cyclie</span>
+        <span class="font-display text-xl font-bold tracking-tight text-heading">Cyclie</span>
       </a>
 
-      <!-- Center: Crisp Navigation Menu -->
-      <nav aria-label="Primary Navigation" class="hidden items-center gap-0.5 rounded-full border-2 border-black bg-white px-1.5 py-1 shadow-[3px_3px_0px_#000] whitespace-nowrap lg:flex xl:px-2">
-        <a href="#how-it-works" class="rounded-full px-2 py-1 text-xs font-semibold text-black transition-colors hover:bg-[#FDE047] xl:px-2.5 xl:text-[13px]">How It Works</a>
-        <a href="#evidence" class="rounded-full px-2 py-1 text-xs font-semibold text-black transition-colors hover:bg-[#D1FAE5] xl:px-2.5 xl:text-[13px]">Evidence</a>
-        <a href="#features" class="rounded-full px-2 py-1 text-xs font-semibold text-black transition-colors hover:bg-[#67E8F9] xl:px-2.5 xl:text-[13px]">Features</a>
-        <a href="#waste-sorter" class="rounded-full px-2 py-1 text-xs font-semibold text-black transition-colors hover:bg-[#FED7AA] xl:px-2.5 xl:text-[13px]">Waste Sorter</a>
-        <a href="#eco-store" class="rounded-full px-2 py-1 text-xs font-extrabold text-black transition-colors hover:bg-[#FDE047] xl:px-2.5 xl:text-[13px]">Eco-Store</a>
-        <a href="#pricing" class="rounded-full px-2 py-1 text-xs font-semibold text-black transition-colors hover:bg-[#BAE6FD] xl:px-2.5 xl:text-[13px]">Pricing</a>
-        <a href="#survey" class="rounded-full px-2 py-1 text-xs font-extrabold text-black transition-colors hover:bg-[#FB923C] xl:px-2.5 xl:text-[13px]">Survey</a>
+      <!-- Center: 4 Clean Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-7 whitespace-nowrap lg:flex">
+        <a href="#how-it-works" data-i18n="nav.howItWorks" class="text-sm font-medium text-muted transition-colors hover:text-[#0284C7]">How It Works</a>
+        <a href="#eco-store" data-i18n="nav.ecoStore" class="text-sm font-medium text-muted transition-colors hover:text-[#0284C7]">Eco-Store</a>
+        <a href="#pricing" data-i18n="nav.pricing" class="text-sm font-medium text-muted transition-colors hover:text-[#0284C7]">Pricing</a>
+        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="text-sm font-semibold text-[#0284C7] transition-colors hover:text-cyanMain">Dashboard</a>
       </nav>
 
-      <!-- Right: Complete Auth System (Desktop) -->
-      <div class="hidden shrink-0 items-center gap-2 whitespace-nowrap lg:flex xl:gap-3">
+      <!-- Right: Language Switcher + Log In / Sign Up -->
+      <div class="hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
+        <div id="landing-lang-root"></div>
+
         <!-- Logged-Out Controls -->
-        <div id="nav-auth-logged-out" class="flex items-center gap-2 xl:gap-3">
-          <button type="button" data-open-auth="signin" class="pop-btn rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-black xl:px-4 xl:py-2 xl:text-sm">
+        <div id="nav-auth-logged-out" class="flex items-center gap-2.5">
+          <button type="button" data-open-auth="signin" data-i18n="auth.login" class="rounded-xl border border-skyBorder bg-white px-4 py-2 text-sm font-semibold text-heading transition hover:bg-skyIce">
             Log In
           </button>
-          <button type="button" data-open-auth="signup" class="pop-btn rounded-xl bg-[#FB923C] px-3 py-1.5 text-xs font-bold text-black xl:px-4 xl:py-2 xl:text-sm">
+          <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="rounded-xl bg-cyanMain px-4 py-2 text-sm font-semibold text-white transition hover:bg-skyMain">
             Sign Up
           </button>
         </div>
 
         <!-- Logged-In Controls -->
-        <div id="nav-auth-logged-in" class="relative hidden items-center gap-2 xl:gap-3">
-          <button type="button" id="nav-dashboard-btn" class="pop-btn inline-flex items-center gap-1.5 rounded-xl bg-[#FDE047] px-3 py-1.5 text-xs font-bold text-black xl:px-3.5 xl:py-2 xl:text-sm">
+        <div id="nav-auth-logged-in" class="relative hidden items-center gap-2.5">
+          <button type="button" id="nav-dashboard-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-cyanTint px-3.5 py-2 text-sm font-semibold text-[#0284C7] border border-skyBorder transition hover:bg-skyIce">
             <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
-            Dashboard
+            <span data-i18n="nav.dashboard">Dashboard</span>
           </button>
 
-          <!-- User Profile Pill -->
-          <button type="button" id="profile-pill-btn" aria-expanded="false" aria-haspopup="true" class="pop-btn flex items-center gap-1.5 rounded-full bg-white py-1 pl-1.5 pr-2.5 text-xs font-bold text-black xl:gap-2 xl:pr-3 xl:text-sm">
-            <span id="profile-avatar-initials" class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-black bg-[#22D3EE] text-[11px] font-extrabold text-black xl:h-7 xl:w-7 xl:text-xs">
+          <button type="button" id="profile-pill-btn" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2 rounded-full border border-skyBorder bg-white py-1 pl-1.5 pr-3 text-sm font-semibold text-heading transition hover:bg-skyIce">
+            <span id="profile-avatar-initials" class="flex h-7 w-7 items-center justify-center rounded-full bg-cyanMain text-xs font-bold text-white">
               AM
             </span>
-            <span id="profile-pill-name" class="max-w-[78px] truncate font-bold text-black xl:max-w-[120px]">Aarav Mehta</span>
-            <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-black"></i>
+            <span id="profile-pill-name" class="max-w-[100px] truncate text-sm font-semibold text-heading">Aarav Mehta</span>
+            <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-muted"></i>
           </button>
 
           <!-- Profile Dropdown -->
-          <div id="profile-dropdown" class="pop-border pop-shadow absolute right-0 top-12 z-50 hidden w-64 rounded-2xl bg-white p-2">
-            <div class="border-b-2 border-black px-3 py-2.5">
-              <p id="dropdown-user-name" class="truncate text-sm font-extrabold text-black">Aarav Mehta</p>
-              <p id="dropdown-facility-name" class="mt-0.5 truncate text-xs font-bold text-[#0E7490]">Greenwood Residency (RWA)</p>
-              <p id="dropdown-user-email" class="mt-0.5 truncate text-[11px] font-medium text-slate-600">aarav@greenwoodrwa.in</p>
+          <div id="profile-dropdown" class="absolute right-0 top-12 z-50 hidden w-64 rounded-2xl border border-skyBorder bg-white p-2 shadow-lg">
+            <div class="border-b border-softBorder px-3 py-2.5">
+              <p id="dropdown-user-name" class="truncate text-sm font-bold text-heading">Aarav Mehta</p>
+              <p id="dropdown-facility-name" class="mt-0.5 truncate text-xs font-semibold text-[#0284C7]">Greenwood Residency (RWA)</p>
+              <p id="dropdown-user-email" class="mt-0.5 truncate text-[11px] text-muted">aarav@greenwoodrwa.in</p>
             </div>
             <div class="mt-1.5 space-y-1">
-              <button type="button" id="dropdown-open-dashboard" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-bold text-black transition-colors hover:bg-[#CFFAFE]">
-                <i data-lucide="bar-chart-3" class="h-4 w-4 text-black"></i>
-                Open Dashboard
+              <button type="button" id="dropdown-open-dashboard" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-heading transition hover:bg-skyIce">
+                <i data-lucide="bar-chart-3" class="h-4 w-4 text-cyanMain"></i>
+                <span data-i18n="auth.openDashboard">Open Dashboard</span>
               </button>
-              <button type="button" id="logout-btn" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-bold text-rose-600 transition-colors hover:bg-rose-100">
+              <button type="button" id="logout-btn" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-muted transition hover:bg-skyIce hover:text-heading">
                 <i data-lucide="log-out" class="h-4 w-4"></i>
-                Log Out
+                <span data-i18n="auth.logout">Log Out</span>
               </button>
             </div>
           </div>
@@ -122,47 +117,48 @@
       </div>
 
       <!-- Mobile/Tablet Hamburger Button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="pop-btn inline-flex items-center justify-center rounded-xl bg-[#FDE047] p-2 text-black lg:hidden">
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-xl border border-skyBorder bg-white p-2 text-heading transition hover:bg-skyIce lg:hidden">
         <i data-lucide="menu" id="menu-icon-open" class="h-5 w-5"></i>
         <i data-lucide="x" id="menu-icon-close" class="hidden h-5 w-5"></i>
       </button>
     </div>
 
     <!-- Mobile/Tablet Drawer -->
-    <div id="mobile-menu" class="hidden border-t-2 border-black bg-[#ECFEFF] px-4 pb-6 pt-4 lg:hidden">
-      <nav class="flex flex-col space-y-2">
-        <a href="#how-it-works" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FDE047]">How It Works</a>
-        <a href="#evidence" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#D1FAE5]">Evidence</a>
-        <a href="#features" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#67E8F9]">Features</a>
-        <a href="#waste-sorter" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FED7AA]">Waste Sorter</a>
-        <a href="#eco-store" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FDE047]">Eco-Store</a>
-        <a href="#pricing" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#BAE6FD]">Pricing</a>
-        <a href="#survey" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FB923C]">Survey</a>
+    <div id="mobile-menu" class="hidden border-t border-softBorder bg-white px-4 pb-6 pt-4 lg:hidden">
+      <nav class="flex flex-col space-y-1.5">
+        <a href="#how-it-works" data-i18n="nav.howItWorks" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-heading hover:bg-skyIce">How It Works</a>
+        <a href="#eco-store" data-i18n="nav.ecoStore" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-heading hover:bg-skyIce">Eco-Store</a>
+        <a href="#pricing" data-i18n="nav.pricing" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-heading hover:bg-skyIce">Pricing</a>
+        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-semibold text-[#0284C7] hover:bg-skyIce">Dashboard</a>
       </nav>
 
+      <div class="mt-4 border-t border-softBorder pt-4">
+        <div id="landing-lang-mobile-root"></div>
+      </div>
+
       <!-- Mobile Logged-Out Auth -->
-      <div id="mobile-auth-logged-out" class="mt-5 flex flex-col gap-3 border-t-2 border-black pt-4">
-        <button type="button" data-open-auth="signin" class="pop-btn w-full rounded-xl bg-white px-4 py-2.5 text-center text-sm font-bold text-black">
+      <div id="mobile-auth-logged-out" class="mt-4 flex flex-col gap-2.5 border-t border-softBorder pt-4">
+        <button type="button" data-open-auth="signin" data-i18n="auth.login" class="w-full rounded-xl border border-skyBorder bg-white px-4 py-2.5 text-center text-sm font-semibold text-heading">
           Log In
         </button>
-        <button type="button" data-open-auth="signup" class="pop-btn w-full rounded-xl bg-[#FB923C] px-4 py-2.5 text-center text-sm font-bold text-black">
+        <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="w-full rounded-xl bg-cyanMain px-4 py-2.5 text-center text-sm font-semibold text-white">
           Sign Up
         </button>
       </div>
 
       <!-- Mobile Logged-In Auth -->
-      <div id="mobile-auth-logged-in" class="mt-5 hidden flex-col gap-3 border-t-2 border-black pt-4">
-        <div class="pop-border flex items-center gap-3 rounded-xl bg-white px-3 py-2.5">
-          <span id="mobile-avatar-initials" class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-[#22D3EE] text-xs font-extrabold text-black">AM</span>
+      <div id="mobile-auth-logged-in" class="mt-4 hidden flex-col gap-2.5 border-t border-softBorder pt-4">
+        <div class="flex items-center gap-3 rounded-xl border border-softBorder bg-skyIce px-3 py-2.5">
+          <span id="mobile-avatar-initials" class="flex h-8 w-8 items-center justify-center rounded-full bg-cyanMain text-xs font-bold text-white">AM</span>
           <div class="min-w-0 flex-1">
-            <p id="mobile-user-name" class="truncate text-sm font-extrabold text-black">Aarav Mehta</p>
-            <p id="mobile-facility-name" class="truncate text-xs font-bold text-[#0E7490]">Greenwood Residency (RWA)</p>
+            <p id="mobile-user-name" class="truncate text-sm font-bold text-heading">Aarav Mehta</p>
+            <p id="mobile-facility-name" class="truncate text-xs text-[#0284C7]">Greenwood Residency (RWA)</p>
           </div>
         </div>
-        <button type="button" id="mobile-dashboard-btn" class="pop-btn w-full rounded-xl bg-[#FDE047] px-4 py-2.5 text-center text-sm font-bold text-black">
+        <button type="button" id="mobile-dashboard-btn" data-i18n="auth.openDashboard" class="w-full rounded-xl bg-cyanMain px-4 py-2.5 text-center text-sm font-semibold text-white">
           Open Dashboard
         </button>
-        <button type="button" id="mobile-logout-btn" class="pop-btn w-full rounded-xl bg-rose-400 px-4 py-2.5 text-center text-sm font-bold text-black">
+        <button type="button" id="mobile-logout-btn" data-i18n="auth.logout" class="w-full rounded-xl border border-skyBorder bg-white px-4 py-2.5 text-center text-sm font-semibold text-muted">
           Log Out
         </button>
       </div>
@@ -171,165 +167,109 @@
 
   <main>
     <!-- =========================================================
-         2. HERO SECTION (BRIGHT CYAN TO SKY BLUE + POP BORDERS)
+         2. HERO SECTION (ULTRA-SOFT ICE BLUE #F0F9FF)
     ========================================================== -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-[#22D3EE] via-[#67E8F9] to-[#BAE6FD] pb-20 pt-16 text-black sm:pb-28 sm:pt-24">
-      <!-- Drifting Bright Accent Blobs -->
-      <div class="pointer-events-none absolute inset-0 overflow-hidden">
-        <div class="aurora-blob-1 absolute -left-20 -top-16 h-[380px] w-[380px] rounded-full bg-[#FDE047]/45 blur-[85px]"></div>
-        <div class="aurora-blob-2 absolute -right-16 top-16 h-[360px] w-[360px] rounded-full bg-[#FB923C]/35 blur-[95px]"></div>
-        <div class="aurora-blob-1 absolute bottom-0 left-1/3 h-[300px] w-[380px] rounded-full bg-white/50 blur-[90px]"></div>
-        <div class="bg-grid-pop absolute inset-0 opacity-70"></div>
-      </div>
-
-      <!-- Circular Economy Orbital Rings (Crisp Black & White Dashed Rings) -->
-      <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.18]">
-        <svg viewBox="0 0 800 800" class="h-[740px] w-[740px] sm:h-[900px] sm:w-[900px]" fill="none" aria-hidden="true">
-          <g class="ring-spin-slow">
-            <circle cx="400" cy="400" r="340" stroke="#000000" stroke-width="2" stroke-dasharray="14 18" />
-            <circle cx="400" cy="60" r="7" fill="#FB923C" stroke="#000000" stroke-width="2" />
-            <circle cx="740" cy="400" r="6" fill="#FDE047" stroke="#000000" stroke-width="2" />
-          </g>
-          <g class="ring-spin-reverse">
-            <circle cx="400" cy="400" r="245" stroke="#000000" stroke-width="1.5" stroke-dasharray="28 14 6 14" />
-            <circle cx="155" cy="400" r="6" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
-            <circle cx="400" cy="645" r="7" fill="#FB923C" stroke="#000000" stroke-width="2" />
-          </g>
-          <circle cx="400" cy="400" r="150" stroke="#000000" stroke-width="1.25" stroke-dasharray="4 10" />
-        </svg>
-      </div>
-
-      <!-- Floating Eco Particles -->
-      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div class="eco-particle absolute bottom-10 left-[10%] text-black" style="--dur: 11s; --delay: 0s;">
-          <i data-lucide="recycle" class="h-5 w-5"></i>
-        </div>
-        <div class="eco-particle absolute bottom-16 left-[24%] h-3.5 w-3.5 rounded-full border-2 border-black bg-[#FDE047]" style="--dur: 14s; --delay: 2s;"></div>
-        <div class="eco-particle absolute bottom-8 left-[42%] text-black" style="--dur: 13s; --delay: 4s;">
-          <i data-lucide="leaf" class="h-5 w-5"></i>
-        </div>
-        <div class="eco-particle absolute bottom-12 right-[22%] h-4 w-4 rotate-45 border-2 border-black bg-[#FB923C]" style="--dur: 15s; --delay: 1s;"></div>
-        <div class="eco-particle absolute bottom-6 right-[12%] text-black" style="--dur: 12s; --delay: 3.5s;">
-          <i data-lucide="sparkles" class="h-5 w-5"></i>
-        </div>
-      </div>
-
-      <div class="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <!-- Badge Pill -->
-        <div class="pop-border pop-shadow-sm mb-6 inline-flex items-center gap-2 rounded-full bg-[#FEF08A] px-4 py-1.5 text-xs font-extrabold tracking-wide text-black">
-          <span class="h-2.5 w-2.5 rounded-full border border-black bg-[#FB923C]"></span>
+    <section class="bg-skyIce py-20 sm:py-28">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <div data-i18n="hero.badge" class="mb-6 inline-flex items-center rounded-full border border-skyBorder bg-cyanTint px-4 py-1.5 text-xs font-semibold text-[#0284C7]">
           Zero-Landfill B2B Waste Logistics
         </div>
 
-        <!-- Headline -->
-        <h1 class="font-display mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-black sm:text-5xl lg:text-6xl lg:leading-[1.15]">
-          Sort at the Source. Recycle Faster.
-          <span class="pop-border pop-shadow mt-3 inline-block rounded-2xl bg-gradient-to-r from-[#FDE047] to-[#FB923C] px-4 py-1.5 text-black">
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-heading sm:text-5xl lg:text-6xl lg:leading-[1.12]">
+          <span data-i18n="hero.headlinePrefix">Sort at the Source. Recycle Faster.</span>
+          <span data-i18n="hero.headlineHighlight" class="mt-2 block bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#06B6D4] bg-clip-text text-transparent">
             Leave Nothing for the Landfill.
           </span>
         </h1>
 
-        <!-- Subheadline -->
-        <p class="mx-auto mt-7 max-w-2xl text-base font-medium leading-relaxed text-slate-900 sm:text-lg">
-          Keep wet, dry, and non-recyclable waste separated at apartments, schools, and offices—our platform routes clean scrap straight to verified recyclers and diverts non-recyclable wrappers to cement kilns instead of dump yards like Ghazipur.
+        <p data-i18n="hero.subheadline" class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          Separate wet, dry, and non-recyclable waste at apartments, schools, and offices. We route clean scrap to verified recyclers and wrappers to cement kilns.
         </p>
 
-        <!-- Dual CTAs -->
-        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href="#how-it-works" class="pop-btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FB923C] px-6 py-3.5 text-sm font-extrabold text-black sm:w-auto">
+        <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <a href="#how-it-works" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyanMain px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-skyMain sm:w-auto">
             <i data-lucide="play-circle" class="h-4 w-4"></i>
-            Watch How It Works
+            <span data-i18n="hero.ctaTour">Watch 60s Live Tour</span>
           </a>
-          <a href="#waste-sorter" class="pop-btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-black sm:w-auto">
-            <i data-lucide="sparkles" class="h-4 w-4 text-[#EA580C]"></i>
-            Explore Live Demo
+          <a href="#waste-sorter" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-skyBorder bg-white px-6 py-3.5 text-sm font-semibold text-heading transition hover:bg-cyanTint sm:w-auto">
+            <i data-lucide="sparkles" class="h-4 w-4 text-cyanMain"></i>
+            <span data-i18n="hero.ctaDemo">Try Waste Sorter</span>
           </a>
         </div>
 
-        <!-- 3-Stat Pop Highlight Bar -->
-        <div class="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
-          <div class="pop-border pop-shadow card-hover rounded-2xl bg-white px-6 py-5">
-            <div class="font-display text-2xl font-extrabold text-black sm:text-3xl">80–90%</div>
-            <div class="mt-1 text-xs font-bold uppercase tracking-wider text-slate-700">Waste Diverted</div>
+        <!-- Calm 3-Stat Row -->
+        <div class="mx-auto mt-16 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="calm-card p-6">
+            <div class="font-display text-3xl font-bold text-[#0284C7]">80–90%</div>
+            <div data-i18n="hero.stat1" class="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">Waste Diverted</div>
           </div>
-          <div class="pop-border pop-shadow card-hover rounded-2xl bg-[#FEF08A] px-6 py-5">
-            <div class="font-display text-2xl font-extrabold text-black sm:text-3xl">3x Faster</div>
-            <div class="mt-1 text-xs font-bold uppercase tracking-wider text-slate-800">Processing</div>
+          <div class="calm-card p-6">
+            <div class="font-display text-3xl font-bold text-[#0284C7]">3x</div>
+            <div data-i18n="hero.stat2" class="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">Faster Processing</div>
           </div>
-          <div class="pop-border pop-shadow card-hover rounded-2xl bg-[#E0F2FE] px-6 py-5">
-            <div class="font-display text-2xl font-extrabold text-black sm:text-3xl">100%</div>
-            <div class="mt-1 text-xs font-bold uppercase tracking-wider text-slate-800">Digital Compliance</div>
+          <div class="calm-card p-6">
+            <div class="font-display text-3xl font-bold text-[#0284C7]">100%</div>
+            <div data-i18n="hero.stat3" class="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">Digital Compliance</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         3. DEDICATED "HOW IT WORKS" VIDEO SECTION (LIGHT BLUE)
+         3. HOW IT WORKS + 60-SECOND INTERACTIVE TOUR (WHITE)
     ========================================================== -->
-    <section id="how-it-works" class="relative overflow-hidden border-t-[2.5px] border-black bg-gradient-to-b from-[#BAE6FD] to-[#E0F2FE] py-20 text-black sm:py-24">
+    <section id="how-it-works" class="border-t border-softBorder bg-white py-20 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
-          <span class="pop-border pop-shadow-sm inline-flex items-center rounded-full bg-[#67E8F9] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
-            Workflow Overview
+          <span data-i18n="tour.eyebrow" class="inline-flex items-center rounded-full border border-skyBorder bg-cyanTint px-3.5 py-1 text-xs font-semibold text-[#0284C7]">
+            Live Workflow
           </span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
+          <h2 data-i18n="tour.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
             See How Cyclie Works in 60 Seconds
           </h2>
-          <p class="mt-3 text-base font-medium text-slate-800">
-            From your building's waste room to verified recycling and cement kiln co-processing—fully tracked.
+          <p data-i18n="tour.subtitle" class="mt-3 text-base text-muted">
+            Live calculated data from home sorting to recycler pickup and Eco-Store rewards.
           </p>
         </div>
 
-        <!-- 16:9 Interactive 60-Second React + Framer Motion Live Dashboard Tour -->
         <div class="reveal mx-auto mt-12 max-w-4xl">
-          <div id="video-showcase" class="pop-shadow-lg relative w-full overflow-hidden rounded-2xl border-[3px] border-black bg-[#ECFEFF]">
+          <div id="video-showcase" class="overflow-hidden rounded-2xl border border-skyBorder bg-skyIce shadow-sm">
             <div id="landing-tour-root" class="w-full">
-              <div class="flex aspect-video w-full items-center justify-center p-6 text-sm font-bold text-slate-700">
+              <div class="flex aspect-video w-full items-center justify-center p-6 text-sm font-medium text-muted">
                 Loading 60-Second Interactive Live Tour...
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 3 Horizontal Step Cards -->
         <div class="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3">
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-white p-6">
-            <div class="flex items-center justify-between">
-              <span class="pop-border flex h-10 w-10 items-center justify-center rounded-xl bg-[#67E8F9] text-black">
-                <i data-lucide="split" class="h-5 w-5"></i>
-              </span>
-              <span class="font-display text-xs font-extrabold uppercase tracking-wider text-black">Step 01</span>
-            </div>
-            <h3 class="font-display mt-4 text-lg font-extrabold text-black">Segregate at Source</h3>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-800">
-              Residents & staff sort wet, dry, and non-recyclable waste using our simple web guide.
+          <div class="reveal calm-card p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyanTint text-[#0284C7]">
+              <i data-lucide="split" class="h-5 w-5"></i>
+            </span>
+            <h3 data-i18n="tour.step1Title" class="font-display mt-4 text-lg font-bold text-heading">Segregate at Source</h3>
+            <p data-i18n="tour.step1Desc" class="mt-2 text-sm text-muted">
+              Residents separate wet, dry, sanitary, and hazardous waste cleanly.
             </p>
           </div>
 
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FEF9C3] p-6">
-            <div class="flex items-center justify-between">
-              <span class="pop-border flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDE047] text-black">
-                <i data-lucide="truck" class="h-5 w-5"></i>
-              </span>
-              <span class="font-display text-xs font-extrabold uppercase tracking-wider text-black">Step 02</span>
-            </div>
-            <h3 class="font-display mt-4 text-lg font-extrabold text-black">Direct Recycler Pickup</h3>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-800">
-              Clean dry waste is auto-scheduled for pickup by verified local recyclers.
+          <div class="reveal calm-card p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyanTint text-[#0284C7]">
+              <i data-lucide="truck" class="h-5 w-5"></i>
+            </span>
+            <h3 data-i18n="tour.step2Title" class="font-display mt-4 text-lg font-bold text-heading">Direct Recycler Pickup</h3>
+            <p data-i18n="tour.step2Desc" class="mt-2 text-sm text-muted">
+              Clean scrap goes straight to kabadiwalas and verified NCR recyclers.
             </p>
           </div>
 
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FFEDD5] p-6">
-            <div class="flex items-center justify-between">
-              <span class="pop-border flex h-10 w-10 items-center justify-center rounded-xl bg-[#FB923C] text-black">
-                <i data-lucide="flame" class="h-5 w-5"></i>
-              </span>
-              <span class="font-display text-xs font-extrabold uppercase tracking-wider text-black">Step 03</span>
-            </div>
-            <h3 class="font-display mt-4 text-lg font-extrabold text-black">Zero-Landfill Diversion</h3>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-800">
-              Non-recyclable wrappers are routed to cement kilns as Refuse-Derived Fuel (RDF).
+          <div class="reveal calm-card p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyanTint text-[#0284C7]">
+              <i data-lucide="factory" class="h-5 w-5"></i>
+            </span>
+            <h3 data-i18n="tour.step3Title" class="font-display mt-4 text-lg font-bold text-heading">Zero-Landfill Diversion</h3>
+            <p data-i18n="tour.step3Desc" class="mt-2 text-sm text-muted">
+              Dry wrappers fuel cement kilns as RDF instead of overflowing landfills.
             </p>
           </div>
         </div>
@@ -337,228 +277,87 @@
     </section>
 
     <!-- =========================================================
-         4. THE PROBLEM VS. OUR SOLUTION (SUNNY YELLOW BACKGROUND)
+         4. EVIDENCE & REAL SOLUTIONS (SOFT ICE BLUE #F0F9FF)
     ========================================================== -->
-    <section class="border-t-[2.5px] border-black bg-gradient-to-b from-[#FEF9C3] to-[#FEF08A] py-20 sm:py-24">
+    <section id="evidence" class="border-t border-softBorder bg-skyIce py-20 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
-          <span class="pop-border pop-shadow-sm inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
-            Why Switch
+          <span data-i18n="evidence.eyebrow" class="inline-flex items-center rounded-full border border-skyBorder bg-white px-3.5 py-1 text-xs font-semibold text-[#0284C7]">
+            Proven Field Solutions
           </span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
-            From Broken Dump Yards to Circular Logistics
-          </h2>
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <!-- Left Card: The Current System -->
-          <div class="reveal pop-border pop-shadow rounded-2xl bg-[#FFEDD5] p-8">
-            <div class="pop-border inline-flex items-center gap-2 rounded-full bg-[#FB923C] px-3 py-1 text-xs font-extrabold text-black">
-              <i data-lucide="alert-circle" class="h-3.5 w-3.5"></i>
-              Status Quo
-            </div>
-            <h3 class="font-display mt-4 text-2xl font-extrabold text-black">The Current System</h3>
-            <p class="mt-2 text-sm font-medium text-slate-800">Why 70%+ of recyclable value is lost before it ever reaches a plant.</p>
-
-            <ul class="mt-6 space-y-4">
-              <li class="flex items-start gap-3">
-                <span class="pop-border mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FB923C] text-black">
-                  <i data-lucide="x" class="h-3.5 w-3.5"></i>
-                </span>
-                <div>
-                  <p class="text-sm font-bold text-black">Mixed Wet & Dry Waste</p>
-                  <p class="text-sm font-medium text-slate-800">Organic kitchen waste contaminates paper, cardboard, and plastics at the bin level.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="pop-border mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FB923C] text-black">
-                  <i data-lucide="x" class="h-3.5 w-3.5"></i>
-                </span>
-                <div>
-                  <p class="text-sm font-bold text-black">Slow Manual Dump-Yard Sorting</p>
-                  <p class="text-sm font-medium text-slate-800">Informal middlemen and manual sorting yards cause bottlenecks, delays, and zero traceability.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="pop-border mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FB923C] text-black">
-                  <i data-lucide="x" class="h-3.5 w-3.5"></i>
-                </span>
-                <div>
-                  <p class="text-sm font-bold text-black">Growing Landfills</p>
-                  <p class="text-sm font-medium text-slate-800">Multi-layered wrappers have no local buyer and end up burning or piling in overflowing landfills.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Right Card: The Cyclie Way -->
-          <div class="reveal pop-border pop-shadow rounded-2xl bg-[#A5F3FC] p-8">
-            <div class="pop-border inline-flex items-center gap-2 rounded-full bg-[#22D3EE] px-3 py-1 text-xs font-extrabold text-black">
-              <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
-              Zero-Landfill Standard
-            </div>
-            <h3 class="font-display mt-4 text-2xl font-extrabold text-black">The Cyclie Way</h3>
-            <p class="mt-2 text-sm font-medium text-slate-900">Clean, predictable, and digitally verified waste diversion for every building.</p>
-
-            <ul class="mt-6 space-y-4">
-              <li class="flex items-start gap-3">
-                <span class="pop-border mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDE047] text-black">
-                  <i data-lucide="check" class="h-3.5 w-3.5"></i>
-                </span>
-                <div>
-                  <p class="text-sm font-bold text-black">Clean Source Segregation</p>
-                  <p class="text-sm font-medium text-slate-900">3-stream separation guided by an instant resident waste sorter and daily weight logs.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="pop-border mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDE047] text-black">
-                  <i data-lucide="check" class="h-3.5 w-3.5"></i>
-                </span>
-                <div>
-                  <p class="text-sm font-bold text-black">Automated Logistics</p>
-                  <p class="text-sm font-medium text-slate-900">Direct pickup matching with verified local recyclers—3x faster processing with zero middlemen.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="pop-border mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDE047] text-black">
-                  <i data-lucide="check" class="h-3.5 w-3.5"></i>
-                </span>
-                <div>
-                  <p class="text-sm font-bold text-black">Verified Recycling & Industrial Co-Processing</p>
-                  <p class="text-sm font-medium text-slate-900">Recyclables go to mills, and non-recyclable wrappers fuel cement kilns as RDF with audit trails.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         4.5. THE EVIDENCE: REAL SOLUTIONS THAT WORK
-    ========================================================== -->
-    <section id="evidence" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#E0F2FE] to-[#ECFEFF] py-20 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-3xl text-center">
-          <span class="pop-border pop-shadow-sm inline-flex items-center rounded-full bg-[#D1FAE5] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
-            Real-World Proof &amp; Citations
-          </span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
+          <h2 data-i18n="evidence.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
             The Evidence: Real Solutions That Work
           </h2>
-          <p class="mt-3 text-base font-medium text-slate-800">
-            Built around proven Delhi NCR &amp; Ghaziabad field practices that keep clean scrap out of overflowing dumps like Ghazipur.
+          <p data-i18n="evidence.subtitle" class="mt-3 text-base text-muted">
+            Practical source-segregation and recovery practices built for Delhi NCR &amp; Ghaziabad.
           </p>
         </div>
 
-        <!-- 4 High-Contrast Cited Evidence Cards -->
         <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Evidence Card 1: 4-Way Source Segregation -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-white p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#D1FAE5] px-3 py-1 text-xs font-extrabold text-[#065F46]">
-                <i data-lucide="split" class="h-3.5 w-3.5"></i>
-                Source Segregation
-              </span>
-              <span class="text-xs font-extrabold text-slate-700">Cited: HECS – Hubert Enviro Care Systems</span>
-            </div>
-            <h3 class="font-display mt-4 text-xl font-extrabold text-black">4-Way Source Segregation</h3>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-800">
-              Separating wet waste, dry recyclables, sanitary waste, and domestic hazardous waste (batteries, expired medicines, bulbs) stops food waste from contaminating clean paper, glass, metal, and rigid plastics.
+          <div class="reveal calm-card p-6">
+            <h3 data-i18n="evidence.e1Title" class="font-display text-lg font-bold text-heading">4-Way Source Segregation (HECS)</h3>
+            <p data-i18n="evidence.e1Desc" class="mt-2 text-sm leading-relaxed text-muted">
+              Separating wet, dry, sanitary, and hazardous waste keeps paper, glass, and plastic uncontaminated.
             </p>
           </div>
 
-          <!-- Evidence Card 2: Safe E-Waste & Kabadiwala Routing -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FEF9C3] p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#67E8F9] px-3 py-1 text-xs font-extrabold text-black">
-                <i data-lucide="cpu" class="h-3.5 w-3.5"></i>
-                NCR Recovery Chain
-              </span>
-              <span class="text-xs font-extrabold text-slate-800">Cited: UMSPCS &amp; Local NCR Recyclers</span>
-            </div>
-            <h3 class="font-display mt-4 text-xl font-extrabold text-black">Safe E-Waste &amp; Kabadiwala Routing</h3>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-900">
-              Routing clean dry scrap to local <em>kabadiwalas</em> and handing off phones, chargers, and cables to licensed Ghaziabad/Delhi NCR e-waste recyclers keeps toxic waste out of regular bins.
+          <div class="reveal calm-card p-6">
+            <h3 data-i18n="evidence.e2Title" class="font-display text-lg font-bold text-heading">Kabadiwala &amp; E-Waste Routing (UMSPCS)</h3>
+            <p data-i18n="evidence.e2Desc" class="mt-2 text-sm leading-relaxed text-muted">
+              Clean scrap goes to local kabadiwalas while phones and chargers go to licensed NCR dismantlers.
             </p>
           </div>
 
-          <!-- Evidence Card 3: Repair, Donate & Community Swaps -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FFEDD5] p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#FB923C] px-3 py-1 text-xs font-extrabold text-black">
-                <i data-lucide="heart-handshake" class="h-3.5 w-3.5"></i>
-                Neighborhood Drives
-              </span>
-              <span class="text-xs font-extrabold text-slate-800">Cited: World Cleanup Day &amp; EcoWise</span>
-            </div>
-            <h3 class="font-display mt-4 text-xl font-extrabold text-black">Repair, Donate &amp; Community Swaps</h3>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-900">
-              Fixing clothes, shoes, and small appliances, donating usable items to staff/charities, and hosting society e-waste, book/toy, and cloth-bag drives cuts landfill volume at the neighborhood level.
+          <div class="reveal calm-card p-6">
+            <h3 data-i18n="evidence.e3Title" class="font-display text-lg font-bold text-heading">Repair, Donate &amp; Swaps (EcoWise)</h3>
+            <p data-i18n="evidence.e3Desc" class="mt-2 text-sm leading-relaxed text-muted">
+              Clothes repair camps, donations, book swaps, and cloth-bag drives cut neighborhood waste.
             </p>
           </div>
 
-          <!-- Evidence Card 4: Cutting Single-Use Plastics & Food Waste -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#CFFAFE] p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-3 py-1 text-xs font-extrabold text-black">
-                <i data-lucide="leaf" class="h-3.5 w-3.5"></i>
-                Daily Reduction
-              </span>
-              <span class="text-xs font-extrabold text-slate-800">Practical Household Habits</span>
-            </div>
-            <h3 class="font-display mt-4 text-xl font-extrabold text-black">Cutting Single-Use Plastics &amp; Food Waste</h3>
-            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-900">
-              Switching from sachets to pH-balanced shampoo bars (1 bar = 2–3 plastic bottles, lasting 50–80 washes) or refill stations, plus using a fridge &ldquo;use first&rdquo; spot and meal planning to prevent food spoilage.
+          <div class="reveal calm-card p-6">
+            <h3 data-i18n="evidence.e4Title" class="font-display text-lg font-bold text-heading">Zero-Plastic &amp; Food Habits</h3>
+            <p data-i18n="evidence.e4Desc" class="mt-2 text-sm leading-relaxed text-muted">
+              Shampoo bars replace 2–3 plastic bottles, while fridge &ldquo;use-first&rdquo; spots cut food spoilage.
             </p>
           </div>
         </div>
 
-        <!-- 3-Slot Photo Evidence Gallery (Easy Custom Photo Swap) -->
-        <div class="mt-12">
-          <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display text-xl font-extrabold text-black">Field &amp; Project Photo Evidence</h3>
-            <span class="pop-border rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-700">Delhi NCR &amp; Ghaziabad Field Notes</span>
+        <!-- 3-Slot Photo Evidence Gallery -->
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- REPLACE WITH MY EVIDENCE PHOTO 1 -->
+          <div class="reveal calm-card overflow-hidden">
+            <div class="flex h-36 flex-col items-center justify-center border-b border-softBorder bg-cyanTint p-4 text-center">
+              <i data-lucide="camera" class="h-6 w-6 text-[#0284C7]"></i>
+              <p class="mt-2 text-xs font-semibold text-[#0284C7]">Ghazipur Landfill Evidence (Photo 1)</p>
+            </div>
+            <div class="p-4">
+              <p class="text-xs font-semibold text-heading">~70 Acres Mixed Waste</p>
+              <p class="mt-1 text-xs text-muted">Food waste spoils recyclables when binned together.</p>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <!-- REPLACE WITH MY EVIDENCE PHOTO 1 -->
-            <div class="reveal pop-border pop-shadow overflow-hidden rounded-2xl bg-white">
-              <div class="flex h-44 flex-col items-center justify-center border-b-2 border-black bg-[#FFEDD5] p-4 text-center">
-                <i data-lucide="camera" class="h-8 w-8 text-black"></i>
-                <p class="mt-2 text-xs font-extrabold text-black">Ghazipur Landfill Reality</p>
-                <p class="mt-0.5 text-[11px] font-semibold text-slate-700">Drop project photo 1 in index.html</p>
-              </div>
-              <div class="p-4">
-                <p class="text-sm font-extrabold text-black">Mixed Waste Overload (~70 Acres)</p>
-                <p class="mt-1 text-xs font-medium text-slate-700">When wet food scraps mix with dry paper &amp; plastic, recyclables lose value and pile up at East Delhi dumps.</p>
-              </div>
+          <!-- REPLACE WITH MY EVIDENCE PHOTO 2 -->
+          <div class="reveal calm-card overflow-hidden">
+            <div class="flex h-36 flex-col items-center justify-center border-b border-softBorder bg-cyanTint p-4 text-center">
+              <i data-lucide="recycle" class="h-6 w-6 text-[#0284C7]"></i>
+              <p class="mt-2 text-xs font-semibold text-[#0284C7]">4-Way Home Sort (Photo 2)</p>
             </div>
-
-            <!-- REPLACE WITH MY EVIDENCE PHOTO 2 -->
-            <div class="reveal pop-border pop-shadow overflow-hidden rounded-2xl bg-white">
-              <div class="flex h-44 flex-col items-center justify-center border-b-2 border-black bg-[#D1FAE5] p-4 text-center">
-                <i data-lucide="recycle" class="h-8 w-8 text-black"></i>
-                <p class="mt-2 text-xs font-extrabold text-black">4-Way Kitchen Bin Setup</p>
-                <p class="mt-0.5 text-[11px] font-semibold text-slate-700">Drop project photo 2 in index.html</p>
-              </div>
-              <div class="p-4">
-                <p class="text-sm font-extrabold text-black">Clean Source Separation (HECS Model)</p>
-                <p class="mt-1 text-xs font-medium text-slate-700">Wet compost, dry kabadiwala scrap, sanitary, and hazardous e-waste sorted right at the household level.</p>
-              </div>
+            <div class="p-4">
+              <p class="text-xs font-semibold text-heading">Clean Source Separation</p>
+              <p class="mt-1 text-xs text-muted">Wet, dry, sanitary, and hazardous sorted cleanly.</p>
             </div>
+          </div>
 
-            <!-- REPLACE WITH MY EVIDENCE PHOTO 3 -->
-            <div class="reveal pop-border pop-shadow overflow-hidden rounded-2xl bg-white">
-              <div class="flex h-44 flex-col items-center justify-center border-b-2 border-black bg-[#E0F2FE] p-4 text-center">
-                <i data-lucide="shopping-bag" class="h-8 w-8 text-black"></i>
-                <p class="mt-2 text-xs font-extrabold text-black">Society Drives &amp; Plastic-Free Swaps</p>
-                <p class="mt-0.5 text-[11px] font-semibold text-slate-700">Drop project photo 3 in index.html</p>
-              </div>
-              <div class="p-4">
-                <p class="text-sm font-extrabold text-black">Cloth-Bag, E-Waste &amp; Refill Action</p>
-                <p class="mt-1 text-xs font-medium text-slate-700">Residents trading single-use sachets and bags for shampoo bars, cloth totes, and licensed NCR e-waste drives.</p>
-              </div>
+          <!-- REPLACE WITH MY EVIDENCE PHOTO 3 -->
+          <div class="reveal calm-card overflow-hidden">
+            <div class="flex h-36 flex-col items-center justify-center border-b border-softBorder bg-cyanTint p-4 text-center">
+              <i data-lucide="shopping-bag" class="h-6 w-6 text-[#0284C7]"></i>
+              <p class="mt-2 text-xs font-semibold text-[#0284C7]">Society Drives (Photo 3)</p>
+            </div>
+            <div class="p-4">
+              <p class="text-xs font-semibold text-heading">Plastic-Free Switches</p>
+              <p class="mt-1 text-xs text-muted">Cloth bags, refill stations, and e-waste drop-offs.</p>
             </div>
           </div>
         </div>
@@ -566,229 +365,104 @@
     </section>
 
     <!-- =========================================================
-         5. CORE PLATFORM FEATURES (BRIGHT CYAN + ANIMATED FLOW LINES)
+         5. INTERACTIVE WASTE SORTER & IMPACT PREVIEW (WHITE)
     ========================================================== -->
-    <section id="features" class="relative overflow-hidden border-t-[2.5px] border-black bg-gradient-to-br from-[#67E8F9] via-[#A5F3FC] to-[#BAE6FD] py-20 sm:py-24">
-      <!-- Animated Flow-Lines Backdrop -->
-      <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-45" aria-hidden="true">
-        <svg class="h-full w-full" viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none">
-          <path d="M-40 160 C 320 80, 520 340, 1240 190" stroke="#000000" stroke-width="2" class="flow-path-animated" />
-          <path d="M-40 520 C 380 620, 740 340, 1240 490" stroke="#EA580C" stroke-width="2.5" class="flow-path-animated" style="animation-duration: 8s;" />
-        </svg>
-      </div>
-
-      <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <span class="pop-border pop-shadow-sm inline-flex items-center rounded-full bg-[#FDE047] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
-            Platform Capabilities
-          </span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
-            Everything Needed to Run a Zero-Landfill Building
-          </h2>
-          <p class="mt-3 text-base font-medium text-slate-900">
-            Built for facility managers, RWAs, schools, and sustainability teams.
-          </p>
-        </div>
-
-        <!-- Clean Logistics Flow Pill Strip -->
-        <div class="reveal pop-border pop-shadow-sm mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-black">
-          <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full border border-black bg-[#22D3EE]"></span> Buildings</span>
-          <i data-lucide="arrow-right" class="h-3.5 w-3.5 text-black"></i>
-          <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full border border-black bg-[#FDE047]"></span> Verified Recyclers</span>
-          <i data-lucide="arrow-right" class="h-3.5 w-3.5 text-black"></i>
-          <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full border border-black bg-[#FB923C]"></span> Cement Kilns (RDF)</span>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Feature 1 -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-white p-8">
-            <div class="pop-border flex h-12 w-12 items-center justify-center rounded-xl bg-[#67E8F9] text-black">
-              <i data-lucide="scale" class="h-6 w-6"></i>
-            </div>
-            <h3 class="font-display mt-5 text-xl font-extrabold text-black">Smart Source-Segregation Tracker</h3>
-            <p class="mt-2.5 text-sm font-medium leading-relaxed text-slate-800">
-              Daily weight logging for wet, dry, and non-recyclable waste. Spot contamination trends early and reward high-performing wings or floors.
-            </p>
-          </div>
-
-          <!-- Feature 2 -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FEF9C3] p-8">
-            <div class="pop-border flex h-12 w-12 items-center justify-center rounded-xl bg-[#FDE047] text-black">
-              <i data-lucide="arrow-left-right" class="h-6 w-6"></i>
-            </div>
-            <h3 class="font-display mt-5 text-xl font-extrabold text-black">Direct-to-Recycler Marketplace</h3>
-            <p class="mt-2.5 text-sm font-medium leading-relaxed text-slate-800">
-              Automatic bulk pickup matching that cuts out delays and middlemen. Get transparent pricing and guaranteed scheduled collections.
-            </p>
-          </div>
-
-          <!-- Feature 3 -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FFEDD5] p-8">
-            <div class="flex items-center justify-between">
-              <div class="pop-border flex h-12 w-12 items-center justify-center rounded-xl bg-[#FB923C] text-black">
-                <i data-lucide="layers" class="h-6 w-6"></i>
-              </div>
-              <span class="pop-border rounded-full bg-white px-2.5 py-1 text-[11px] font-extrabold text-black">RDF & Cement Kilns</span>
-            </div>
-            <h3 class="font-display mt-5 text-xl font-extrabold text-black">Non-Recyclable Diversion Channel</h3>
-            <p class="mt-2.5 text-sm font-medium leading-relaxed text-slate-800">
-              Groups multi-layered plastics (wrappers, packets) across nearby buildings for cement factories and road-construction plants.
-            </p>
-          </div>
-
-          <!-- Feature 4 -->
-          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#E0F2FE] p-8">
-            <div class="pop-border flex h-12 w-12 items-center justify-center rounded-xl bg-[#7DD3FC] text-black">
-              <i data-lucide="bar-chart-3" class="h-6 w-6"></i>
-            </div>
-            <h3 class="font-display mt-5 text-xl font-extrabold text-black">Live Impact & Compliance Dashboard</h3>
-            <p class="mt-2.5 text-sm font-medium leading-relaxed text-slate-800">
-              Tracks kg diverted, CO2 saved, and generates monthly municipal compliance certificates ready for audits and ESG reports.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         6. INTERACTIVE DEMO STRIP (WARM ORANGE/PEACH BACKGROUND)
-    ========================================================== -->
-    <section id="waste-sorter" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#FFEDD5] to-[#FED7AA] py-20 sm:py-24">
+    <section id="waste-sorter" class="border-t border-softBorder bg-white py-20 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
-          <div class="pop-border pop-shadow-sm mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#22D3EE] px-3.5 py-1 text-xs font-extrabold text-black">
-            <i data-lucide="zap" class="h-3.5 w-3.5"></i>
-            Interactive Live Preview
-          </div>
-          <h2 class="font-display text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
-            Try the Smart Waste Sorter & Impact View
+          <span data-i18n="sorter.eyebrow" class="inline-flex items-center rounded-full border border-skyBorder bg-cyanTint px-3.5 py-1 text-xs font-semibold text-[#0284C7]">
+            Interactive Demo
+          </span>
+          <h2 data-i18n="sorter.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            Smart Waste Sorter &amp; Live Impact
           </h2>
-          <p class="mt-3 text-base font-medium text-slate-900">
-            Type any everyday item or click a sample below to see its exact bin and Cyclie diversion route.
+          <p data-i18n="sorter.subtitle" class="mt-3 text-base text-muted">
+            Search or click any household item to see its exact bin and destination.
           </p>
         </div>
 
         <div class="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <!-- Left: Interactive Waste-Sorter Widget (7 cols) -->
-          <div class="reveal pop-border pop-shadow rounded-2xl bg-white p-6 sm:p-8 lg:col-span-7">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display text-lg font-extrabold text-black">Interactive Waste-Sorter Widget</h3>
-              <span class="pop-border rounded-full bg-[#FEF08A] px-2.5 py-1 text-xs font-bold text-black">Resident Guide</span>
-            </div>
-
-            <!-- Search Input -->
-            <form id="sorter-form" class="mt-5 flex gap-2">
+          <!-- Left: Waste Sorter Widget -->
+          <div class="reveal calm-card p-6 sm:p-8 lg:col-span-7">
+            <form id="sorter-form" class="flex gap-2">
               <div class="relative flex-1">
-                <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black"></i>
+                <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"></i>
                 <input
                   id="sorter-input"
                   type="text"
-                  placeholder="Type an item (e.g., Chips Packet, Milk Carton, Banana Peel)..."
-                  class="pop-border w-full rounded-xl bg-[#ECFEFF] py-3 pl-10 pr-4 text-sm font-medium text-black placeholder:text-slate-600 focus:bg-white focus:outline-none"
+                  data-i18n-placeholder="sorter.placeholder"
+                  placeholder="Type an item (e.g., Chips Packet, Milk Carton)..."
+                  class="w-full rounded-xl border border-skyBorder bg-white py-3 pl-10 pr-4 text-sm text-heading placeholder:text-slate-400 focus:border-cyanMain focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
-              <button type="submit" class="pop-btn rounded-xl bg-[#FB923C] px-5 py-3 text-sm font-extrabold text-black">
+              <button type="submit" data-i18n="sorter.checkBtn" class="rounded-xl bg-cyanMain px-5 py-3 text-sm font-semibold text-white transition hover:bg-skyMain">
                 Check
               </button>
             </form>
 
-            <!-- Quick-Select Sample Chips -->
             <div class="mt-4">
-              <span class="text-xs font-bold text-slate-700">Try common items:</span>
+              <span data-i18n="sorter.tryLabel" class="text-xs font-semibold text-muted">Common items:</span>
               <div class="mt-2 flex flex-wrap gap-2" id="sorter-chips">
-                <button type="button" data-item="Chips Packet" class="sorter-chip pop-btn rounded-lg bg-[#FFEDD5] px-3 py-1.5 text-xs font-bold text-black">
-                  Chips Packet
-                </button>
-                <button type="button" data-item="Milk Carton" class="sorter-chip pop-btn rounded-lg bg-[#CFFAFE] px-3 py-1.5 text-xs font-bold text-black">
-                  Milk Carton
-                </button>
-                <button type="button" data-item="Cardboard Box" class="sorter-chip pop-btn rounded-lg bg-[#E0F2FE] px-3 py-1.5 text-xs font-bold text-black">
-                  Cardboard Box
-                </button>
-                <button type="button" data-item="Kitchen Scraps" class="sorter-chip pop-btn rounded-lg bg-[#FEF9C3] px-3 py-1.5 text-xs font-bold text-black">
-                  Kitchen Scraps
-                </button>
-                <button type="button" data-item="Glass Bottle" class="sorter-chip pop-btn rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-black">
-                  Glass Bottle
-                </button>
+                <button type="button" data-item="Chips Packet" data-i18n="sorter.item1" class="sorter-chip rounded-lg border border-skyBorder bg-skyIce px-3 py-1.5 text-xs font-semibold text-heading transition hover:bg-cyanTint">Chips Packet</button>
+                <button type="button" data-item="Milk Carton" data-i18n="sorter.item2" class="sorter-chip rounded-lg border border-skyBorder bg-skyIce px-3 py-1.5 text-xs font-semibold text-heading transition hover:bg-cyanTint">Milk Carton</button>
+                <button type="button" data-item="Cardboard Box" data-i18n="sorter.item3" class="sorter-chip rounded-lg border border-skyBorder bg-skyIce px-3 py-1.5 text-xs font-semibold text-heading transition hover:bg-cyanTint">Cardboard Box</button>
+                <button type="button" data-item="Kitchen Scraps" data-i18n="sorter.item4" class="sorter-chip rounded-lg border border-skyBorder bg-skyIce px-3 py-1.5 text-xs font-semibold text-heading transition hover:bg-cyanTint">Kitchen Scraps</button>
+                <button type="button" data-item="Glass Bottle" data-i18n="sorter.item5" class="sorter-chip rounded-lg border border-skyBorder bg-skyIce px-3 py-1.5 text-xs font-semibold text-heading transition hover:bg-cyanTint">Glass Bottle</button>
               </div>
             </div>
 
-            <!-- Sorter Result Card -->
-            <div id="sorter-result" class="pop-border mt-6 rounded-xl bg-[#F0FDFA] p-5 transition-all">
+            <div id="sorter-result" class="mt-6 rounded-xl border border-softBorder bg-skyIce p-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span id="result-item-name" class="font-display text-base font-extrabold text-black">Chips Packet</span>
-                <span id="result-bin-badge" class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#FB923C] px-3 py-1 text-xs font-extrabold text-black">
-                  <span id="result-bin-dot" class="h-2 w-2 rounded-full bg-black"></span>
+                <span id="result-item-name" class="font-display text-base font-bold text-heading">Chips Packet</span>
+                <span id="result-bin-badge" class="inline-flex items-center gap-1.5 rounded-full border border-skyBorder bg-white px-3 py-1 text-xs font-semibold text-[#0284C7]">
+                  <span id="result-bin-dot" class="h-2 w-2 rounded-full bg-cyanMain"></span>
                   <span id="result-bin-label">Dry Non-Recyclable</span>
                 </span>
               </div>
-              <div class="pop-border mt-3 flex items-start gap-2.5 rounded-lg bg-white p-3.5">
-                <i data-lucide="route" class="mt-0.5 h-4 w-4 shrink-0 text-black"></i>
+              <div class="mt-3 flex items-start gap-2.5 rounded-xl border border-softBorder bg-white p-3.5">
+                <i data-lucide="route" class="mt-0.5 h-4 w-4 shrink-0 text-cyanMain"></i>
                 <div>
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Cyclie Diversion Route</p>
-                  <p id="result-route" class="mt-0.5 text-sm font-bold text-black">Dry Non-Recyclable → Routed to Cement Kiln as RDF</p>
+                  <p data-i18n="sorter.routeLabel" class="text-[11px] font-semibold uppercase tracking-wider text-muted">Diversion Route</p>
+                  <p id="result-route" class="mt-0.5 text-sm font-semibold text-heading">Dry Non-Recyclable → Routed to Cement Kiln as RDF</p>
                 </div>
               </div>
-              <p id="result-tip" class="mt-3 text-xs font-medium text-slate-800">
-                <strong class="text-black">Prep tip:</strong> Empty crumbs completely and keep dry—no rinsing required.
+              <p id="result-tip" class="mt-3 text-xs text-muted">
+                <strong data-i18n="sorter.tipLabel" class="text-heading">Prep tip:</strong> Empty crumbs completely and keep dry.
               </p>
             </div>
           </div>
 
-          <!-- Right: Live Impact Dashboard Preview Card (5 cols) -->
-          <div id="impact" class="reveal pop-border pop-shadow rounded-2xl bg-[#CFFAFE] p-6 sm:p-8 lg:col-span-5">
-            <div class="flex items-center justify-between border-b-2 border-black pb-4">
+          <!-- Right: Live Impact Preview Card -->
+          <div id="impact" class="reveal calm-card bg-skyIce p-6 sm:p-8 lg:col-span-5">
+            <div class="flex items-center justify-between border-b border-softBorder pb-4">
               <div>
-                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Live Impact Dashboard</p>
-                <h3 class="font-display mt-0.5 text-base font-extrabold text-black">Greenwood Residency (RWA)</h3>
+                <p data-i18n="impact.title" class="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">Live Impact Preview</p>
+                <h3 class="font-display mt-0.5 text-base font-bold text-heading">Greenview Residency RWA</h3>
               </div>
-              <span class="pop-border inline-flex items-center gap-1 rounded-full bg-[#FDE047] px-2.5 py-1 text-xs font-extrabold text-black">
-                <span class="h-2 w-2 rounded-full bg-black"></span>
-                Active
-              </span>
+              <span class="rounded-full border border-skyBorder bg-white px-2.5 py-1 text-xs font-semibold text-[#0284C7]">Active</span>
             </div>
 
-            <!-- Key Metric 1 -->
-            <div class="pop-border mt-5 rounded-xl bg-white p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-700">Waste Diverted This Month</span>
-                <i data-lucide="trending-up" class="h-4 w-4 text-black"></i>
-              </div>
-              <div class="font-display mt-1 text-3xl font-extrabold text-black">1,240 kg</div>
-              <p class="mt-1 text-xs font-bold text-[#0E7490]">↑ 14% vs last month • 1,860 kg CO₂e saved</p>
+            <div class="mt-5 rounded-xl border border-softBorder bg-white p-4">
+              <span data-i18n="impact.divertedLabel" class="text-xs font-medium text-muted">Diverted This Month</span>
+              <div class="font-display mt-1 text-3xl font-bold text-heading">1,240 kg</div>
             </div>
 
-            <!-- Key Metric 2 & Progress -->
-            <div class="pop-border mt-4 rounded-xl bg-[#FEF9C3] p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-800">Recycling & Diversion Rate</span>
-                <span class="font-display text-sm font-extrabold text-black">84%</span>
+            <div class="mt-4 rounded-xl border border-softBorder bg-white p-4">
+              <div class="flex items-center justify-between text-xs">
+                <span data-i18n="impact.rateLabel" class="font-medium text-muted">Diversion Rate</span>
+                <span class="font-bold text-[#0284C7]">84%</span>
               </div>
-              <div class="pop-border mt-2.5 h-3 w-full overflow-hidden rounded-full bg-white">
-                <div class="h-full border-r-2 border-black bg-[#FB923C]" style="width: 84%"></div>
-              </div>
-              <div class="mt-2.5 flex justify-between text-[11px] font-bold text-black">
-                <span>Wet: 520 kg</span>
-                <span>Dry: 490 kg</span>
-                <span>RDF: 230 kg</span>
+              <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-softBorder">
+                <div class="h-full rounded-full bg-cyanMain" style="width: 84%"></div>
               </div>
             </div>
 
-            <!-- Key Metric 3: Next Pickup -->
-            <div class="pop-border mt-4 flex items-center justify-between rounded-xl bg-white p-4">
-              <div class="flex items-center gap-3">
-                <span class="pop-border flex h-9 w-9 items-center justify-center rounded-lg bg-[#22D3EE] text-black">
-                  <i data-lucide="calendar-clock" class="h-4 w-4"></i>
-                </span>
-                <div>
-                  <p class="text-xs font-bold text-slate-600">Next Verified Pickup</p>
-                  <p class="text-sm font-extrabold text-black">Tomorrow, 9:00 AM</p>
-                </div>
+            <div class="mt-4 flex items-center justify-between rounded-xl border border-skyBorder bg-cyanTint p-4">
+              <div>
+                <p data-i18n="impact.pickupLabel" class="text-xs font-medium text-muted">Next Pickup</p>
+                <p data-i18n="impact.pickupTime" class="text-sm font-bold text-heading">Tomorrow, 9:00 AM</p>
               </div>
-              <span class="pop-border rounded-lg bg-[#FDE047] px-2.5 py-1 text-xs font-extrabold text-black">
-                Confirmed
-              </span>
+              <i data-lucide="calendar-clock" class="h-5 w-5 text-[#0284C7]"></i>
             </div>
           </div>
         </div>
@@ -796,207 +470,141 @@
     </section>
 
     <!-- =========================================================
-         6.5. UPCYCLED & ZERO-WASTE ECO-STORE + EARN POINTS (REACT)
+         6. ECO-STORE & EARN POINTS (SOFT ICE BLUE #F0F9FF)
     ========================================================== -->
-    <section id="eco-store" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#FEF9C3] to-[#E0F2FE] py-20 sm:py-24">
+    <section id="eco-store" class="border-t border-softBorder bg-skyIce py-20 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
-          <span class="pop-border pop-shadow-sm inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
-            <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i>
-            Rewards &amp; Circular Store
+          <span data-i18n="store.eyebrow" class="inline-flex items-center rounded-full border border-skyBorder bg-white px-3.5 py-1 text-xs font-semibold text-[#0284C7]">
+            Circular Marketplace
           </span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
-            Eco-Store &amp; Home Segregation Points
+          <h2 data-i18n="store.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            Upcycled &amp; Zero-Waste Eco-Store
           </h2>
-          <p class="mt-3 text-base font-medium text-slate-900">
-            Earn Eco-Points by uploading photo proof of 4-way sorting or home composting—redeem them for plastic-free switches and NGO-crafted recycled goods.
+          <p data-i18n="store.subtitle" class="mt-3 text-base text-muted">
+            Redeem Eco-Points for plastic-free switches and NGO-crafted recycled products.
           </p>
         </div>
 
-        <div id="landing-ecostore-root" class="mt-10">
-          <div class="pop-border pop-shadow rounded-2xl bg-white p-8 text-center text-sm font-bold text-slate-700">
-            Loading Eco-Store Marketplace &amp; Photo Verification Hub...
+        <div id="landing-ecostore-root" class="mt-12">
+          <div class="calm-card p-8 text-center text-sm text-muted">
+            Loading Eco-Store &amp; Photo Upload Hub...
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         7. PRICING & BUSINESS MODEL SECTION (LIGHT BLUE + YELLOW/CYAN CARDS)
+         7. PRICING SECTION (PURE WHITE)
     ========================================================== -->
-    <section id="pricing" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#BAE6FD] to-[#E0F2FE] py-20 sm:py-24">
+    <section id="pricing" class="border-t border-softBorder bg-white py-20 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
-          <span class="pop-border pop-shadow-sm inline-flex items-center rounded-full bg-[#FFEDD5] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
-            Transparent Pricing
+          <span data-i18n="pricing.eyebrow" class="inline-flex items-center rounded-full border border-skyBorder bg-cyanTint px-3.5 py-1 text-xs font-semibold text-[#0284C7]">
+            Simple Plans
           </span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
-            Simple Plans for Every Building Size
+          <h2 data-i18n="pricing.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            Plans for Every Building Size
           </h2>
-          <p class="mt-3 text-base font-medium text-slate-900">
-            Start with digital segregation tracking or unlock full automated recycler & kiln logistics.
+          <p data-i18n="pricing.subtitle" class="mt-3 text-base text-muted">
+            Start with digital segregation logs or unlock full automated pickups.
           </p>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
-          <!-- Tier 1: Basic -->
-          <div class="reveal pop-border pop-shadow card-hover flex flex-col rounded-2xl bg-white p-8">
+        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div class="reveal calm-card flex flex-col justify-between p-8">
             <div>
-              <h3 class="font-display text-lg font-extrabold text-black">Basic</h3>
-              <p class="mt-1 text-xs font-bold text-slate-700">Schools & Small Societies</p>
+              <h3 data-i18n="pricing.basic" class="font-display text-lg font-bold text-heading">Basic</h3>
+              <p class="mt-1 text-xs text-muted">Schools &amp; Small Societies</p>
               <div class="mt-5 flex items-baseline gap-1">
-                <span class="font-display text-3xl font-extrabold text-black">₹2,500</span>
-                <span class="text-sm font-bold text-slate-700">/ month</span>
+                <span class="font-display text-3xl font-bold text-heading">₹2,500</span>
+                <span data-i18n="pricing.perMonth" class="text-sm text-muted">/ month</span>
               </div>
+              <ul class="mt-6 space-y-2.5 border-t border-softBorder pt-6 text-sm text-muted">
+                <li>✓ Daily segregation tracker</li>
+                <li>✓ Resident waste sorter</li>
+                <li>✓ Monthly impact reports</li>
+              </ul>
             </div>
-            <ul class="mt-6 flex-1 space-y-3 border-t-2 border-black pt-6 text-sm font-medium text-slate-800">
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Daily segregation weight tracker
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Resident & student waste sorter tool
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Monthly diversion impact reports
-              </li>
-            </ul>
-            <button type="button" data-open-modal="demo" data-plan="Basic" class="pop-btn mt-8 w-full rounded-xl bg-[#67E8F9] px-4 py-3 text-sm font-extrabold text-black">
-              Get Started
+            <button type="button" data-open-modal="demo" data-i18n="pricing.cta" class="mt-8 w-full rounded-xl border border-skyBorder bg-white px-4 py-3 text-sm font-semibold text-heading transition hover:bg-skyIce">
+              Book a Demo
             </button>
           </div>
 
-          <!-- Tier 2: Pro (Highlighted Most Popular in Sunny Yellow) -->
-          <div class="reveal pop-shadow-lg card-hover relative flex flex-col rounded-2xl border-[3px] border-black bg-[#FEF08A] p-8">
-            <div class="pop-border pop-shadow-sm absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-[#FB923C] px-4 py-1 text-xs font-extrabold text-black">
+          <div class="reveal relative flex flex-col justify-between rounded-2xl border-2 border-cyanMain bg-skyIce p-8 shadow-sm">
+            <span data-i18n="pricing.popular" class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-cyanMain px-3.5 py-1 text-xs font-semibold text-white">
               Most Popular
-            </div>
-            <div>
-              <h3 class="font-display text-lg font-extrabold text-black">Pro</h3>
-              <p class="mt-1 text-xs font-bold text-slate-800">Large Housing Societies (RWAs)</p>
-              <div class="mt-5 flex items-baseline gap-1">
-                <span class="font-display text-3xl font-extrabold text-black">₹6,000</span>
-                <span class="text-sm font-bold text-slate-800">/ month</span>
-              </div>
-            </div>
-            <ul class="mt-6 flex-1 space-y-3 border-t-2 border-black pt-6 text-sm font-semibold text-black">
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Everything in Basic
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Automated verified recycler pickups
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Cement kiln RDF wrapper diversion
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Monthly municipal compliance certificates
-              </li>
-            </ul>
-            <button type="button" data-open-modal="demo" data-plan="Pro" class="pop-btn mt-8 w-full rounded-xl bg-[#FB923C] px-4 py-3 text-sm font-extrabold text-black">
-              Book Pro Demo
-            </button>
-          </div>
-
-          <!-- Tier 3: Enterprise -->
-          <div class="reveal pop-border pop-shadow card-hover flex flex-col rounded-2xl bg-[#CFFAFE] p-8">
-            <div>
-              <h3 class="font-display text-lg font-extrabold text-black">Enterprise</h3>
-              <p class="mt-1 text-xs font-bold text-slate-800">Corporate Parks & Malls</p>
-              <div class="mt-5 flex items-baseline gap-1">
-                <span class="font-display text-3xl font-extrabold text-black">₹15,000+</span>
-                <span class="text-sm font-bold text-slate-800">/ month</span>
-              </div>
-            </div>
-            <ul class="mt-6 flex-1 space-y-3 border-t-2 border-black pt-6 text-sm font-medium text-slate-900">
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Multi-building unified dashboard
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Dedicated waste logistics fleet
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check" class="h-4 w-4 shrink-0 text-black"></i>
-                Custom ESG & BRSR audit reporting
-              </li>
-            </ul>
-            <button type="button" data-open-modal="demo" data-plan="Enterprise" class="pop-btn mt-8 w-full rounded-xl bg-white px-4 py-3 text-sm font-extrabold text-black">
-              Contact Sales
-            </button>
-          </div>
-        </div>
-
-        <!-- Ecosystem Revenue Streams Banner -->
-        <div class="reveal pop-border pop-shadow mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#FFEDD5] px-6 py-5 sm:flex-row sm:items-center">
-          <div class="flex items-center gap-3">
-            <span class="pop-border flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FB923C] text-black">
-              <i data-lucide="network" class="h-5 w-5"></i>
             </span>
             <div>
-              <p class="text-sm font-extrabold text-black">Additional Ecosystem Revenue Streams</p>
-              <p class="text-xs font-medium text-slate-900 sm:text-sm">
-                Powered by our <strong class="text-black">Verified Recycler Marketplace (5–10% commission)</strong> and <strong class="text-black">EPR Plastic Credits for Brands</strong>.
-              </p>
+              <h3 data-i18n="pricing.pro" class="font-display text-lg font-bold text-heading">Pro</h3>
+              <p class="mt-1 text-xs text-muted">Large Housing Societies (RWAs)</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-display text-3xl font-bold text-heading">₹6,000</span>
+                <span data-i18n="pricing.perMonth" class="text-sm text-muted">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 border-t border-skyBorder pt-6 text-sm text-heading">
+                <li>✓ Everything in Basic</li>
+                <li>✓ Automated recycler pickups</li>
+                <li>✓ Cement kiln RDF diversion</li>
+                <li>✓ Municipal compliance certificates</li>
+              </ul>
             </div>
+            <button type="button" data-open-modal="demo" data-i18n="pricing.cta" class="mt-8 w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-skyMain">
+              Book a Demo
+            </button>
           </div>
-          <button type="button" data-open-modal="demo" class="pop-btn shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-black">
-            Partner with us →
-          </button>
+
+          <div class="reveal calm-card flex flex-col justify-between p-8">
+            <div>
+              <h3 data-i18n="pricing.enterprise" class="font-display text-lg font-bold text-heading">Enterprise</h3>
+              <p class="mt-1 text-xs text-muted">Corporate Parks &amp; Malls</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-display text-3xl font-bold text-heading">₹15,000+</span>
+                <span data-i18n="pricing.perMonth" class="text-sm text-muted">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-2.5 border-t border-softBorder pt-6 text-sm text-muted">
+                <li>✓ Multi-building dashboard</li>
+                <li>✓ Dedicated logistics fleet</li>
+                <li>✓ Custom ESG &amp; EPR reporting</li>
+              </ul>
+            </div>
+            <button type="button" data-open-modal="demo" data-i18n="pricing.cta" class="mt-8 w-full rounded-xl border border-skyBorder bg-white px-4 py-3 text-sm font-semibold text-heading transition hover:bg-skyIce">
+              Book a Demo
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         7.5. COMMUNITY SURVEY SECTION (EMBEDDED GOOGLE FORM)
+         8. COMMUNITY SURVEY (EMBEDDED GOOGLE FORM, #F0F9FF)
     ========================================================== -->
-    <section id="survey" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#FFEDD5] to-[#FEF9C3] py-20 sm:py-24">
+    <section id="survey" class="border-t border-softBorder bg-skyIce py-20 sm:py-24">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div class="reveal text-center">
-          <span class="pop-border pop-shadow-sm inline-flex items-center gap-1.5 rounded-full bg-[#67E8F9] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
-            <i data-lucide="clipboard-check" class="h-3.5 w-3.5"></i>
-            Community Research &amp; Feedback
+          <span data-i18n="survey.eyebrow" class="inline-flex items-center rounded-full border border-skyBorder bg-white px-3.5 py-1 text-xs font-semibold text-[#0284C7]">
+            Community Feedback
           </span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
+          <h2 data-i18n="survey.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
             Take Our Quick Waste &amp; Recycling Survey
           </h2>
-          <p class="mx-auto mt-3 max-w-2xl text-base font-medium text-slate-900">
-            Share your household or campus waste habits to help us refine Cyclie&apos;s sorting workflows, pickup schedules, and Eco-Store rewards.
+          <p data-i18n="survey.subtitle" class="mx-auto mt-3 max-w-xl text-base text-muted">
+            Share your household habits to help refine Cyclie workflows.
           </p>
           <div class="mt-5 flex justify-center">
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLSf8GhDZjj8NGzjwIjUtRR-CGicCqM532vmRI6F6dz_zIbZu2A/viewform?usp=publish-editor"
               target="_blank"
               rel="noopener noreferrer"
-              class="pop-btn inline-flex items-center gap-2 rounded-xl bg-[#FB923C] px-5 py-2.5 text-sm font-extrabold text-black"
+              class="inline-flex items-center gap-2 rounded-xl bg-cyanMain px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-skyMain"
             >
               <i data-lucide="external-link" class="h-4 w-4"></i>
-              Open Survey in New Tab
+              <span data-i18n="survey.openTabBtn">Open Survey in New Tab</span>
             </a>
           </div>
         </div>
 
-        <div class="reveal pop-border pop-shadow-lg mt-10 overflow-hidden rounded-2xl bg-white">
-          <div class="flex items-center justify-between border-b-2 border-black bg-[#67E8F9] px-4 py-3 sm:px-6">
-            <span class="font-display text-xs font-extrabold uppercase tracking-wider text-black sm:text-sm">
-              Cyclie Community Survey (Google Form)
-            </span>
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSf8GhDZjj8NGzjwIjUtRR-CGicCqM532vmRI6F6dz_zIbZu2A/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-xs font-extrabold text-black underline"
-            >
-              Direct Form Link →
-            </a>
-          </div>
+        <div class="reveal calm-card mt-10 overflow-hidden">
           <iframe
             src="https://docs.google.com/forms/d/e/1FAIpQLSf8GhDZjj8NGzjwIjUtRR-CGicCqM532vmRI6F6dz_zIbZu2A/viewform?embedded=true"
             title="Cyclie Waste & Recycling Survey"
@@ -1011,214 +619,138 @@
   </main>
 
   <!-- =========================================================
-       8. BRIGHT CYAN FOOTER WITH BLACK BORDER
+       9. CALM LIGHT FOOTER (PURE WHITE)
   ========================================================== -->
-  <footer class="border-t-[3px] border-black bg-gradient-to-b from-[#22D3EE] to-[#38BDF8] text-black">
+  <footer class="border-t border-softBorder bg-white text-muted">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-        <!-- Column 1: Brand + Mission + Socials -->
         <div>
           <a href="#" class="flex items-center gap-2.5">
-            <span class="pop-border pop-shadow-sm flex h-9 w-9 items-center justify-center rounded-xl bg-[#FB923C] text-black">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyanMain text-white">
               <i data-lucide="recycle" class="h-5 w-5"></i>
             </span>
-            <span class="font-display text-xl font-extrabold text-black">Cyclie</span>
+            <span class="font-display text-xl font-bold text-heading">Cyclie</span>
           </a>
-          <p class="mt-4 text-sm font-medium leading-relaxed text-slate-900">
-            Zero-landfill B2B waste logistics connecting buildings directly to verified recyclers and cement kilns.
+          <p data-i18n="footer.mission" class="mt-4 text-sm leading-relaxed text-muted">
+            Zero-landfill waste logistics connecting buildings to verified recyclers and cement kilns.
           </p>
-          <div class="mt-5 flex items-center gap-3">
-            <a href="#footer-audit" aria-label="LinkedIn" class="pop-btn flex h-9 w-9 items-center justify-center rounded-lg bg-[#FEF08A] text-black">
-              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            </a>
-            <a href="#footer-audit" aria-label="X / Twitter" class="pop-btn flex h-9 w-9 items-center justify-center rounded-lg bg-white text-black">
-              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="#footer-audit" aria-label="Instagram" class="pop-btn flex h-9 w-9 items-center justify-center rounded-lg bg-[#FB923C] text-black">
-              <svg class="h-4 w-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </a>
-          </div>
         </div>
 
-        <!-- Column 2: Product Links -->
         <div>
-          <h4 class="font-display text-sm font-extrabold uppercase tracking-wider text-black">Product</h4>
-          <ul class="mt-4 space-y-2.5 text-sm font-semibold">
-            <li><a href="#how-it-works" class="text-slate-900 hover:underline">How It Works</a></li>
-            <li><a href="#evidence" class="text-slate-900 hover:underline">Evidence</a></li>
-            <li><a href="#waste-sorter" class="text-slate-900 hover:underline">Waste Sorter</a></li>
-            <li><a href="#eco-store" class="text-slate-900 hover:underline">Eco-Store</a></li>
-            <li><a href="#pricing" class="text-slate-900 hover:underline">Pricing</a></li>
-            <li><a href="#survey" class="text-slate-900 hover:underline">Survey</a></li>
+          <h4 data-i18n="footer.product" class="font-display text-sm font-bold text-heading">Product</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#how-it-works" data-i18n="nav.howItWorks" class="hover:text-[#0284C7]">How It Works</a></li>
+            <li><a href="#eco-store" data-i18n="nav.ecoStore" class="hover:text-[#0284C7]">Eco-Store</a></li>
+            <li><a href="#pricing" data-i18n="nav.pricing" class="hover:text-[#0284C7]">Pricing</a></li>
+            <li><a href="./dashboard/dist/" data-i18n="nav.dashboard" class="hover:text-[#0284C7]">Dashboard</a></li>
           </ul>
         </div>
 
-        <!-- Column 3: Who We Serve -->
         <div>
-          <h4 class="font-display text-sm font-extrabold uppercase tracking-wider text-black">Who We Serve</h4>
-          <ul class="mt-4 space-y-2.5 text-sm font-semibold">
-            <li><a href="#pricing" class="text-slate-900 hover:underline">Housing Societies (RWAs)</a></li>
-            <li><a href="#pricing" class="text-slate-900 hover:underline">Schools & Colleges</a></li>
-            <li><a href="#pricing" class="text-slate-900 hover:underline">Corporate Offices</a></li>
-            <li><a href="#features" class="text-slate-900 hover:underline">Recyclers</a></li>
+          <h4 data-i18n="footer.serve" class="font-display text-sm font-bold text-heading">Who We Serve</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#pricing" class="hover:text-[#0284C7]">Housing Societies (RWAs)</a></li>
+            <li><a href="#pricing" class="hover:text-[#0284C7]">Schools &amp; Colleges</a></li>
+            <li><a href="#pricing" class="hover:text-[#0284C7]">Corporate Offices</a></li>
+            <li><a href="#survey" class="hover:text-[#0284C7]">Community Survey</a></li>
           </ul>
         </div>
 
-        <!-- Column 4: Contact + Free Waste Audit Form -->
         <div id="footer-audit">
-          <h4 class="font-display text-sm font-extrabold uppercase tracking-wider text-black">Get a Free Waste Audit</h4>
-          <p class="mt-3 text-sm font-semibold text-slate-900">hello@cyclie.in • +91 98100 00000</p>
+          <h4 data-i18n="footer.auditTitle" class="font-display text-sm font-bold text-heading">Free Waste Audit</h4>
+          <p class="mt-2 text-sm text-muted">hello@cyclie.in</p>
           <form id="audit-form" class="mt-4 flex flex-col gap-2.5">
             <input
               id="audit-email"
               type="email"
               required
+              data-i18n-placeholder="footer.auditPlaceholder"
               placeholder="Enter work or RWA email"
-              class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:outline-none"
+              class="w-full rounded-xl border border-skyBorder bg-skyIce px-3.5 py-2.5 text-sm text-heading placeholder:text-slate-400 focus:border-cyanMain focus:bg-white focus:outline-none"
             />
-            <button type="submit" class="pop-btn w-full rounded-xl bg-[#FB923C] px-4 py-2.5 text-sm font-extrabold text-black">
-              Request Free Audit
+            <button type="submit" data-i18n="footer.auditBtn" class="w-full rounded-xl bg-cyanMain px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-skyMain">
+              Request Audit
             </button>
-            <p id="audit-feedback" class="pop-border hidden rounded-lg bg-[#FEF08A] p-2 text-xs font-bold text-black"></p>
+            <p id="audit-feedback" class="hidden text-xs font-semibold text-[#0284C7]"></p>
           </form>
         </div>
       </div>
 
-      <!-- Bottom Bar -->
-      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t-2 border-black pt-8 text-xs font-bold text-black sm:flex-row">
-        <p>© 2026 Cyclie. All rights reserved.</p>
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-softBorder pt-8 text-xs text-muted sm:flex-row">
+        <p data-i18n="footer.copyright">© 2026 Cyclie. All rights reserved.</p>
         <div class="flex items-center gap-6">
-          <button type="button" data-open-modal="privacy" class="hover:underline">Privacy Policy</button>
-          <button type="button" data-open-modal="terms" class="hover:underline">Terms of Service</button>
+          <button type="button" data-open-modal="privacy" data-i18n="footer.privacy" class="hover:text-[#0284C7]">Privacy Policy</button>
+          <button type="button" data-open-modal="terms" data-i18n="footer.terms" class="hover:text-[#0284C7]">Terms of Service</button>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       9. AUTH MODAL (SIGN IN / SIGN UP / QUICK DEMO)
+       10. AUTH MODAL (LIGHT BLUE & CYAN)
   ========================================================== -->
-  <div id="auth-modal" role="dialog" aria-modal="true" aria-label="Account Authentication" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
-    <div class="modal-panel-animate pop-shadow-lg relative w-full max-w-md rounded-2xl border-[3px] border-black bg-[#ECFEFF] p-6 text-black sm:p-8">
-      <button id="auth-close-btn" type="button" aria-label="Close auth modal" class="pop-btn absolute right-4 top-4 rounded-lg bg-white p-1.5 text-black">
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-label="Account Authentication" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/30 p-4 backdrop-blur-sm">
+    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-skyBorder bg-white p-6 text-heading shadow-xl sm:p-8">
+      <button id="auth-close-btn" type="button" aria-label="Close auth modal" class="absolute right-4 top-4 rounded-lg border border-softBorder bg-white p-1.5 text-muted hover:bg-skyIce">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
-      <!-- Brand Header -->
       <div class="flex items-center gap-2.5">
-        <span class="pop-border flex h-8 w-8 items-center justify-center rounded-xl bg-[#FB923C] text-black">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyanMain text-white">
           <i data-lucide="recycle" class="h-4 w-4"></i>
         </span>
-        <span class="font-display text-lg font-extrabold text-black">Cyclie Account</span>
+        <span class="font-display text-lg font-bold text-heading">Cyclie</span>
       </div>
 
-      <!-- Tab Switcher: Sign In / Sign Up -->
-      <div class="pop-border mt-5 grid grid-cols-2 gap-1 rounded-xl bg-white p-1">
-        <button type="button" id="tab-signin" data-auth-tab="signin" class="rounded-lg border-2 border-black bg-[#22D3EE] px-3 py-2 text-xs font-extrabold text-black transition-all">
+      <div class="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-softBorder bg-skyIce p-1">
+        <button type="button" id="tab-signin" data-auth-tab="signin" data-i18n="auth.signInTitle" class="rounded-lg bg-cyanMain px-3 py-2 text-xs font-semibold text-white transition">
           Sign In
         </button>
-        <button type="button" id="tab-signup" data-auth-tab="signup" class="rounded-lg border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-700 transition-all hover:text-black">
+        <button type="button" id="tab-signup" data-auth-tab="signup" data-i18n="auth.signUpTitle" class="rounded-lg px-3 py-2 text-xs font-semibold text-muted transition hover:text-heading">
           Sign Up
         </button>
       </div>
 
-      <!-- Sign In Panel -->
       <form id="signin-form" class="mt-5 space-y-3.5">
         <div>
-          <label for="signin-email" class="mb-1 block text-xs font-extrabold text-black">Email</label>
-          <input id="signin-email" type="email" required placeholder="you@society.org" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:outline-none" />
+          <label for="signin-email" data-i18n="auth.email" class="mb-1 block text-xs font-semibold text-heading">Email</label>
+          <input id="signin-email" type="email" required placeholder="you@society.org" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
-          <label for="signin-password" class="mb-1 block text-xs font-extrabold text-black">Password</label>
-          <input id="signin-password" type="password" required placeholder="••••••••" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:outline-none" />
+          <label for="signin-password" data-i18n="auth.password" class="mb-1 block text-xs font-semibold text-heading">Password</label>
+          <input id="signin-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
-        <button type="submit" class="pop-btn w-full rounded-xl bg-[#FB923C] px-4 py-3 text-sm font-extrabold text-black">
-          Sign In to Dashboard
+        <button type="submit" data-i18n="auth.submitSignIn" class="w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-skyMain">
+          Sign In
         </button>
       </form>
 
-      <!-- Sign Up Panel -->
       <form id="signup-form" class="mt-5 hidden space-y-3">
         <div>
-          <label for="signup-name" class="mb-1 block text-xs font-extrabold text-black">Full Name</label>
-          <input id="signup-name" type="text" required placeholder="e.g., Priya Sharma" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:outline-none" />
+          <label for="signup-name" data-i18n="auth.fullName" class="mb-1 block text-xs font-semibold text-heading">Full Name</label>
+          <input id="signup-name" type="text" required placeholder="Priya Sharma" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
-          <label for="signup-facility" class="mb-1 block text-xs font-extrabold text-black">Society / School Name</label>
-          <input id="signup-facility" type="text" required placeholder="e.g., Sunrise Enclave RWA" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:outline-none" />
+          <label for="signup-facility" data-i18n="auth.facilityName" class="mb-1 block text-xs font-semibold text-heading">Society / School Name</label>
+          <input id="signup-facility" type="text" required placeholder="Sunrise Enclave RWA" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
-          <label for="signup-email" class="mb-1 block text-xs font-extrabold text-black">Email</label>
-          <input id="signup-email" type="email" required placeholder="priya@sunrise.org" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:outline-none" />
+          <label for="signup-email" data-i18n="auth.email" class="mb-1 block text-xs font-semibold text-heading">Email</label>
+          <input id="signup-email" type="email" required placeholder="priya@sunrise.org" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
-          <label for="signup-password" class="mb-1 block text-xs font-extrabold text-black">Password</label>
-          <input id="signup-password" type="password" required minlength="4" placeholder="Create password" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:outline-none" />
+          <label for="signup-password" data-i18n="auth.password" class="mb-1 block text-xs font-semibold text-heading">Password</label>
+          <input id="signup-password" type="password" required minlength="4" placeholder="Create password" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
-        <button type="submit" class="pop-btn w-full rounded-xl bg-[#FB923C] px-4 py-3 text-sm font-extrabold text-black">
-          Create Free Account
+        <button type="submit" data-i18n="auth.submitSignUp" class="w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-skyMain">
+          Create Account
         </button>
       </form>
 
-      <!-- 1-Click Quick Demo Login Divider & Button -->
-      <div class="mt-5 border-t-2 border-black pt-4">
-        <button type="button" id="quick-demo-login-btn" class="pop-btn flex w-full items-center justify-center gap-2 rounded-xl bg-[#FDE047] px-4 py-2.5 text-xs font-extrabold text-black">
+      <div class="mt-5 border-t border-softBorder pt-4">
+        <button type="button" id="quick-demo-login-btn" class="flex w-full items-center justify-center gap-2 rounded-xl border border-skyBorder bg-skyIce px-4 py-2.5 text-xs font-semibold text-[#0284C7] transition hover:bg-cyanTint">
           <i data-lucide="zap" class="h-3.5 w-3.5"></i>
-          Quick Demo Login (Instant Presentation Mode)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       10. LOGGED-IN BUILDING DASHBOARD MODAL
-  ========================================================== -->
-  <div id="dashboard-modal" role="dialog" aria-modal="true" aria-label="Facility Dashboard" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
-    <div class="modal-panel-animate pop-shadow-lg relative w-full max-w-2xl rounded-2xl border-[3px] border-black bg-[#E0F2FE] p-6 text-black sm:p-8">
-      <button id="dashboard-close-btn" type="button" aria-label="Close dashboard" class="pop-btn absolute right-4 top-4 rounded-lg bg-white p-1.5 text-black">
-        <i data-lucide="x" class="h-4 w-4"></i>
-      </button>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-4 pr-10">
-        <div>
-          <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-2.5 py-0.5 text-[11px] font-extrabold text-black">
-            <span class="h-2 w-2 rounded-full bg-black"></span>
-            Live Facility Portal
-          </span>
-          <h3 id="dash-facility-title" class="font-display mt-1.5 text-xl font-extrabold text-black">Greenwood Residency (RWA)</h3>
-          <p id="dash-user-subtitle" class="text-xs font-bold text-slate-700">Managed by Aarav Mehta</p>
-        </div>
-        <button type="button" id="dash-logout-btn" class="pop-btn inline-flex items-center gap-1.5 rounded-xl bg-rose-400 px-3 py-1.5 text-xs font-extrabold text-black">
-          <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
-          Log Out
-        </button>
-      </div>
-
-      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div class="pop-border pop-shadow-sm rounded-xl bg-white p-4">
-          <p class="text-xs font-bold text-slate-600">Diverted This Month</p>
-          <p id="dash-diverted-kg" class="font-display mt-1 text-2xl font-extrabold text-black">1,240 kg</p>
-          <p class="mt-1 text-[11px] font-bold text-[#0E7490]">+14% vs last month</p>
-        </div>
-        <div class="pop-border pop-shadow-sm rounded-xl bg-[#FEF08A] p-4">
-          <p class="text-xs font-bold text-slate-800">Segregation Score</p>
-          <p class="font-display mt-1 text-2xl font-extrabold text-black">84%</p>
-          <p class="mt-1 text-[11px] font-bold text-slate-900">Zero-landfill compliant</p>
-        </div>
-        <div class="pop-border pop-shadow-sm rounded-xl bg-[#FFEDD5] p-4">
-          <p class="text-xs font-bold text-slate-800">RDF Sent to Kilns</p>
-          <p class="font-display mt-1 text-2xl font-extrabold text-black">230 kg</p>
-          <p class="mt-1 text-[11px] font-bold text-slate-900">Next pickup: Tom. 9 AM</p>
-        </div>
-      </div>
-
-      <div class="pop-border mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4">
-        <div>
-          <p class="text-sm font-extrabold text-black">Monthly Municipal Compliance Certificate</p>
-          <p class="text-xs font-medium text-slate-700">Verified digital trail for wet compost, dry mill & cement RDF.</p>
-        </div>
-        <button type="button" id="dash-log-pickup-btn" class="pop-btn rounded-xl bg-[#FB923C] px-4 py-2 text-xs font-extrabold text-black">
-          + Log +25 kg Dry Batch
+          <span data-i18n="auth.quickDemo">Quick Demo Login</span>
         </button>
       </div>
     </div>
@@ -1227,59 +759,51 @@
   <!-- =========================================================
        11. DEMO / LEGAL MODAL
   ========================================================== -->
-  <div id="app-modal" role="dialog" aria-modal="true" aria-label="Cyclie Information Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
-    <div class="modal-panel-animate pop-shadow-lg relative w-full max-w-md rounded-2xl border-[3px] border-black bg-[#FEF9C3] p-6 text-black sm:p-8">
-      <button id="modal-close-btn" type="button" aria-label="Close modal" class="pop-btn absolute right-4 top-4 rounded-lg bg-white p-1.5 text-black">
+  <div id="app-modal" role="dialog" aria-modal="true" aria-label="Cyclie Information Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/30 p-4 backdrop-blur-sm">
+    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-skyBorder bg-white p-6 text-heading shadow-xl sm:p-8">
+      <button id="modal-close-btn" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-softBorder bg-white p-1.5 text-muted hover:bg-skyIce">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
-      <!-- Demo Request Content -->
       <div id="modal-demo" class="modal-panel hidden">
-        <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#67E8F9] px-3 py-1 text-xs font-extrabold text-black">
-          <i data-lucide="calendar" class="h-3.5 w-3.5"></i>
-          15-Minute Walkthrough
-        </span>
-        <h3 class="font-display mt-3 text-xl font-extrabold text-black">Book a Cyclie Demo</h3>
-        <p class="mt-1 text-sm font-medium text-slate-800">See how your building can divert 80–90% of waste from landfills.</p>
+        <h3 class="font-display text-xl font-bold text-heading">Book a Cyclie Demo</h3>
+        <p class="mt-1 text-sm text-muted">See how your building can divert waste cleanly.</p>
         <form id="demo-form" class="mt-5 space-y-3.5">
-          <input type="text" required placeholder="Your Name" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black focus:outline-none" />
-          <input type="email" required placeholder="Work or RWA Email" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-black focus:outline-none" />
-          <select id="demo-org-type" class="pop-border w-full rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold text-black focus:outline-none">
+          <input type="text" required placeholder="Your Name" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <input type="email" required placeholder="Work or RWA Email" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <select id="demo-org-type" class="w-full rounded-xl border border-skyBorder bg-white px-3.5 py-2.5 text-sm font-medium text-heading focus:border-cyanMain focus:outline-none">
             <option value="Housing Society (RWA)">Housing Society (RWA)</option>
             <option value="School / College">School / College</option>
             <option value="Corporate Office / Mall">Corporate Office / Mall</option>
-            <option value="Verified Recycler Partner">Verified Recycler Partner</option>
           </select>
-          <button type="submit" class="pop-btn w-full rounded-xl bg-[#FB923C] px-4 py-3 text-sm font-extrabold text-black">
+          <button type="submit" class="w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-skyMain">
             Confirm Demo Request
           </button>
-          <p id="demo-feedback" class="pop-border hidden rounded-lg bg-[#67E8F9] p-3 text-xs font-bold text-black"></p>
+          <p id="demo-feedback" class="hidden rounded-lg border border-skyBorder bg-skyIce p-3 text-xs font-semibold text-[#0284C7]"></p>
         </form>
       </div>
 
-      <!-- Privacy / Terms Content -->
       <div id="modal-privacy" class="modal-panel hidden">
-        <h3 class="font-display text-xl font-extrabold text-black">Privacy Policy</h3>
-        <p class="mt-3 text-sm font-medium leading-relaxed text-slate-900">
-          Cyclie collects only the building waste weight logs, pickup schedules, and contact details required to coordinate verified recycling and issue municipal compliance certificates. We never sell building or resident data to third parties.
+        <h3 data-i18n="footer.privacy" class="font-display text-xl font-bold text-heading">Privacy Policy</h3>
+        <p class="mt-3 text-sm leading-relaxed text-muted">
+          Cyclie collects only the building waste logs, pickup schedules, and contact details required to coordinate recycling and compliance certificates.
         </p>
       </div>
 
       <div id="modal-terms" class="modal-panel hidden">
-        <h3 class="font-display text-xl font-extrabold text-black">Terms of Service</h3>
-        <p class="mt-3 text-sm font-medium leading-relaxed text-slate-900">
-          Subscriptions are billed monthly per campus or housing society. Cyclie coordinates pickups with verified recyclers and RDF co-processors subject to source-segregation quality guidelines.
+        <h3 data-i18n="footer.terms" class="font-display text-xl font-bold text-heading">Terms of Service</h3>
+        <p class="mt-3 text-sm leading-relaxed text-muted">
+          Subscriptions are billed monthly per building or campus. Pickups follow local source-segregation guidelines.
         </p>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       12. SLIDE-IN TOAST NOTIFICATION CONTAINER
+       12. TOAST NOTIFICATION CONTAINER
   ========================================================== -->
   <div id="toast-container" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
-  <!-- Application Script & React Landing Widgets -->
   <script src="app.js"></script>
   <script type="module" src="./dashboard/dist/widgets/landing-widgets.js"></script>
 </body>

@@ -66,13 +66,13 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
   return (
     <div className="space-y-6">
       {/* Action Bar */}
-      <div className="no-print pop-card flex flex-wrap items-center justify-between gap-4 bg-[#FEF9C3] p-5">
+      <div className="no-print pop-card flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <h2 className="font-display text-lg font-extrabold text-black">
-            Municipal Compliance &amp; EPR Credit Registry
+          <h2 className="font-display text-lg font-bold text-[#0F172A]">
+            Municipal Compliance &amp; EPR Registry
           </h2>
-          <p className="text-xs font-bold text-slate-700">
-            Dynamically generated from {logs.length} verified waste logs for {facility.shortName}.
+          <p className="text-xs text-[#475569]">
+            Generated from {logs.length} verified logs for {facility.shortName}.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="pop-btn bg-[#67E8F9] px-4 py-2.5 text-xs sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-xs font-semibold text-[#0284C7] transition hover:bg-[#ECFEFF] sm:text-sm"
           >
             <FileSpreadsheet className="h-4 w-4" />
             Export CSV Report
@@ -88,7 +88,7 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
           <button
             type="button"
             onClick={handlePrintCertificate}
-            className="pop-btn bg-[#FB923C] px-4 py-2.5 text-xs sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0EA5E9] sm:text-sm"
           >
             <Printer className="h-4 w-4" />
             Print / Save as PDF
@@ -96,82 +96,79 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
         </div>
       </div>
 
-      {/* Printable Official Compliance Certificate */}
+      {/* Printable Compliance Certificate */}
       <div className="print-only-area">
-        <div className="print-certificate pop-card relative overflow-hidden bg-white p-6 sm:p-10">
-          {/* Decorative Header Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b-[3px] border-black pb-6">
+        <div className="print-certificate pop-card p-6 sm:p-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#BAE6FD] pb-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-black bg-[#FB923C]">
-                <Award className="h-6 w-6 text-black" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#06B6D4] text-white">
+                <Award className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-widest text-slate-600">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
                   {BRAND_NAME} Digital Sustainability Registry
                 </p>
-                <h3 className="font-display text-xl font-extrabold text-black sm:text-2xl">
+                <h3 className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
                   Monthly Municipal Compliance Certificate
                 </h3>
               </div>
             </div>
 
-            <div className="rounded-xl border-2 border-black bg-[#FEF08A] px-3.5 py-2 text-right">
-              <p className="text-[10px] font-extrabold uppercase text-slate-700">Certificate ID</p>
-              <p className="font-display text-xs font-extrabold text-black">{certificateId}</p>
+            <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2 text-right">
+              <p className="text-[10px] font-semibold uppercase text-[#475569]">Certificate ID</p>
+              <p className="font-display text-xs font-bold text-[#0284C7]">{certificateId}</p>
             </div>
           </div>
 
-          {/* Certificate Body */}
           <div className="mt-6 space-y-4">
-            <p className="text-sm font-medium leading-relaxed text-slate-800">
-              This certifies that <strong className="text-black">{facility.name}</strong> ({facility.city}),
-              managed by <strong className="text-black">{facility.manager}</strong>, maintained verified source-segregation
-              and zero-landfill diversion logistics during <strong className="text-black">{currentMonthYear}</strong> in
-              compliance with Solid Waste Management (SWM) Rules.
+            <p className="text-sm leading-relaxed text-[#475569]">
+              This certifies that <strong className="text-[#0F172A]">{facility.name}</strong> ({facility.city}),
+              managed by <strong className="text-[#0F172A]">{facility.manager}</strong>, maintained verified
+              source-segregation and zero-landfill diversion logistics during{' '}
+              <strong className="text-[#0F172A]">{currentMonthYear}</strong> in compliance with Solid Waste Management Rules.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4">
-              <div className="rounded-xl border-2 border-black bg-[#ECFEFF] p-4">
-                <p className="text-[11px] font-extrabold uppercase text-slate-700">Total Diverted</p>
-                <p className="font-display mt-1 text-2xl font-extrabold text-black">
+              <div className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-4">
+                <p className="text-[11px] font-semibold text-[#475569]">Total Diverted</p>
+                <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
                 </p>
               </div>
-              <div className="rounded-xl border-2 border-black bg-[#FEF9C3] p-4">
-                <p className="text-[11px] font-extrabold uppercase text-slate-700">Diversion Rate</p>
-                <p className="font-display mt-1 text-2xl font-extrabold text-black">
+              <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-4">
+                <p className="text-[11px] font-semibold text-[#0284C7]">Diversion Rate</p>
+                <p className="font-display mt-1 text-2xl font-bold text-[#0284C7]">
                   <AnimatedNumber value={metrics.diversionRatePct} decimals={1} suffix="%" />
                 </p>
               </div>
-              <div className="rounded-xl border-2 border-black bg-[#D1FAE5] p-4">
-                <p className="text-[11px] font-extrabold uppercase text-slate-700">CO₂ Saved</p>
-                <p className="font-display mt-1 text-2xl font-extrabold text-black">
+              <div className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-4">
+                <p className="text-[11px] font-semibold text-[#475569]">CO₂ Saved</p>
+                <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={metrics.co2SavedKg} suffix=" kg" />
                 </p>
               </div>
-              <div className="rounded-xl border-2 border-black bg-[#E0E7FF] p-4">
-                <p className="text-[11px] font-extrabold uppercase text-slate-700">RDF Co-Processed</p>
-                <p className="font-display mt-1 text-2xl font-extrabold text-black">
+              <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-4">
+                <p className="text-[11px] font-semibold text-[#0284C7]">RDF Co-Processed</p>
+                <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={metrics.rdfKg} suffix=" kg" />
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Signature & Verification Seal */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-2 border-black pt-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E0F2FE] pt-5">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-6 w-6 text-[#10B981]" />
+              <ShieldCheck className="h-6 w-6 text-[#06B6D4]" />
               <div>
-                <p className="text-xs font-extrabold text-black">
+                <p className="text-xs font-bold text-[#0F172A]">
                   Digitally Audited by {BRAND_NAME} Logistics Engine
                 </p>
-                <p className="text-[11px] font-semibold text-slate-600">
+                <p className="text-[11px] text-[#475569]">
                   Backed by timestamped daily weigh-in logs &amp; recycler manifests
                 </p>
               </div>
             </div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-black bg-[#10B981] px-4 py-1.5 text-xs font-extrabold text-white">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#06B6D4] px-4 py-1.5 text-xs font-semibold text-white">
               <CheckCircle2 className="h-4 w-4" />
               SWM 2026 Compliant
             </div>
@@ -179,80 +176,66 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
         </div>
       </div>
 
-      {/* EPR Plastic Credit Ledger (Startup Revenue Stream #3) */}
-      <div className="no-print pop-card bg-[#E0F2FE] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-4">
+      {/* EPR Plastic Credit Ledger */}
+      <div className="no-print pop-card bg-[#F0F9FF] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#BAE6FD] pb-4">
           <div>
-            <span className="inline-block rounded-full border-2 border-black bg-[#6366F1] px-3 py-0.5 text-[11px] font-extrabold text-white">
+            <span className="inline-block rounded-full bg-[#ECFEFF] px-3 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
               EPR Plastic Credit Ledger
             </span>
-            <h3 className="font-display mt-2 text-lg font-extrabold text-black">
-              Verified EPR Credits Ready for FMCG Brand Trading
+            <h3 className="font-display mt-2 text-lg font-bold text-[#0F172A]">
+              Verified EPR Credits for Brand Trading
             </h3>
-            <p className="text-xs font-bold text-slate-700">
-              Formula: (Dry Plastic {Math.round(metrics.dryPlasticKg)} kg + Non-Recyclable RDF{' '}
-              {Math.round(metrics.rdfKg)} kg) / 1,000 = Metric Tons valued at ₹8,500 / credit
+            <p className="text-xs text-[#475569]">
+              (Dry Plastic {Math.round(metrics.dryPlasticKg)} kg + Non-Recyclable RDF{' '}
+              {Math.round(metrics.rdfKg)} kg) / 1,000 = Metric Tons at ₹8,500 / credit
             </p>
           </div>
 
-          <div className="rounded-2xl border-2 border-black bg-[#FDE047] px-5 py-3 text-right shadow-pop-sm">
-            <p className="text-[11px] font-extrabold uppercase text-slate-800">
-              Total EPR Credit Value
-            </p>
-            <p className="font-display text-2xl font-extrabold text-black">
+          <div className="rounded-2xl border border-[#BAE6FD] bg-white px-5 py-3 text-right">
+            <p className="text-[11px] font-semibold text-[#475569]">Total EPR Value</p>
+            <p className="font-display text-2xl font-bold text-[#0284C7]">
               {formatINR(metrics.eprCreditsValueInr)}
             </p>
-            <p className="text-xs font-extrabold text-slate-900">
+            <p className="text-xs font-semibold text-[#0F172A]">
               {metrics.eprCreditsMT.toFixed(3)} MT Verified Credits
             </p>
           </div>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-xl border-2 border-black bg-white p-4">
-            <p className="text-xs font-extrabold uppercase text-slate-600">
-              Rigid Dry Plastics (PET / HDPE)
-            </p>
-            <p className="font-display mt-1 text-2xl font-extrabold text-[#1D4ED8]">
+          <div className="rounded-xl border border-[#E0F2FE] bg-white p-4">
+            <p className="text-xs font-semibold text-[#475569]">Rigid Dry Plastics (PET / HDPE)</p>
+            <p className="font-display mt-1 text-2xl font-bold text-[#0284C7]">
               {Math.round(metrics.dryPlasticKg)} kg
             </p>
-            <p className="mt-1 text-xs font-bold text-slate-700">
-              {(metrics.dryPlasticKg / 1000).toFixed(3)} MT • Eligible for Category I EPR
-            </p>
           </div>
 
-          <div className="rounded-xl border-2 border-black bg-white p-4">
-            <p className="text-xs font-extrabold uppercase text-slate-600">
-              Multi-Layer Plastics (MLP / RDF)
-            </p>
-            <p className="font-display mt-1 text-2xl font-extrabold text-[#4338CA]">
+          <div className="rounded-xl border border-[#E0F2FE] bg-white p-4">
+            <p className="text-xs font-semibold text-[#475569]">Multi-Layer Plastics (MLP / RDF)</p>
+            <p className="font-display mt-1 text-2xl font-bold text-[#06B6D4]">
               {Math.round(metrics.rdfKg)} kg
             </p>
-            <p className="mt-1 text-xs font-bold text-slate-700">
-              {(metrics.rdfKg / 1000).toFixed(3)} MT • Eligible for Category II/III EPR
-            </p>
           </div>
 
-          <div className="rounded-xl border-2 border-black bg-[#FFEDD5] p-4">
-            <p className="text-xs font-extrabold uppercase text-slate-700">
-              Platform Business Model Summary
-            </p>
-            <ul className="mt-2 space-y-1 text-xs font-bold text-black">
-              <li>1. SaaS Plan: ₹6,000/mo (Pro Building)</li>
+          <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-4">
+            <p className="text-xs font-semibold text-[#0284C7]">Business Model Summary</p>
+            <ul className="mt-2 space-y-1 text-xs font-medium text-[#0F172A]">
+              <li>1. SaaS Plan: ₹6,000/mo</li>
               <li>2. Marketplace Fee (8%): {formatINR(metrics.platformCommissionInr)}</li>
               <li>3. EPR Credits: {formatINR(metrics.eprCreditsValueInr)}</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-black bg-white px-4 py-3 text-xs font-bold">
-          <span>
-            Status: <strong className="text-emerald-700">Ready for Q4 FMCG Brand Settlement</strong> (CPCB EPR Portal Format)
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E0F2FE] bg-white px-4 py-3 text-xs">
+          <span className="font-medium text-[#475569]">
+            Status: <strong className="text-[#0284C7]">Ready for CPCB EPR Portal Settlement</strong>
           </span>
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 font-extrabold text-black underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#0284C7] hover:underline"
           >
             <Download className="h-3.5 w-3.5" />
             Download Audit CSV
