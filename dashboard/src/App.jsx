@@ -5,15 +5,28 @@ import Header from './components/Header';
 import LogWasteModal from './components/LogWasteModal';
 import Sidebar from './components/Sidebar';
 import { INITIAL_FACILITIES, PICKUP_STEPS } from './data/seedData';
+import CommunityDrivesModule from './modules/CommunityDrivesModule';
 import ComplianceEprModule from './modules/ComplianceEprModule';
+import EarnPointsModule from './modules/EarnPointsModule';
+import EcoStoreModule from './modules/EcoStoreModule';
 import OverviewModule from './modules/OverviewModule';
 import RdfDiversionModule from './modules/RdfDiversionModule';
 import RecyclerPickupsModule from './modules/RecyclerPickupsModule';
 import SegregationLogModule from './modules/SegregationLogModule';
 import SmartSorterModule from './modules/SmartSorterModule';
+import {
+  COMMUNITY_EVENT,
+  DASHBOARD_EVENT,
+  DASHBOARD_STORAGE_KEY,
+  ECO_POINTS_EVENT,
+  loadCommunityState,
+  loadEcoPointsState,
+  resetCommunityState,
+  resetEcoPointsState,
+  saveCommunityState,
+  saveEcoPointsState,
+} from './utils/ecoPointsStorage';
 import { computeWasteMetrics } from './utils/wasteMath';
-
-const DASHBOARD_STORAGE_KEY = 'cyclie_dashboard_state_v1';
 
 function createInitialState() {
   return {
@@ -27,7 +40,7 @@ function createInitialState() {
       },
       {
         id: 'init-2',
-        text: '14-day waste segregation baseline synced for live presentation.',
+        text: '14-day Delhi NCR baseline synced across dashboard & Eco-Store.',
         time: 'Today',
       },
     ],
@@ -51,13 +64,30 @@ function loadSavedState() {
 
 export default function App() {
   const [appState, setAppState] = useState(loadSavedState);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [ecoState, setEcoState] = useState(loadEcoPointsState);
+  const [communityState, setCommunityState] = useState(loadCommunityState);
+
+  const [activeTab, setActiveTab] = useState(() => {
+    const hash = window.location.hash.replace('#', '');
+    const allowed = [
+      'overview',
+      'segregation',
+      'sorter',
+      'pickups',
+      'rdf',
+      'community',
+      'ecostore',
+      'earnpoints',
+      'compliance',
+    ];
+    return allowed.includes(hash) ? hash : 'overview';
+  });
+
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logModalOpen, setLogModalOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
 
-  // Optional landing page logged-in user sync
   const [userProfile] = useState(() => {
     try {
       const raw = localStorage.getItem('cyclie_auth_user');
@@ -70,10 +100,26 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem(DASHBOARD_STORAGE_KEY, JSON.stringify(appState));
+      window.dispatchEvent(new CustomEvent(DASHBOARD_EVENT, { detail: appState }));
     } catch {
       // Ignore storage quota errors
     }
   }, [appState]);
+
+  useEffect(() => {
+    const syncExternal = () => {
+      setEcoState(loadEcoPointsState());
+      setCommunityState(loadCommunityState());
+    };
+    window.addEventListener('storage', syncExternal);
+    window.addEventListener(ECO_POINTS_EVENT, syncExternal);
+    window.addEventListener(COMMUNITY_EVENT, syncExternal);
+    return () => {
+      window.removeEventListener('storage', syncExternal);
+      window.removeEventListener(ECO_POINTS_EVENT, syncExternal);
+      window.removeEventListener(COMMUNITY_EVENT, syncExternal);
+    };
+  }, []);
 
   const addToast = (message, tone = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -89,7 +135,6 @@ export default function App() {
     [currentFacility.logs]
   );
 
-  // Compute pending RDF pool weight (subtracting already dispatched building share after seed baseline)
   const extraDispatchedShare = Math.max(
     0,
     currentFacility.rdfDispatches
@@ -264,7 +309,6 @@ export default function App() {
 
     setAppState((prev) => {
       const fac = prev.facilities[prev.activeFacilityId];
-      // Reset partner pool shares lightly after dispatch so pool visibly restarts fresh
       const refreshedPartners = fac.partnerPoolBuildings.map((b) => ({
         ...b,
         kg: Math.round(b.kg * 0.28),
@@ -290,10 +334,162 @@ export default function App() {
     addToast(`Dispatched ${totalPoolKg} kg RDF (${volumeSavedM3} m³ landfill saved)!`);
   };
 
+  // Eco-Store Redemption
+  const handleRedeemProduct = (product) => {
+    const order = {
+      id: `ECO-${Math.floor(100 + Math.random() * 899)}`,
+      productName: product.name,
+      partner: product.partner,
+      pointsSpent: product.points,
+      date: new Date().toISOString().slice(0, 10),
+      status: 'Confirmed — Preparing Dispatch',
+    };
+
+    const nextEco = {
+      ...ecoState,
+      points: ecoState.points - product.points,
+      orders: [order, ...ecoState.orders],
+    };
+    setEcoState(nextEco);
+    saveEcoPointsState(nextEco);
+
+    setAppState((prev) => ({
+      ...prev,
+      ...pushActivity(prev, `Redeemed ${product.name} for ${product.points} Eco-Points.`),
+    }));
+    addToast(`Redeemed "${product.name}" (-${product.points} pts)!`);
+  };
+
+  // Home 4-Way Photo Upload & Eco-Points Verification
+  const handleSubmitSegregationPhoto = ({
+    actionType,
+    pointsEarned,
+    weightKg,
+    thumbnail,
+  }) => {
+    const sub = {
+      id: `SUB-${Math.floor(200 + Math.random() * 799)}`,
+      date: new Date().toISOString().slice(0, 10),
+      actionType,
+      weightKg,
+      pointsEarned,
+      status: 'Verified',
+      thumbnail,
+    };
+
+    const nextEco = {
+      ...ecoState,
+      points: ecoState.points + pointsEarned,
+      streakDays: (ecoState.streakDays || 0) + 1,
+      submissions: [sub, ...ecoState.submissions],
+    };
+    setEcoState(nextEco);
+    saveEcoPointsState(nextEco);
+
+    setAppState((prev) => ({
+      ...prev,
+      ...pushActivity(prev, `Verified home photo (${weightKg} kg): +${pointsEarned} Eco-Points earned.`),
+    }));
+    addToast(`Proof verified! +${pointsEarned} Eco-Points added to your wallet.`);
+  };
+
+  // Community & Drives Actions
+  const handleAddBooking = ({ mode, partnerName, itemsSummary, pickupDate }) => {
+    const booking = {
+      id: `DRV-${Math.floor(400 + Math.random() * 599)}`,
+      mode,
+      partnerName,
+      itemsSummary,
+      pickupDate,
+      status: mode === 'ewaste' ? 'Authorized Slot Confirmed' : 'Scheduled',
+    };
+    const nextComm = {
+      ...communityState,
+      bookings: [booking, ...communityState.bookings],
+    };
+    setCommunityState(nextComm);
+    saveCommunityState(nextComm);
+    addToast(`Booked ${partnerName} pickup for ${pickupDate}!`);
+  };
+
+  const handleToggleBookingStatus = (bookingId) => {
+    const nextComm = {
+      ...communityState,
+      bookings: communityState.bookings.map((b) =>
+        b.id === bookingId
+          ? {
+              ...b,
+              status:
+                b.status === 'Collected'
+                  ? b.mode === 'ewaste'
+                    ? 'Authorized Slot Confirmed'
+                    : 'Scheduled'
+                  : 'Collected',
+            }
+          : b
+      ),
+    };
+    setCommunityState(nextComm);
+    saveCommunityState(nextComm);
+    addToast('Updated pickup booking status', 'info');
+  };
+
+  const handleToggleDriveRsvp = (driveId) => {
+    let joinedNow = false;
+    const nextComm = {
+      ...communityState,
+      drives: communityState.drives.map((d) => {
+        if (d.id !== driveId) return d;
+        joinedNow = !d.joined;
+        return {
+          ...d,
+          joined: joinedNow,
+          rsvps: joinedNow ? d.rsvps + 1 : Math.max(0, d.rsvps - 1),
+        };
+      }),
+    };
+    setCommunityState(nextComm);
+    saveCommunityState(nextComm);
+    addToast(joinedNow ? 'RSVP confirmed for neighborhood drive!' : 'RSVP removed', 'info');
+  };
+
+  const handleAddDrivePost = ({ tag, title, organizer, schedule, details }) => {
+    const post = {
+      id: `BRD-${Date.now()}`,
+      tag,
+      title,
+      organizer,
+      schedule,
+      details,
+      rsvps: 1,
+      joined: true,
+    };
+    const nextComm = {
+      ...communityState,
+      drives: [post, ...communityState.drives],
+    };
+    setCommunityState(nextComm);
+    saveCommunityState(nextComm);
+    addToast(`Posted "${title}" to the Community Board!`);
+  };
+
+  const handleLogCompostBatch = (kg) => {
+    handleAddLog({
+      date: new Date().toISOString().slice(0, 10),
+      category: 'Wet Compostable',
+      subType: 'Kitchen & Food Waste',
+      isPlastic: false,
+      weightKg: kg,
+      notes: 'Society on-site Aerobic Composter batch',
+    });
+  };
+
   const handleResetDemo = () => {
     const fresh = createInitialState();
     setAppState(fresh);
-    addToast('Demo dataset restored to clean 14-day baseline', 'info');
+    setEcoState(resetEcoPointsState());
+    setCommunityState(resetCommunityState());
+    addToast('Demo data, Eco-Points & Community Drives restored to baseline', 'info');
   };
 
   const handleMarkNotificationsRead = () => {
@@ -302,7 +498,6 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen">
-      {/* Left Collapsible Sidebar */}
       <Sidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -312,9 +507,9 @@ export default function App() {
         onCloseMobile={() => setMobileMenuOpen(false)}
         facilityShortName={currentFacility.shortName}
         userProfile={userProfile}
+        ecoPoints={ecoState.points}
       />
 
-      {/* Right Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         <Header
           activeTab={activeTab}
@@ -329,7 +524,6 @@ export default function App() {
           onMarkNotificationsRead={handleMarkNotificationsRead}
         />
 
-        {/* Animated Page View */}
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
           <AnimatePresence mode="wait">
             <motion.div
@@ -374,6 +568,32 @@ export default function App() {
                   onDispatchRdf={handleDispatchRdf}
                 />
               )}
+              {activeTab === 'community' && (
+                <CommunityDrivesModule
+                  facility={currentFacility}
+                  metrics={metrics}
+                  communityState={communityState}
+                  onAddBooking={handleAddBooking}
+                  onToggleBookingStatus={handleToggleBookingStatus}
+                  onToggleDriveRsvp={handleToggleDriveRsvp}
+                  onAddDrivePost={handleAddDrivePost}
+                  onLogCompostBatch={handleLogCompostBatch}
+                />
+              )}
+              {activeTab === 'ecostore' && (
+                <EcoStoreModule
+                  ecoState={ecoState}
+                  onRedeemProduct={handleRedeemProduct}
+                  onGoToEarnPoints={() => setActiveTab('earnpoints')}
+                />
+              )}
+              {activeTab === 'earnpoints' && (
+                <EarnPointsModule
+                  ecoState={ecoState}
+                  onSubmitSegregationPhoto={handleSubmitSegregationPhoto}
+                  onGoToStore={() => setActiveTab('ecostore')}
+                />
+              )}
               {activeTab === 'compliance' && (
                 <ComplianceEprModule
                   facility={currentFacility}
@@ -386,7 +606,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* Global + Log Today's Waste Slide-Over Modal */}
       <LogWasteModal
         isOpen={logModalOpen}
         onClose={() => setLogModalOpen(false)}

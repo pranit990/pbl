@@ -42,7 +42,8 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Custom Styles -->
+  <!-- React Widgets Styles & Custom Styles -->
+  <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="bg-pop-cyanLight text-black antialiased selection:bg-[#FDE047] selection:text-black">
@@ -61,12 +62,13 @@
       </a>
 
       <!-- Center: Crisp Navigation Menu -->
-      <nav aria-label="Primary Navigation" class="hidden items-center gap-1.5 rounded-full border-2 border-black bg-white px-2 py-1 shadow-[3px_3px_0px_#000] whitespace-nowrap lg:flex">
-        <a href="#how-it-works" class="rounded-full px-3.5 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#FDE047]">How It Works</a>
-        <a href="#features" class="rounded-full px-3.5 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#67E8F9]">Features</a>
-        <a href="#waste-sorter" class="rounded-full px-3.5 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#FED7AA]">Waste Sorter</a>
-        <a href="#impact" class="rounded-full px-3.5 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#BAE6FD]">Impact</a>
-        <a href="#pricing" class="rounded-full px-3.5 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#FDE047]">Pricing</a>
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 rounded-full border-2 border-black bg-white px-2 py-1 shadow-[3px_3px_0px_#000] whitespace-nowrap lg:flex">
+        <a href="#how-it-works" class="rounded-full px-3 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#FDE047]">How It Works</a>
+        <a href="#evidence" class="rounded-full px-3 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#D1FAE5]">Evidence</a>
+        <a href="#features" class="rounded-full px-3 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#67E8F9]">Features</a>
+        <a href="#waste-sorter" class="rounded-full px-3 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#FED7AA]">Waste Sorter</a>
+        <a href="#eco-store" class="rounded-full px-3 py-1 text-sm font-extrabold text-black transition-colors hover:bg-[#FDE047]">Eco-Store</a>
+        <a href="#pricing" class="rounded-full px-3 py-1 text-sm font-semibold text-black transition-colors hover:bg-[#BAE6FD]">Pricing</a>
       </nav>
 
       <!-- Right: Complete Auth System (Desktop) -->
@@ -129,10 +131,11 @@
     <div id="mobile-menu" class="hidden border-t-2 border-black bg-[#ECFEFF] px-4 pb-6 pt-4 lg:hidden">
       <nav class="flex flex-col space-y-2">
         <a href="#how-it-works" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FDE047]">How It Works</a>
+        <a href="#evidence" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#D1FAE5]">Evidence</a>
         <a href="#features" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#67E8F9]">Features</a>
         <a href="#waste-sorter" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FED7AA]">Waste Sorter</a>
-        <a href="#impact" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#BAE6FD]">Impact</a>
-        <a href="#pricing" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FDE047]">Pricing</a>
+        <a href="#eco-store" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#FDE047]">Eco-Store</a>
+        <a href="#pricing" class="mobile-nav-link rounded-xl border-2 border-transparent px-3 py-2 text-base font-bold text-black hover:border-black hover:bg-[#BAE6FD]">Pricing</a>
       </nav>
 
       <!-- Mobile Logged-Out Auth -->
@@ -276,78 +279,12 @@
           </p>
         </div>
 
-        <!-- 16:9 Widescreen Video Showcase Container -->
+        <!-- 16:9 Interactive 60-Second React + Framer Motion Live Dashboard Tour -->
         <div class="reveal mx-auto mt-12 max-w-4xl">
-          <div id="video-showcase" class="pop-shadow-lg group relative aspect-video w-full overflow-hidden rounded-2xl border-[3px] border-black bg-[#22D3EE]">
-
-            <!-- ===================================================================
-                 DEVELOPER NOTE:
-                 Replace the placeholder video/iframe src below with your own
-                 landing page video file (.mp4) or YouTube embed link.
-            ==================================================================== -->
-            <!-- REPLACE THIS SRC WITH YOUR LANDING PAGE VIDEO -->
-            <!-- Option A (Local/Hosted MP4):
-            <video id="demo-video" class="h-full w-full object-cover" controls playsinline poster="">
-              <source src="YOUR_VIDEO_URL.mp4" type="video/mp4" />
-            </video>
-            -->
-            <!-- Option B (YouTube Embed):
-            <iframe class="h-full w-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Cyclie 60-Second Walkthrough" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            -->
-
-            <!-- Bright Cyan/Blue Video Poster Overlay -->
-            <div id="video-poster" class="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#22D3EE] via-[#67E8F9] to-[#7DD3FC] p-6 text-center text-black">
-              <div class="bg-grid-pop pointer-events-none absolute inset-0 opacity-70"></div>
-
-              <div class="pop-border pop-shadow-sm absolute left-5 top-5 hidden items-center gap-2 rounded-full bg-[#FEF08A] px-3.5 py-1 text-xs font-extrabold text-black sm:inline-flex">
-                <span class="h-2.5 w-2.5 rounded-full border border-black bg-[#FB923C]"></span>
-                Cyclie Platform Walkthrough • 01:00
-              </div>
-
-              <!-- Play Button Overlay -->
-              <button id="play-video-btn" type="button" aria-label="Play walkthrough video" class="play-pulse pop-btn relative flex h-20 w-20 items-center justify-center rounded-full bg-[#FDE047] text-black transition-transform duration-200 hover:scale-105 focus:outline-none">
-                <i data-lucide="play" class="ml-1 h-8 w-8 fill-current"></i>
-              </button>
-
-              <p class="mt-6 font-display text-xl font-extrabold text-black">Watch the 60-Second Product Tour</p>
-              <p class="mt-1 text-xs font-bold text-slate-900">Click to preview the 3-step automated waste diversion flow</p>
-            </div>
-
-            <!-- Interactive Walkthrough Overlay -->
-            <div id="video-walkthrough" class="hidden h-full w-full flex-col justify-between bg-[#ECFEFF] p-6 text-black sm:p-10">
-              <div class="flex items-center justify-between border-b-2 border-black pb-4">
-                <div class="flex items-center gap-2.5">
-                  <span class="pop-border flex h-8 w-8 items-center justify-center rounded-lg bg-[#FB923C] text-black">
-                    <i data-lucide="recycle" class="h-4 w-4"></i>
-                  </span>
-                  <span class="font-display text-sm font-extrabold">Cyclie • Interactive 60s Preview</span>
-                </div>
-                <button id="close-video-btn" type="button" class="pop-btn inline-flex items-center gap-1.5 rounded-lg bg-[#FDE047] px-3 py-1.5 text-xs font-bold text-black">
-                  <i data-lucide="x" class="h-3.5 w-3.5"></i> Close Preview
-                </button>
-              </div>
-
-              <div class="my-auto grid gap-4 py-4 sm:grid-cols-3">
-                <div class="pop-border pop-shadow-sm rounded-xl bg-white p-4">
-                  <span class="inline-block rounded-md border border-black bg-[#67E8F9] px-2 py-0.5 text-xs font-extrabold">0:00 – 0:20</span>
-                  <h4 class="mt-2 font-display text-sm font-extrabold">1. Source Segregation</h4>
-                  <p class="mt-1 text-xs font-medium leading-relaxed text-slate-800">Residents check the web sorter & housekeeping logs daily wet, dry, and MLP weights in 30 seconds.</p>
-                </div>
-                <div class="pop-border pop-shadow-sm rounded-xl bg-[#FEF9C3] p-4">
-                  <span class="inline-block rounded-md border border-black bg-[#FDE047] px-2 py-0.5 text-xs font-extrabold">0:20 – 0:40</span>
-                  <h4 class="mt-2 font-display text-sm font-extrabold">2. Auto-Matched Pickup</h4>
-                  <p class="mt-1 text-xs font-medium leading-relaxed text-slate-800">Once dry waste hits threshold, Cyclie dispatches a verified local recycler automatically.</p>
-                </div>
-                <div class="pop-border pop-shadow-sm rounded-xl bg-[#FFEDD5] p-4">
-                  <span class="inline-block rounded-md border border-black bg-[#FB923C] px-2 py-0.5 text-xs font-extrabold">0:40 – 1:00</span>
-                  <h4 class="mt-2 font-display text-sm font-extrabold">3. Cement Kiln RDF</h4>
-                  <p class="mt-1 text-xs font-medium leading-relaxed text-slate-800">Non-recyclable wrappers are aggregated across buildings for cement kilns + ESG certificates issued.</p>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between text-xs font-bold text-slate-800">
-                <span>Tip: Drop your own MP4 or YouTube embed in <code class="rounded border border-black bg-white px-1.5 py-0.5">index.html</code></span>
-                <a href="#waste-sorter" class="underline decoration-2 underline-offset-2 hover:text-[#EA580C]">Try Live Sorter →</a>
+          <div id="video-showcase" class="pop-shadow-lg relative w-full overflow-hidden rounded-2xl border-[3px] border-black bg-[#ECFEFF]">
+            <div id="landing-tour-root" class="w-full">
+              <div class="flex aspect-video w-full items-center justify-center p-6 text-sm font-bold text-slate-700">
+                Loading 60-Second Interactive Live Tour...
               </div>
             </div>
           </div>
@@ -490,6 +427,137 @@
                 </div>
               </li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4.5. THE EVIDENCE: REAL SOLUTIONS THAT WORK
+    ========================================================== -->
+    <section id="evidence" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#E0F2FE] to-[#ECFEFF] py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <span class="pop-border pop-shadow-sm inline-flex items-center rounded-full bg-[#D1FAE5] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
+            Real-World Proof &amp; Citations
+          </span>
+          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
+            The Evidence: Real Solutions That Work
+          </h2>
+          <p class="mt-3 text-base font-medium text-slate-800">
+            Built around proven Delhi NCR &amp; Ghaziabad field practices that keep clean scrap out of overflowing dumps like Ghazipur.
+          </p>
+        </div>
+
+        <!-- 4 High-Contrast Cited Evidence Cards -->
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Evidence Card 1: 4-Way Source Segregation -->
+          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-white p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#D1FAE5] px-3 py-1 text-xs font-extrabold text-[#065F46]">
+                <i data-lucide="split" class="h-3.5 w-3.5"></i>
+                Source Segregation
+              </span>
+              <span class="text-xs font-extrabold text-slate-700">Cited: HECS – Hubert Enviro Care Systems</span>
+            </div>
+            <h3 class="font-display mt-4 text-xl font-extrabold text-black">4-Way Source Segregation</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-800">
+              Separating wet waste, dry recyclables, sanitary waste, and domestic hazardous waste (batteries, expired medicines, bulbs) stops food waste from contaminating clean paper, glass, metal, and rigid plastics.
+            </p>
+          </div>
+
+          <!-- Evidence Card 2: Safe E-Waste & Kabadiwala Routing -->
+          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FEF9C3] p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#67E8F9] px-3 py-1 text-xs font-extrabold text-black">
+                <i data-lucide="cpu" class="h-3.5 w-3.5"></i>
+                NCR Recovery Chain
+              </span>
+              <span class="text-xs font-extrabold text-slate-800">Cited: UMSPCS &amp; Local NCR Recyclers</span>
+            </div>
+            <h3 class="font-display mt-4 text-xl font-extrabold text-black">Safe E-Waste &amp; Kabadiwala Routing</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-900">
+              Routing clean dry scrap to local <em>kabadiwalas</em> and handing off phones, chargers, and cables to licensed Ghaziabad/Delhi NCR e-waste recyclers keeps toxic waste out of regular bins.
+            </p>
+          </div>
+
+          <!-- Evidence Card 3: Repair, Donate & Community Swaps -->
+          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#FFEDD5] p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#FB923C] px-3 py-1 text-xs font-extrabold text-black">
+                <i data-lucide="heart-handshake" class="h-3.5 w-3.5"></i>
+                Neighborhood Drives
+              </span>
+              <span class="text-xs font-extrabold text-slate-800">Cited: World Cleanup Day &amp; EcoWise</span>
+            </div>
+            <h3 class="font-display mt-4 text-xl font-extrabold text-black">Repair, Donate &amp; Community Swaps</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-900">
+              Fixing clothes, shoes, and small appliances, donating usable items to staff/charities, and hosting society e-waste, book/toy, and cloth-bag drives cuts landfill volume at the neighborhood level.
+            </p>
+          </div>
+
+          <!-- Evidence Card 4: Cutting Single-Use Plastics & Food Waste -->
+          <div class="reveal pop-border pop-shadow card-hover rounded-2xl bg-[#CFFAFE] p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pop-border inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-3 py-1 text-xs font-extrabold text-black">
+                <i data-lucide="leaf" class="h-3.5 w-3.5"></i>
+                Daily Reduction
+              </span>
+              <span class="text-xs font-extrabold text-slate-800">Practical Household Habits</span>
+            </div>
+            <h3 class="font-display mt-4 text-xl font-extrabold text-black">Cutting Single-Use Plastics &amp; Food Waste</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-slate-900">
+              Switching from sachets to pH-balanced shampoo bars (1 bar = 2–3 plastic bottles, lasting 50–80 washes) or refill stations, plus using a fridge &ldquo;use first&rdquo; spot and meal planning to prevent food spoilage.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Slot Photo Evidence Gallery (Easy Custom Photo Swap) -->
+        <div class="mt-12">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-xl font-extrabold text-black">Field &amp; Project Photo Evidence</h3>
+            <span class="pop-border rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-700">Delhi NCR &amp; Ghaziabad Field Notes</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <!-- REPLACE WITH MY EVIDENCE PHOTO 1 -->
+            <div class="reveal pop-border pop-shadow overflow-hidden rounded-2xl bg-white">
+              <div class="flex h-44 flex-col items-center justify-center border-b-2 border-black bg-[#FFEDD5] p-4 text-center">
+                <i data-lucide="camera" class="h-8 w-8 text-black"></i>
+                <p class="mt-2 text-xs font-extrabold text-black">Ghazipur Landfill Reality</p>
+                <p class="mt-0.5 text-[11px] font-semibold text-slate-700">Drop project photo 1 in index.html</p>
+              </div>
+              <div class="p-4">
+                <p class="text-sm font-extrabold text-black">Mixed Waste Overload (~70 Acres)</p>
+                <p class="mt-1 text-xs font-medium text-slate-700">When wet food scraps mix with dry paper &amp; plastic, recyclables lose value and pile up at East Delhi dumps.</p>
+              </div>
+            </div>
+
+            <!-- REPLACE WITH MY EVIDENCE PHOTO 2 -->
+            <div class="reveal pop-border pop-shadow overflow-hidden rounded-2xl bg-white">
+              <div class="flex h-44 flex-col items-center justify-center border-b-2 border-black bg-[#D1FAE5] p-4 text-center">
+                <i data-lucide="recycle" class="h-8 w-8 text-black"></i>
+                <p class="mt-2 text-xs font-extrabold text-black">4-Way Kitchen Bin Setup</p>
+                <p class="mt-0.5 text-[11px] font-semibold text-slate-700">Drop project photo 2 in index.html</p>
+              </div>
+              <div class="p-4">
+                <p class="text-sm font-extrabold text-black">Clean Source Separation (HECS Model)</p>
+                <p class="mt-1 text-xs font-medium text-slate-700">Wet compost, dry kabadiwala scrap, sanitary, and hazardous e-waste sorted right at the household level.</p>
+              </div>
+            </div>
+
+            <!-- REPLACE WITH MY EVIDENCE PHOTO 3 -->
+            <div class="reveal pop-border pop-shadow overflow-hidden rounded-2xl bg-white">
+              <div class="flex h-44 flex-col items-center justify-center border-b-2 border-black bg-[#E0F2FE] p-4 text-center">
+                <i data-lucide="shopping-bag" class="h-8 w-8 text-black"></i>
+                <p class="mt-2 text-xs font-extrabold text-black">Society Drives &amp; Plastic-Free Swaps</p>
+                <p class="mt-0.5 text-[11px] font-semibold text-slate-700">Drop project photo 3 in index.html</p>
+              </div>
+              <div class="p-4">
+                <p class="text-sm font-extrabold text-black">Cloth-Bag, E-Waste &amp; Refill Action</p>
+                <p class="mt-1 text-xs font-medium text-slate-700">Residents trading single-use sachets and bags for shampoo bars, cloth totes, and licensed NCR e-waste drives.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -726,6 +794,32 @@
     </section>
 
     <!-- =========================================================
+         6.5. UPCYCLED & ZERO-WASTE ECO-STORE + EARN POINTS (REACT)
+    ========================================================== -->
+    <section id="eco-store" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#FEF9C3] to-[#E0F2FE] py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="pop-border pop-shadow-sm inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-black">
+            <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i>
+            Rewards &amp; Circular Store
+          </span>
+          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
+            Eco-Store &amp; Home Segregation Points
+          </h2>
+          <p class="mt-3 text-base font-medium text-slate-900">
+            Earn Eco-Points by uploading photo proof of 4-way sorting or home composting—redeem them for plastic-free switches and NGO-crafted recycled goods.
+          </p>
+        </div>
+
+        <div id="landing-ecostore-root" class="mt-10">
+          <div class="pop-border pop-shadow rounded-2xl bg-white p-8 text-center text-sm font-bold text-slate-700">
+            Loading Eco-Store Marketplace &amp; Photo Verification Hub...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          7. PRICING & BUSINESS MODEL SECTION (LIGHT BLUE + YELLOW/CYAN CARDS)
     ========================================================== -->
     <section id="pricing" class="border-t-[2.5px] border-black bg-gradient-to-b from-[#BAE6FD] to-[#E0F2FE] py-20 sm:py-24">
@@ -894,8 +988,9 @@
           <h4 class="font-display text-sm font-extrabold uppercase tracking-wider text-black">Product</h4>
           <ul class="mt-4 space-y-2.5 text-sm font-semibold">
             <li><a href="#how-it-works" class="text-slate-900 hover:underline">How It Works</a></li>
-            <li><a href="#features" class="text-slate-900 hover:underline">Features</a></li>
+            <li><a href="#evidence" class="text-slate-900 hover:underline">Evidence</a></li>
             <li><a href="#waste-sorter" class="text-slate-900 hover:underline">Waste Sorter</a></li>
+            <li><a href="#eco-store" class="text-slate-900 hover:underline">Eco-Store</a></li>
             <li><a href="#pricing" class="text-slate-900 hover:underline">Pricing</a></li>
           </ul>
         </div>
@@ -1126,7 +1221,8 @@
   ========================================================== -->
   <div id="toast-container" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
-  <!-- Application Script -->
+  <!-- Application Script & React Landing Widgets -->
   <script src="app.js"></script>
+  <script type="module" src="./dashboard/dist/widgets/landing-widgets.js"></script>
 </body>
 </html>

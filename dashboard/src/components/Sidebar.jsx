@@ -1,14 +1,17 @@
 import {
   ArrowLeft,
   Award,
+  Camera,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
   Factory,
   LayoutDashboard,
   Recycle,
+  ShoppingBag,
   Sparkles,
   Truck,
+  Users,
   X,
 } from 'lucide-react';
 import { BRAND_NAME } from '../data/seedData';
@@ -19,6 +22,9 @@ export const NAV_ITEMS = [
   { id: 'sorter', label: 'Smart Sorter', subtitle: 'AI Classifier', icon: Sparkles },
   { id: 'pickups', label: 'Recycler Pickups', subtitle: 'Marketplace', icon: Truck },
   { id: 'rdf', label: 'RDF Diversion', subtitle: 'Pooling Hub', icon: Factory },
+  { id: 'community', label: 'Community & Drives', subtitle: 'Kabadi & E-Waste', icon: Users },
+  { id: 'ecostore', label: 'Eco-Store', subtitle: 'Redeem Points', icon: ShoppingBag },
+  { id: 'earnpoints', label: 'Earn Points', subtitle: 'Photo Proof', icon: Camera },
   { id: 'compliance', label: 'Compliance & EPR', subtitle: 'Certificates', icon: Award },
 ];
 
@@ -31,6 +37,7 @@ export default function Sidebar({
   onCloseMobile,
   facilityShortName,
   userProfile,
+  ecoPoints,
 }) {
   const renderNavContent = (isCompact) => (
     <div className="flex h-full flex-col justify-between">
@@ -53,7 +60,6 @@ export default function Sidebar({
             )}
           </div>
 
-          {/* Mobile close or Desktop collapse */}
           {mobileOpen ? (
             <button
               type="button"
@@ -76,7 +82,7 @@ export default function Sidebar({
         </div>
 
         {/* Navigation Links */}
-        <nav aria-label="Dashboard Navigation" className="mt-4 space-y-1.5 px-3">
+        <nav aria-label="Dashboard Navigation" className="mt-3 space-y-1 px-3">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -89,17 +95,26 @@ export default function Sidebar({
                   onCloseMobile();
                 }}
                 title={isCompact ? item.label : undefined}
-                className={`flex w-full items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left transition-all ${
+                className={`flex w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition-all ${
                   isActive
                     ? 'border-black bg-[#FDE047] text-black shadow-pop-sm'
                     : 'border-transparent text-slate-900 hover:border-black hover:bg-white'
                 } ${isCompact ? 'justify-center' : ''}`}
               >
-                <Icon className="h-5 w-5 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" />
                 {!isCompact && (
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-extrabold leading-tight">{item.label}</div>
-                    <div className="truncate text-[11px] font-semibold text-slate-700">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="truncate text-[13px] font-extrabold leading-tight">
+                        {item.label}
+                      </span>
+                      {item.id === 'ecostore' && typeof ecoPoints === 'number' && (
+                        <span className="rounded-full border border-black bg-[#67E8F9] px-1.5 py-0.5 text-[10px] font-extrabold text-black">
+                          {ecoPoints}
+                        </span>
+                      )}
+                    </div>
+                    <div className="truncate text-[10px] font-semibold text-slate-700">
                       {item.subtitle}
                     </div>
                   </div>
@@ -111,7 +126,7 @@ export default function Sidebar({
       </div>
 
       {/* Bottom Status & Back to Landing */}
-      <div className="space-y-3 border-t-2 border-black p-3">
+      <div className="space-y-2.5 border-t-2 border-black p-3">
         {!isCompact && (
           <div className="rounded-xl border-2 border-black bg-white p-3 shadow-pop-sm">
             <div className="flex items-center gap-2">
@@ -145,7 +160,6 @@ export default function Sidebar({
 
   return (
     <>
-      {/* Desktop Collapsible Sidebar */}
       <aside
         className={`no-print hidden shrink-0 border-r-[2.5px] border-black bg-[#67E8F9] transition-all duration-200 lg:block ${
           collapsed ? 'w-20' : 'w-64'
@@ -156,11 +170,10 @@ export default function Sidebar({
         </div>
       </aside>
 
-      {/* Mobile Slide-Over Sidebar */}
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={onCloseMobile} />
-          <aside className="relative z-10 h-full w-72 border-r-[3px] border-black bg-[#67E8F9] shadow-2xl">
+          <aside className="relative z-10 h-full w-72 overflow-y-auto border-r-[3px] border-black bg-[#67E8F9] shadow-2xl">
             {renderNavContent(false)}
           </aside>
         </div>
