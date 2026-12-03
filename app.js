@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const palette =
       variant === 'info'
-        ? 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#065F46] shadow-lg'
-        : 'border border-[#10B981] bg-white text-[#0F172A] shadow-lg';
+        ? 'border border-[#38BDF8] bg-[#F0F9FF] text-[#0369A1] shadow-lg'
+        : 'border border-[#22C55E] bg-white text-[#0F172A] shadow-lg';
 
     const iconName = variant === 'info' ? 'log-out' : 'check-circle-2';
 
@@ -370,11 +370,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tabSignIn && tabSignUp) {
       tabSignIn.className = isSignIn
-        ? 'rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-white transition'
+        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
         : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
 
       tabSignUp.className = !isSignIn
-        ? 'rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-white transition'
+        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
         : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
     }
   }

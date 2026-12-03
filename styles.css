@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Cyclie Emerald, Slate & White Eco-SaaS Design System
+   Cyclie Vibrant Multi-Color Eco-SaaS Design System
    ========================================================================== */
 
 :root {
   --bg-white: #ffffff;
   --bg-canvas: #f8fafc;
-  --tint-emerald: #ecfdf5;
-  --border-slate: #e2e8f0;
-  --border-emerald: #a7f3d0;
-  --accent-emerald: #10b981;
-  --accent-emerald-dark: #059669;
-  --accent-forest: #065f46;
+  --accent-cyan: #06b6d4;
+  --accent-sky: #38bdf8;
+  --accent-green: #22c55e;
+  --accent-yellow: #facc15;
+  --accent-orange: #f97316;
+  --accent-red: #ef4444;
   --text-heading: #0f172a;
   --text-body: #475569;
 }
@@ -33,29 +33,16 @@ h1, h2, h3, h4, .font-display {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.calm-card {
+.bright-card {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
   border-radius: 1rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.calm-card:hover {
+.bright-card:hover {
   transform: translateY(-2px);
-  border-color: #10b981;
-  box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.16);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
 }
 
 .modal-panel-animate {
@@ -77,12 +64,7 @@ h1, h2, h3, h4, .font-display {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .calm-card,
+  .bright-card,
   .modal-panel-animate {
     transition: none !important;
     animation: none !important;

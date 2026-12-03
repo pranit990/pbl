@@ -53,7 +53,7 @@ export default function Header({
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open menu"
-            className="rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#065F46] hover:bg-[#F8FAFC] lg:hidden"
+            className="rounded-xl border border-[#38BDF8] bg-white p-2 text-[#0284C7] hover:bg-[#F0F9FF] lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -69,12 +69,12 @@ export default function Header({
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Facility Switcher */}
           <div className="relative flex items-center">
-            <Building2 className="pointer-events-none absolute left-3 h-4 w-4 text-[#065F46]" />
+            <Building2 className="pointer-events-none absolute left-3 h-4 w-4 text-[#06B6D4]" />
             <select
               aria-label="Switch Facility"
               value={facilityId}
               onChange={(e) => onSelectFacility(e.target.value)}
-              className="rounded-xl border border-[#E2E8F0] bg-white py-2 pl-9 pr-8 text-xs font-semibold text-[#0F172A] transition hover:border-[#10B981] focus:border-[#10B981] focus:outline-none sm:text-sm"
+              className="rounded-xl border border-[#E2E8F0] bg-white py-2 pl-9 pr-8 text-xs font-semibold text-[#0F172A] transition hover:border-[#06B6D4] focus:border-[#06B6D4] focus:outline-none sm:text-sm"
             >
               {Object.values(facilities).map((fac) => (
                 <option key={fac.id} value={fac.id}>
@@ -91,7 +91,7 @@ export default function Header({
           <button
             type="button"
             onClick={onOpenLogModal}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#10B981] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#059669] sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#06B6D4] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0891B2] sm:text-sm"
           >
             <Plus className="h-4 w-4" />
             <span>{t('dash.logWasteBtn')}</span>
@@ -103,11 +103,11 @@ export default function Header({
               type="button"
               onClick={toggleNotifs}
               aria-label={t('dash.notifications')}
-              className="relative rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#475569] transition hover:border-[#10B981] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+              className="relative rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#475569] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0F172A]"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#10B981] text-[10px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F97316] text-[10px] font-bold text-white">
                   {unreadCount}
                 </span>
               )}
@@ -119,7 +119,7 @@ export default function Header({
                   <span className="font-display text-xs font-bold text-[#0F172A]">
                     {t('dash.notifications')}
                   </span>
-                  <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold text-[#065F46]">
+                  <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-semibold text-[#15803D]">
                     Live
                   </span>
                 </div>
@@ -147,7 +147,7 @@ export default function Header({
             type="button"
             onClick={onResetDemo}
             title={t('dash.resetDemo')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition hover:border-[#10B981] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0F172A]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{t('dash.resetDemo')}</span>

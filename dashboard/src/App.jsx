@@ -107,6 +107,28 @@ export default function App() {
   }, [appState]);
 
   useEffect(() => {
+    const syncHashTab = () => {
+      const hash = window.location.hash.replace('#', '');
+      const allowed = [
+        'overview',
+        'segregation',
+        'sorter',
+        'pickups',
+        'rdf',
+        'community',
+        'ecostore',
+        'earnpoints',
+        'compliance',
+      ];
+      if (allowed.includes(hash)) {
+        setActiveTab(hash);
+      }
+    };
+    window.addEventListener('hashchange', syncHashTab);
+    return () => window.removeEventListener('hashchange', syncHashTab);
+  }, []);
+
+  useEffect(() => {
     const syncExternal = () => {
       setEcoState(loadEcoPointsState());
       setCommunityState(loadCommunityState());
@@ -621,16 +643,16 @@ export default function App() {
               transition={{ duration: 0.2 }}
               className={`pointer-events-auto flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold text-[#0F172A] shadow-lg ${
                 t.tone === 'info'
-                  ? 'border-[#E2E8F0] bg-[#F8FAFC]'
-                  : 'border-[#10B981] bg-white'
+                  ? 'border-[#38BDF8] bg-[#F0F9FF]'
+                  : 'border-[#22C55E] bg-white'
               }`}
             >
               {t.tone === 'info' ? (
-                <Info className="h-4 w-4 shrink-0 text-[#065F46]" />
+                <Info className="h-4 w-4 shrink-0 text-[#0284C7]" />
               ) : t.message.includes('Reset') ? (
-                <RotateCcw className="h-4 w-4 shrink-0 text-[#065F46]" />
+                <RotateCcw className="h-4 w-4 shrink-0 text-[#F97316]" />
               ) : (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22C55E]" />
               )}
               <span>{t.message}</span>
             </motion.div>

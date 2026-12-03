@@ -84,7 +84,7 @@ export default function OverviewModule({ metrics }) {
             <span className="text-xs font-semibold text-[#475569]">
               {t('dash.kpiDiverted')}
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#10B981]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#22C55E]">
               <Recycle className="h-4 w-4" />
             </span>
           </div>
@@ -92,7 +92,7 @@ export default function OverviewModule({ metrics }) {
             <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#065F46]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">
               <TrendingUp className="h-3 w-3" />
               {metrics.divertedDeltaPct >= 0 ? '+' : ''}
               {metrics.divertedDeltaPct.toFixed(1)}%
@@ -103,7 +103,7 @@ export default function OverviewModule({ metrics }) {
           </div>
         </div>
 
-        {/* KPI 2: Landfill Diversion Rate with Monochromatic Ring */}
+        {/* KPI 2: Landfill Diversion Rate */}
         <div className="pop-card-hover p-5">
           <div className="flex items-center justify-between">
             <div>
@@ -114,7 +114,7 @@ export default function OverviewModule({ metrics }) {
                 <AnimatedNumber value={metrics.diversionRatePct} decimals={1} suffix="%" />
               </div>
               <p className="mt-2 text-xs text-[#475569]">
-                Landfill: {(100 - clampedRate).toFixed(1)}%
+                Landfill: <span className="font-semibold text-[#EF4444]">{(100 - clampedRate).toFixed(1)}%</span>
               </p>
             </div>
             <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
@@ -131,7 +131,7 @@ export default function OverviewModule({ metrics }) {
                   cx="30"
                   cy="30"
                   r={ringRadius}
-                  stroke="#10B981"
+                  stroke="#06B6D4"
                   strokeWidth="6"
                   strokeLinecap="round"
                   fill="none"
@@ -140,7 +140,7 @@ export default function OverviewModule({ metrics }) {
                   style={{ transition: 'stroke-dashoffset 0.6s ease' }}
                 />
               </svg>
-              <Leaf className="absolute h-4 w-4 text-[#065F46]" />
+              <Leaf className="absolute h-4 w-4 text-[#0284C7]" />
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function OverviewModule({ metrics }) {
             <span className="text-xs font-semibold text-[#475569]">
               {t('dash.kpiCo2')}
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
               <Trees className="h-4 w-4" />
             </span>
           </div>
@@ -169,7 +169,7 @@ export default function OverviewModule({ metrics }) {
             <span className="text-xs font-semibold text-[#475569]">
               {t('dash.kpiValue')}
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFEDD5] text-[#F97316]">
               <Award className="h-4 w-4" />
             </span>
           </div>
@@ -200,7 +200,7 @@ export default function OverviewModule({ metrics }) {
                     onClick={() => setRangeDays(d)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                       rangeDays === d
-                        ? 'bg-[#10B981] text-white'
+                        ? 'bg-[#06B6D4] text-white'
                         : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
@@ -219,7 +219,7 @@ export default function OverviewModule({ metrics }) {
                     onClick={() => setChartType(opt.id)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                       chartType === opt.id
-                        ? 'bg-[#059669] text-white'
+                        ? 'bg-[#38BDF8] text-white'
                         : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
@@ -249,10 +249,10 @@ export default function OverviewModule({ metrics }) {
                   <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569' }} />
                   <YAxis tick={{ fontSize: 11, fill: '#475569' }} />
                   <Tooltip content={<ChartTooltip />} />
-                  <Area type="monotone" dataKey="dry" name={t('dash.catDry')} stackId="1" stroke="#2563EB" fill="#2563EB" fillOpacity={0.8} />
-                  <Area type="monotone" dataKey="wet" name={t('dash.catWet')} stackId="1" stroke="#10B981" fill="#10B981" fillOpacity={0.8} />
-                  <Area type="monotone" dataKey="rdf" name={t('dash.catRdf')} stackId="1" stroke="#6366F1" fill="#6366F1" fillOpacity={0.75} />
-                  <Area type="monotone" dataKey="mixed" name={t('dash.catMixed')} stackId="1" stroke="#F43F5E" fill="#F43F5E" fillOpacity={0.75} />
+                  <Area type="monotone" dataKey="dry" name={t('dash.catDry')} stackId="1" stroke="#38BDF8" fill="#38BDF8" fillOpacity={0.8} />
+                  <Area type="monotone" dataKey="wet" name={t('dash.catWet')} stackId="1" stroke="#22C55E" fill="#22C55E" fillOpacity={0.8} />
+                  <Area type="monotone" dataKey="rdf" name={t('dash.catRdf')} stackId="1" stroke="#F97316" fill="#F97316" fillOpacity={0.75} />
+                  <Area type="monotone" dataKey="mixed" name={t('dash.catMixed')} stackId="1" stroke="#EF4444" fill="#EF4444" fillOpacity={0.75} />
                 </AreaChart>
               )}
             </ResponsiveContainer>

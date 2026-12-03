@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyclie — Simple Waste Sorting &amp; Recycling</title>
-  <meta name="description" content="Cyclie helps homes, schools, and buildings sort waste easily, schedule pickups, and earn rewards for keeping waste out of landfills." />
+  <title>Cyclie — Smart Waste &amp; Recycling Logistics</title>
+  <meta name="description" content="A simple platform that connects homes, societies, and schools directly with local recyclers—and rewards you with Eco-Points for segregating waste." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,13 +18,14 @@
       theme: {
         extend: {
           colors: {
-            surfaceSlate: '#F8FAFC',
-            emeraldTint: '#ECFDF5',
-            emeraldMain: '#10B981',
-            emeraldHover: '#059669',
-            forestDeep: '#065F46',
-            emeraldBorder: '#A7F3D0',
-            slateBorder: '#E2E8F0',
+            cyanMain: '#06B6D4',
+            cyanHover: '#0891B2',
+            skyBlue: '#38BDF8',
+            greenBright: '#22C55E',
+            yellowBright: '#FACC15',
+            orangeBright: '#F97316',
+            orangeHover: '#EA580C',
+            redBright: '#EF4444',
             heading: '#0F172A',
             muted: '#475569',
           },
@@ -44,52 +45,50 @@
   <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-white text-heading antialiased selection:bg-[#ECFDF5] selection:text-[#065F46]">
+<body class="bg-white text-heading antialiased selection:bg-[#E0F2FE] selection:text-[#0F172A]">
 
   <!-- =========================================================
-       1. MINIMAL STICKY TOP NAVIGATION
+       TOP NAVIGATION BAR (CLEAN & MINIMAL)
   ========================================================== -->
-  <header class="sticky top-0 z-40 w-full border-b border-slateBorder bg-white/95 backdrop-blur-md">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <!-- Left: Minimal Brand Logo -->
+  <header class="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <!-- Logo -->
       <a href="#" class="flex shrink-0 items-center gap-2.5 focus:outline-none">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emeraldMain text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyanMain text-white shadow-sm">
           <i data-lucide="recycle" class="h-5 w-5"></i>
         </span>
         <span class="font-display text-xl font-bold tracking-tight text-heading">Cyclie</span>
       </a>
 
-      <!-- Center: 4 Clean Links -->
-      <nav aria-label="Primary Navigation" class="hidden items-center gap-7 whitespace-nowrap lg:flex">
-        <a href="#how-it-works" data-i18n="nav.howItWorks" class="text-sm font-medium text-muted transition-colors hover:text-emeraldHover">How It Works</a>
-        <a href="#eco-store" data-i18n="nav.ecoStore" class="text-sm font-medium text-muted transition-colors hover:text-emeraldHover">Eco-Store</a>
-        <a href="#pricing" data-i18n="nav.pricing" class="text-sm font-medium text-muted transition-colors hover:text-emeraldHover">Pricing</a>
-        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="text-sm font-semibold text-forestDeep transition-colors hover:text-emeraldMain">Dashboard</a>
+      <!-- Clean Links: Dashboard, Eco-Store -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 whitespace-nowrap lg:flex">
+        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#0284C7] transition hover:bg-[#E0F2FE]">Dashboard</a>
+        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#EA580C] transition hover:bg-[#FFF7ED]">Eco-Store</a>
       </nav>
 
-      <!-- Right: Language Switcher + Log In / Sign Up -->
+      <!-- Right Controls: Language Switcher + Log In / Sign Up -->
       <div class="hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
         <div id="landing-lang-root"></div>
 
         <!-- Logged-Out Controls -->
         <div id="nav-auth-logged-out" class="flex items-center gap-2.5">
-          <button type="button" data-open-auth="signin" data-i18n="auth.login" class="rounded-xl border border-slateBorder bg-white px-4 py-2 text-sm font-semibold text-heading transition hover:bg-surfaceSlate">
+          <button type="button" data-open-auth="signin" data-i18n="auth.login" class="rounded-xl border border-skyBlue bg-white px-4 py-2 text-sm font-semibold text-heading transition hover:bg-[#F0F9FF]">
             Log In
           </button>
-          <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="rounded-xl bg-emeraldMain px-4 py-2 text-sm font-semibold text-white transition hover:bg-emeraldHover">
+          <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="rounded-xl bg-cyanMain px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyanHover">
             Sign Up
           </button>
         </div>
 
         <!-- Logged-In Controls -->
         <div id="nav-auth-logged-in" class="relative hidden items-center gap-2.5">
-          <button type="button" id="nav-dashboard-btn" class="inline-flex items-center gap-1.5 rounded-xl border border-emeraldBorder bg-emeraldTint px-3.5 py-2 text-sm font-semibold text-forestDeep transition hover:bg-emeraldMain hover:text-white">
-            <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+          <button type="button" id="nav-dashboard-btn" class="inline-flex items-center gap-1.5 rounded-xl border border-skyBlue bg-[#E0F2FE] px-3.5 py-2 text-sm font-semibold text-heading transition hover:bg-skyBlue hover:text-white">
+            <i data-lucide="layout-dashboard" class="h-4 w-4 text-cyanMain"></i>
             <span data-i18n="nav.dashboard">Dashboard</span>
           </button>
 
-          <button type="button" id="profile-pill-btn" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2 rounded-full border border-slateBorder bg-white py-1 pl-1.5 pr-3 text-sm font-semibold text-heading transition hover:bg-surfaceSlate">
-            <span id="profile-avatar-initials" class="flex h-7 w-7 items-center justify-center rounded-full bg-emeraldMain text-xs font-bold text-white">
+          <button type="button" id="profile-pill-btn" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white py-1 pl-1.5 pr-3 text-sm font-semibold text-heading transition hover:bg-[#F8FAFC]">
+            <span id="profile-avatar-initials" class="flex h-7 w-7 items-center justify-center rounded-full bg-cyanMain text-xs font-bold text-white">
               AM
             </span>
             <span id="profile-pill-name" class="max-w-[100px] truncate text-sm font-semibold text-heading">Aarav Mehta</span>
@@ -97,18 +96,18 @@
           </button>
 
           <!-- Profile Dropdown -->
-          <div id="profile-dropdown" class="absolute right-0 top-12 z-50 hidden w-64 rounded-2xl border border-slateBorder bg-white p-2 shadow-lg">
-            <div class="border-b border-slateBorder px-3 py-2.5">
+          <div id="profile-dropdown" class="absolute right-0 top-12 z-50 hidden w-64 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-lg">
+            <div class="border-b border-[#E2E8F0] px-3 py-2.5">
               <p id="dropdown-user-name" class="truncate text-sm font-bold text-heading">Aarav Mehta</p>
-              <p id="dropdown-facility-name" class="mt-0.5 truncate text-xs font-semibold text-forestDeep">Greenwood Residency (RWA)</p>
+              <p id="dropdown-facility-name" class="mt-0.5 truncate text-xs font-semibold text-[#0284C7]">Greenwood Residency (RWA)</p>
               <p id="dropdown-user-email" class="mt-0.5 truncate text-[11px] text-muted">aarav@greenwoodrwa.in</p>
             </div>
             <div class="mt-1.5 space-y-1">
-              <button type="button" id="dropdown-open-dashboard" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-heading transition hover:bg-surfaceSlate">
-                <i data-lucide="bar-chart-3" class="h-4 w-4 text-emeraldMain"></i>
+              <button type="button" id="dropdown-open-dashboard" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-heading transition hover:bg-[#F0F9FF]">
+                <i data-lucide="bar-chart-3" class="h-4 w-4 text-cyanMain"></i>
                 <span data-i18n="auth.openDashboard">Open Dashboard</span>
               </button>
-              <button type="button" id="logout-btn" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-muted transition hover:bg-surfaceSlate hover:text-heading">
+              <button type="button" id="logout-btn" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-redBright transition hover:bg-[#FEF2F2]">
                 <i data-lucide="log-out" class="h-4 w-4"></i>
                 <span data-i18n="auth.logout">Log Out</span>
               </button>
@@ -118,48 +117,46 @@
       </div>
 
       <!-- Mobile/Tablet Hamburger Button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-xl border border-slateBorder bg-white p-2 text-heading transition hover:bg-surfaceSlate lg:hidden">
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-2 text-heading transition hover:bg-[#F0F9FF] lg:hidden">
         <i data-lucide="menu" id="menu-icon-open" class="h-5 w-5"></i>
         <i data-lucide="x" id="menu-icon-close" class="hidden h-5 w-5"></i>
       </button>
     </div>
 
     <!-- Mobile/Tablet Drawer -->
-    <div id="mobile-menu" class="hidden border-t border-slateBorder bg-white px-4 pb-6 pt-4 lg:hidden">
+    <div id="mobile-menu" class="hidden border-t border-[#E2E8F0] bg-white px-4 pb-6 pt-4 lg:hidden">
       <nav class="flex flex-col space-y-1.5">
-        <a href="#how-it-works" data-i18n="nav.howItWorks" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-heading hover:bg-surfaceSlate">How It Works</a>
-        <a href="#eco-store" data-i18n="nav.ecoStore" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-heading hover:bg-surfaceSlate">Eco-Store</a>
-        <a href="#pricing" data-i18n="nav.pricing" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-heading hover:bg-surfaceSlate">Pricing</a>
-        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-semibold text-forestDeep hover:bg-surfaceSlate">Dashboard</a>
+        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-semibold text-[#0284C7] hover:bg-[#F0F9FF]">Dashboard</a>
+        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-semibold text-[#EA580C] hover:bg-[#FFF7ED]">Eco-Store</a>
       </nav>
 
-      <div class="mt-4 border-t border-slateBorder pt-4">
+      <div class="mt-4 border-t border-[#E2E8F0] pt-4">
         <div id="landing-lang-mobile-root"></div>
       </div>
 
       <!-- Mobile Logged-Out Auth -->
-      <div id="mobile-auth-logged-out" class="mt-4 flex flex-col gap-2.5 border-t border-slateBorder pt-4">
-        <button type="button" data-open-auth="signin" data-i18n="auth.login" class="w-full rounded-xl border border-slateBorder bg-white px-4 py-2.5 text-center text-sm font-semibold text-heading">
+      <div id="mobile-auth-logged-out" class="mt-4 flex flex-col gap-2.5 border-t border-[#E2E8F0] pt-4">
+        <button type="button" data-open-auth="signin" data-i18n="auth.login" class="w-full rounded-xl border border-skyBlue bg-white px-4 py-2.5 text-center text-sm font-semibold text-heading">
           Log In
         </button>
-        <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="w-full rounded-xl bg-emeraldMain px-4 py-2.5 text-center text-sm font-semibold text-white">
+        <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="w-full rounded-xl bg-cyanMain px-4 py-2.5 text-center text-sm font-semibold text-white">
           Sign Up
         </button>
       </div>
 
       <!-- Mobile Logged-In Auth -->
-      <div id="mobile-auth-logged-in" class="mt-4 hidden flex-col gap-2.5 border-t border-slateBorder pt-4">
-        <div class="flex items-center gap-3 rounded-xl border border-slateBorder bg-surfaceSlate px-3 py-2.5">
-          <span id="mobile-avatar-initials" class="flex h-8 w-8 items-center justify-center rounded-full bg-emeraldMain text-xs font-bold text-white">AM</span>
+      <div id="mobile-auth-logged-in" class="mt-4 hidden flex-col gap-2.5 border-t border-[#E2E8F0] pt-4">
+        <div class="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
+          <span id="mobile-avatar-initials" class="flex h-8 w-8 items-center justify-center rounded-full bg-cyanMain text-xs font-bold text-white">AM</span>
           <div class="min-w-0 flex-1">
             <p id="mobile-user-name" class="truncate text-sm font-bold text-heading">Aarav Mehta</p>
-            <p id="mobile-facility-name" class="truncate text-xs text-forestDeep">Greenwood Residency (RWA)</p>
+            <p id="mobile-facility-name" class="truncate text-xs text-[#0284C7]">Greenwood Residency (RWA)</p>
           </div>
         </div>
-        <button type="button" id="mobile-dashboard-btn" data-i18n="auth.openDashboard" class="w-full rounded-xl bg-emeraldMain px-4 py-2.5 text-center text-sm font-semibold text-white">
+        <button type="button" id="mobile-dashboard-btn" data-i18n="auth.openDashboard" class="w-full rounded-xl bg-cyanMain px-4 py-2.5 text-center text-sm font-semibold text-white">
           Open Dashboard
         </button>
-        <button type="button" id="mobile-logout-btn" data-i18n="auth.logout" class="w-full rounded-xl border border-slateBorder bg-white px-4 py-2.5 text-center text-sm font-semibold text-muted">
+        <button type="button" id="mobile-logout-btn" data-i18n="auth.logout" class="w-full rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-2.5 text-center text-sm font-semibold text-redBright">
           Log Out
         </button>
       </div>
@@ -168,408 +165,209 @@
 
   <main>
     <!-- =========================================================
-         2. SIMPLE, CLEAN HERO SECTION (#F8FAFC)
+         SECTION 1: WHAT THIS WEBSITE DOES (SHORT HERO)
     ========================================================== -->
-    <section class="bg-surfaceSlate py-20 sm:py-24">
+    <section class="bg-white py-16 sm:py-24">
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <div data-i18n="hero.badge" class="mb-6 inline-flex items-center rounded-full border border-emeraldBorder bg-emeraldTint px-4 py-1.5 text-xs font-semibold text-forestDeep">
+        <div data-i18n="hero.badge" class="mb-6 inline-flex items-center rounded-full border border-yellowBright bg-[#FEF9C3] px-4 py-1.5 text-xs font-bold text-heading">
           Simple Waste &amp; Recycling
         </div>
 
         <h1 class="font-display text-4xl font-extrabold tracking-tight text-heading sm:text-5xl lg:text-6xl lg:leading-[1.12]">
-          <span data-i18n="hero.headlinePrefix">Cut Daily Waste.</span>
-          <span data-i18n="hero.headlineHighlight" class="mt-2 block text-emeraldMain">
-            Recycle Easily.
+          <span data-i18n="hero.headlinePrefix">Sort at the Source. Recycle Faster.</span>
+          <span data-i18n="hero.headlineHighlight" class="mt-2 block text-redBright">
+            Leave Nothing for the Landfill.
           </span>
         </h1>
 
-        <p data-i18n="hero.subheadline" class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-          Cyclie helps homes, schools, and buildings sort waste easily, schedule pickups, and earn rewards for keeping waste out of landfills.
+        <p data-i18n="hero.subheadline" class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          A simple platform that connects homes, societies, and schools directly with local recyclers—and rewards you with Eco-Points for segregating waste.
         </p>
 
-        <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-          <a href="./dashboard/dist/" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emeraldMain px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emeraldHover sm:w-auto">
+        <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <a href="./dashboard/dist/" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyanMain px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cyanHover sm:w-auto">
             <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
             <span data-i18n="hero.ctaTour">Open Dashboard</span>
           </a>
-          <a href="#waste-sorter" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slateBorder bg-white px-6 py-3.5 text-sm font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint sm:w-auto">
-            <i data-lucide="search" class="h-4 w-4 text-emeraldMain"></i>
-            <span data-i18n="hero.ctaDemo">Check an Item</span>
+          <a href="./dashboard/dist/#ecostore" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orangeBright px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orangeHover sm:w-auto">
+            <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+            <span data-i18n="hero.ctaDemo">Visit Eco-Store</span>
           </a>
         </div>
+      </div>
+    </section>
 
-        <!-- Clean 3-Stat Row -->
-        <div class="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
-          <div class="calm-card p-5">
-            <div class="font-display text-3xl font-bold text-forestDeep">80–90%</div>
-            <div data-i18n="hero.stat1" class="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">Less Landfill Waste</div>
+    <!-- =========================================================
+         SECTION 2: OUR SOLUTION (FOR COMMUNITIES & LANDFILLS)
+    ========================================================== -->
+    <section id="our-solution" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="sol.eyebrow" class="inline-flex items-center rounded-full border border-skyBlue bg-[#E0F2FE] px-3.5 py-1 text-xs font-bold text-[#0369A1]">
+            For Communities &amp; Landfills
+          </span>
+          <h2 data-i18n="sol.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            Our Solution
+          </h2>
+          <p data-i18n="sol.subtitle" class="mt-2.5 text-base text-muted">
+            Turning mixed city trash into clean recycling streams.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Light Blue Card -->
+          <div class="bright-card border-2 border-skyBlue bg-[#F0F9FF] p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-skyBlue text-white">
+              <i data-lucide="recycle" class="h-5 w-5"></i>
+            </span>
+            <h3 data-i18n="sol.c1Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Clean Dry Waste → Local Recyclers
+            </h3>
+            <p data-i18n="sol.c1Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+              Pre-sorted paper, plastic, metal, and e-waste go straight to kabadiwalas and licensed recyclers 3x faster.
+            </p>
           </div>
-          <div class="calm-card p-5">
-            <div class="font-display text-3xl font-bold text-forestDeep">3x</div>
-            <div data-i18n="hero.stat2" class="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">Faster Sorting</div>
+
+          <!-- Green Card -->
+          <div class="bright-card border-2 border-greenBright bg-[#F0FDF4] p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-greenBright text-white">
+              <i data-lucide="sprout" class="h-5 w-5"></i>
+            </span>
+            <h3 data-i18n="sol.c2Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Wet Waste → Local Compost
+            </h3>
+            <p data-i18n="sol.c2Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+              Kitchen and garden waste is composted on-site instead of rotting in landfills like Ghazipur.
+            </p>
           </div>
-          <div class="calm-card p-5">
-            <div class="font-display text-3xl font-bold text-forestDeep">100%</div>
-            <div data-i18n="hero.stat3" class="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">Live Tracking</div>
+
+          <!-- Red / Orange Card -->
+          <div class="bright-card border-2 border-redBright bg-[#FFF7ED] p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-redBright to-orangeBright text-white">
+              <i data-lucide="factory" class="h-5 w-5"></i>
+            </span>
+            <h3 data-i18n="sol.c3Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Non-Recyclables → Cement Kilns
+            </h3>
+            <p data-i18n="sol.c3Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+              Multi-layered wrappers are pooled and sent as fuel (RDF) to cement factories instead of dump yards.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         3. HOW CYCLIE WORKS — 3 SIMPLE STEPS (WHITE)
+         SECTION 3: THE INDIVIDUAL SOLUTION (AT HOME)
     ========================================================== -->
-    <section id="how-it-works" class="border-t border-slateBorder bg-white py-16 sm:py-20">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <span data-i18n="tour.eyebrow" class="inline-flex items-center rounded-full border border-emeraldBorder bg-emeraldTint px-3.5 py-1 text-xs font-semibold text-forestDeep">
-            How It Works
+    <section id="individual-solution" class="border-t border-[#E2E8F0] bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="ind.eyebrow" class="inline-flex items-center rounded-full border border-greenBright bg-[#DCFCE7] px-3.5 py-1 text-xs font-bold text-[#15803D]">
+            The Individual Solution
           </span>
-          <h2 data-i18n="tour.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            Reduce Waste in Three Easy Steps
+          <h2 data-i18n="ind.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            What YOU Can Do at Home
           </h2>
-          <p data-i18n="tour.subtitle" class="mt-3 text-base text-muted">
-            Everything you need on one clean website—simple for anyone to start today.
+          <p data-i18n="ind.subtitle" class="mt-2.5 text-base text-muted">
+            Three simple steps that cut waste and reward your household.
           </p>
         </div>
 
-        <div class="mx-auto mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div class="reveal calm-card p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emeraldTint text-forestDeep">
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Yellow Action Card -->
+          <a href="./dashboard/dist/#sorter" class="bright-card block border-2 border-yellowBright bg-[#FEFCE8] p-6 focus:outline-none focus:ring-2 focus:ring-yellowBright">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-yellowBright text-heading">
               <i data-lucide="split" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="tour.step1Title" class="font-display mt-4 text-lg font-bold text-heading">1. Sort Simply</h3>
-            <p data-i18n="tour.step1Desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Check any household item right here to see which bin it belongs in.
+            <h3 data-i18n="ind.c1Title" class="font-display mt-4 text-lg font-bold text-heading">
+              4-Way Home Sorting
+            </h3>
+            <p data-i18n="ind.c1Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+              Separate wet, dry, sanitary, and hazardous waste at home.
             </p>
-          </div>
+          </a>
 
-          <div class="reveal calm-card p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
-              <i data-lucide="truck" class="h-5 w-5"></i>
+          <!-- Green Action Card -->
+          <a href="./dashboard/dist/#earnpoints" class="bright-card block border-2 border-greenBright bg-[#F0FDF4] p-6 focus:outline-none focus:ring-2 focus:ring-greenBright">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-greenBright text-white">
+              <i data-lucide="camera" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="tour.step2Title" class="font-display mt-4 text-lg font-bold text-heading">2. Track &amp; Schedule Pickup</h3>
-            <p data-i18n="tour.step2Desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Log daily amounts on your dashboard and arrange clean pickups when needed.
+            <h3 data-i18n="ind.c2Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Snap a Photo &amp; Earn Points
+            </h3>
+            <p data-i18n="ind.c2Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+              Upload a quick photo of your segregated bins to earn Eco-Points.
             </p>
-          </div>
+          </a>
 
-          <div class="reveal calm-card p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
-              <i data-lucide="gift" class="h-5 w-5"></i>
+          <!-- Orange Action Card -->
+          <a href="./dashboard/dist/#ecostore" class="bright-card block border-2 border-orangeBright bg-[#FFF7ED] p-6 focus:outline-none focus:ring-2 focus:ring-orangeBright">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orangeBright text-white">
+              <i data-lucide="shopping-bag" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="tour.step3Title" class="font-display mt-4 text-lg font-bold text-heading">3. Earn Rewards</h3>
-            <p data-i18n="tour.step3Desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Share a quick photo of your clean sorting to earn Eco-Points for the Eco-Store.
+            <h3 data-i18n="ind.c3Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Shop Plastic-Free &amp; Recycled
+            </h3>
+            <p data-i18n="ind.c3Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+              Redeem your points in our Eco-Store for recycled decor, notebooks, or zero-waste shampoo bars.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         4. QUICK WASTE SORTER (#F8FAFC)
-    ========================================================== -->
-    <section id="waste-sorter" class="border-t border-slateBorder bg-surfaceSlate py-16 sm:py-20">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-xl text-center">
-          <span data-i18n="sorter.eyebrow" class="inline-flex items-center rounded-full border border-emeraldBorder bg-emeraldTint px-3.5 py-1 text-xs font-semibold text-forestDeep">
-            Interactive Demo
-          </span>
-          <h2 data-i18n="sorter.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            Quick Waste Sorter
-          </h2>
-          <p data-i18n="sorter.subtitle" class="mt-3 text-base text-muted">
-            Search or tap an item to see which bin it goes into.
-          </p>
-        </div>
-
-        <div class="reveal calm-card mt-10 p-6 sm:p-8">
-          <form id="sorter-form" class="flex gap-2">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"></i>
-              <input
-                id="sorter-input"
-                type="text"
-                data-i18n-placeholder="sorter.placeholder"
-                placeholder="Type an item (e.g., Chips Packet, Milk Carton)..."
-                class="w-full rounded-xl border border-slateBorder bg-white py-3 pl-10 pr-4 text-sm text-heading placeholder:text-slate-400 focus:border-emeraldMain focus:outline-none focus:ring-2 focus:ring-[#10B981]/20"
-              />
-            </div>
-            <button type="submit" data-i18n="sorter.checkBtn" class="rounded-xl bg-emeraldMain px-5 py-3 text-sm font-semibold text-white transition hover:bg-emeraldHover">
-              Check
-            </button>
-          </form>
-
-          <div class="mt-4">
-            <span data-i18n="sorter.tryLabel" class="text-xs font-semibold text-muted">Common items:</span>
-            <div class="mt-2 flex flex-wrap gap-2" id="sorter-chips">
-              <button type="button" data-item="Chips Packet" data-i18n="sorter.item1" class="sorter-chip rounded-lg border border-slateBorder bg-surfaceSlate px-3 py-1.5 text-xs font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint">Chips Packet</button>
-              <button type="button" data-item="Milk Carton" data-i18n="sorter.item2" class="sorter-chip rounded-lg border border-slateBorder bg-surfaceSlate px-3 py-1.5 text-xs font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint">Milk Carton</button>
-              <button type="button" data-item="Cardboard Box" data-i18n="sorter.item3" class="sorter-chip rounded-lg border border-slateBorder bg-surfaceSlate px-3 py-1.5 text-xs font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint">Cardboard Box</button>
-              <button type="button" data-item="Kitchen Scraps" data-i18n="sorter.item4" class="sorter-chip rounded-lg border border-slateBorder bg-surfaceSlate px-3 py-1.5 text-xs font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint">Kitchen Scraps</button>
-              <button type="button" data-item="Glass Bottle" data-i18n="sorter.item5" class="sorter-chip rounded-lg border border-slateBorder bg-surfaceSlate px-3 py-1.5 text-xs font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint">Glass Bottle</button>
-            </div>
-          </div>
-
-          <div id="sorter-result" class="mt-6 rounded-xl border border-slateBorder bg-surfaceSlate p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="result-item-name" class="font-display text-base font-bold text-heading">Chips Packet</span>
-              <span id="result-bin-badge" class="inline-flex items-center gap-1.5 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#4338CA]">
-                <span id="result-bin-dot" class="h-2 w-2 rounded-full bg-[#6366F1]"></span>
-                <span id="result-bin-label">Dry Non-Recyclable</span>
-              </span>
-            </div>
-            <div class="mt-3 flex items-start gap-2.5 rounded-xl border border-slateBorder bg-white p-3.5">
-              <i data-lucide="route" class="mt-0.5 h-4 w-4 shrink-0 text-emeraldMain"></i>
-              <div>
-                <p data-i18n="sorter.routeLabel" class="text-[11px] font-semibold uppercase tracking-wider text-muted">Diversion Route</p>
-                <p id="result-route" class="mt-0.5 text-sm font-semibold text-heading">Keep dry and clean so it can be recovered cleanly.</p>
-              </div>
-            </div>
-            <p id="result-tip" class="mt-3 text-xs text-muted">
-              <strong data-i18n="sorter.tipLabel" class="text-heading">Prep tip:</strong> Empty crumbs completely and keep dry.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         5. ECO-STORE & EARN POINTS (WHITE)
-    ========================================================== -->
-    <section id="eco-store" class="border-t border-slateBorder bg-white py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <span data-i18n="store.eyebrow" class="inline-flex items-center rounded-full border border-emeraldBorder bg-emeraldTint px-3.5 py-1 text-xs font-semibold text-forestDeep">
-            Circular Marketplace
-          </span>
-          <h2 data-i18n="store.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            Upcycled &amp; Zero-Waste Eco-Store
-          </h2>
-          <p data-i18n="store.subtitle" class="mt-3 text-base text-muted">
-            Redeem Eco-Points for plastic-free switches and NGO-crafted recycled products.
-          </p>
-        </div>
-
-        <div id="landing-ecostore-root" class="mt-10">
-          <div class="calm-card p-8 text-center text-sm text-muted">
-            Loading Eco-Store &amp; Photo Upload Hub...
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         6. SIMPLE PRICING (#F8FAFC)
-    ========================================================== -->
-    <section id="pricing" class="border-t border-slateBorder bg-surfaceSlate py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <span data-i18n="pricing.eyebrow" class="inline-flex items-center rounded-full border border-emeraldBorder bg-emeraldTint px-3.5 py-1 text-xs font-semibold text-forestDeep">
-            Simple Plans
-          </span>
-          <h2 data-i18n="pricing.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            Plans for Every Building Size
-          </h2>
-          <p data-i18n="pricing.subtitle" class="mt-3 text-base text-muted">
-            Start free or upgrade for regular pickups and full tracking.
-          </p>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div class="reveal calm-card flex flex-col justify-between p-7">
-            <div>
-              <h3 data-i18n="pricing.basic" class="font-display text-lg font-bold text-heading">Basic</h3>
-              <p class="mt-1 text-xs text-muted">Schools &amp; Small Societies</p>
-              <div class="mt-4 flex items-baseline gap-1">
-                <span class="font-display text-3xl font-bold text-heading">₹2,500</span>
-                <span data-i18n="pricing.perMonth" class="text-sm text-muted">/ month</span>
-              </div>
-              <ul class="mt-5 space-y-2 border-t border-slateBorder pt-5 text-sm text-muted">
-                <li>✓ Daily tracking dashboard</li>
-                <li>✓ Resident Waste Sorter</li>
-                <li>✓ Monthly progress summary</li>
-              </ul>
-            </div>
-            <button type="button" data-open-modal="demo" data-i18n="pricing.cta" class="mt-7 w-full rounded-xl border border-slateBorder bg-white px-4 py-3 text-sm font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint">
-              Book a Demo
-            </button>
-          </div>
-
-          <div class="reveal relative flex flex-col justify-between rounded-2xl border-2 border-emeraldMain bg-white p-7 shadow-sm">
-            <span data-i18n="pricing.popular" class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emeraldMain px-3.5 py-1 text-xs font-semibold text-white">
-              Most Popular
-            </span>
-            <div>
-              <h3 data-i18n="pricing.pro" class="font-display text-lg font-bold text-heading">Pro</h3>
-              <p class="mt-1 text-xs text-muted">Housing Societies (RWAs)</p>
-              <div class="mt-4 flex items-baseline gap-1">
-                <span class="font-display text-3xl font-bold text-heading">₹6,000</span>
-                <span data-i18n="pricing.perMonth" class="text-sm text-muted">/ month</span>
-              </div>
-              <ul class="mt-5 space-y-2 border-t border-slateBorder pt-5 text-sm text-heading">
-                <li>✓ Everything in Basic</li>
-                <li>✓ Scheduled clean pickups</li>
-                <li>✓ Eco-Store rewards hub</li>
-                <li>✓ Digital certificates</li>
-              </ul>
-            </div>
-            <button type="button" data-open-modal="demo" data-i18n="pricing.cta" class="mt-7 w-full rounded-xl bg-emeraldMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-emeraldHover">
-              Book a Demo
-            </button>
-          </div>
-
-          <div class="reveal calm-card flex flex-col justify-between p-7">
-            <div>
-              <h3 data-i18n="pricing.enterprise" class="font-display text-lg font-bold text-heading">Enterprise</h3>
-              <p class="mt-1 text-xs text-muted">Offices &amp; Campuses</p>
-              <div class="mt-4 flex items-baseline gap-1">
-                <span class="font-display text-3xl font-bold text-heading">₹15,000+</span>
-                <span data-i18n="pricing.perMonth" class="text-sm text-muted">/ month</span>
-              </div>
-              <ul class="mt-5 space-y-2 border-t border-slateBorder pt-5 text-sm text-muted">
-                <li>✓ Multi-building view</li>
-                <li>✓ Priority pickup fleet</li>
-                <li>✓ Custom impact reports</li>
-              </ul>
-            </div>
-            <button type="button" data-open-modal="demo" data-i18n="pricing.cta" class="mt-7 w-full rounded-xl border border-slateBorder bg-white px-4 py-3 text-sm font-semibold text-heading transition hover:border-emeraldMain hover:bg-emeraldTint">
-              Book a Demo
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         7. COMMUNITY SURVEY (WHITE)
-    ========================================================== -->
-    <section id="survey" class="border-t border-slateBorder bg-white py-16 sm:py-20">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal text-center">
-          <span data-i18n="survey.eyebrow" class="inline-flex items-center rounded-full border border-emeraldBorder bg-emeraldTint px-3.5 py-1 text-xs font-semibold text-forestDeep">
-            Community Feedback
-          </span>
-          <h2 data-i18n="survey.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            Take Our Quick Waste &amp; Recycling Survey
-          </h2>
-          <p data-i18n="survey.subtitle" class="mx-auto mt-3 max-w-xl text-base text-muted">
-            Share your household habits to help improve Cyclie.
-          </p>
-          <div class="mt-5 flex justify-center">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSf8GhDZjj8NGzjwIjUtRR-CGicCqM532vmRI6F6dz_zIbZu2A/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl bg-emeraldMain px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emeraldHover"
-            >
-              <i data-lucide="external-link" class="h-4 w-4"></i>
-              <span data-i18n="survey.openTabBtn">Open Survey in New Tab</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="reveal calm-card mt-10 overflow-hidden">
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLSf8GhDZjj8NGzjwIjUtRR-CGicCqM532vmRI6F6dz_zIbZu2A/viewform?embedded=true"
-            title="Cyclie Waste & Recycling Survey"
-            class="h-[680px] w-full border-0 bg-white"
-            loading="lazy"
-          >
-            Loading survey form…
-          </iframe>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- =========================================================
-       8. CLEAN FOOTER (#F8FAFC)
+       SHORT & TIDY FOOTER
   ========================================================== -->
-  <footer class="border-t border-slateBorder bg-surfaceSlate text-muted">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+  <footer class="border-t border-[#E2E8F0] bg-[#F8FAFC] text-muted">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
         <div>
           <a href="#" class="flex items-center gap-2.5">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emeraldMain text-white">
-              <i data-lucide="recycle" class="h-5 w-5"></i>
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyanMain text-white">
+              <i data-lucide="recycle" class="h-4 w-4"></i>
             </span>
-            <span class="font-display text-xl font-bold text-heading">Cyclie</span>
+            <span class="font-display text-lg font-bold text-heading">Cyclie</span>
           </a>
-          <p data-i18n="footer.mission" class="mt-4 text-sm leading-relaxed text-muted">
-            Helping homes and buildings reduce daily waste through simple sorting, pickups, and eco-rewards.
+          <p data-i18n="footer.mission" class="mt-2 max-w-md text-xs leading-relaxed text-muted">
+            Connecting homes, societies, and schools directly with local recyclers.
           </p>
         </div>
 
-        <div>
-          <h4 data-i18n="footer.product" class="font-display text-sm font-bold text-heading">Product</h4>
-          <ul class="mt-4 space-y-2.5 text-sm">
-            <li><a href="#how-it-works" data-i18n="nav.howItWorks" class="hover:text-emeraldHover">How It Works</a></li>
-            <li><a href="#eco-store" data-i18n="nav.ecoStore" class="hover:text-emeraldHover">Eco-Store</a></li>
-            <li><a href="#pricing" data-i18n="nav.pricing" class="hover:text-emeraldHover">Pricing</a></li>
-            <li><a href="./dashboard/dist/" data-i18n="nav.dashboard" class="hover:text-emeraldHover">Dashboard</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 data-i18n="footer.serve" class="font-display text-sm font-bold text-heading">Who We Serve</h4>
-          <ul class="mt-4 space-y-2.5 text-sm">
-            <li><a href="#pricing" class="hover:text-emeraldHover">Housing Societies (RWAs)</a></li>
-            <li><a href="#pricing" class="hover:text-emeraldHover">Schools &amp; Colleges</a></li>
-            <li><a href="#pricing" class="hover:text-emeraldHover">Corporate Offices</a></li>
-            <li><a href="#survey" class="hover:text-emeraldHover">Community Survey</a></li>
-          </ul>
-        </div>
-
-        <div id="footer-audit">
-          <h4 data-i18n="footer.auditTitle" class="font-display text-sm font-bold text-heading">Free Waste Audit</h4>
-          <p class="mt-2 text-sm text-muted">hello@cyclie.in</p>
-          <form id="audit-form" class="mt-4 flex flex-col gap-2.5">
-            <input
-              id="audit-email"
-              type="email"
-              required
-              data-i18n-placeholder="footer.auditPlaceholder"
-              placeholder="Enter work or RWA email"
-              class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading placeholder:text-slate-400 focus:border-emeraldMain focus:outline-none"
-            />
-            <button type="submit" data-i18n="footer.auditBtn" class="w-full rounded-xl bg-emeraldMain px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emeraldHover">
-              Request Audit
-            </button>
-            <p id="audit-feedback" class="hidden text-xs font-semibold text-forestDeep"></p>
-          </form>
+        <div class="flex flex-wrap items-center gap-6 text-sm font-medium">
+          <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="text-[#0284C7] hover:underline">Dashboard</a>
+          <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="text-[#EA580C] hover:underline">Eco-Store</a>
+          <button type="button" data-open-modal="privacy" data-i18n="footer.privacy" class="hover:text-heading">Privacy Policy</button>
+          <button type="button" data-open-modal="terms" data-i18n="footer.terms" class="hover:text-heading">Terms of Service</button>
         </div>
       </div>
 
-      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slateBorder pt-8 text-xs text-muted sm:flex-row">
+      <div class="mt-6 border-t border-[#E2E8F0] pt-6 text-xs text-muted">
         <p data-i18n="footer.copyright">© 2026 Cyclie. All rights reserved.</p>
-        <div class="flex items-center gap-6">
-          <button type="button" data-open-modal="privacy" data-i18n="footer.privacy" class="hover:text-emeraldHover">Privacy Policy</button>
-          <button type="button" data-open-modal="terms" data-i18n="footer.terms" class="hover:text-emeraldHover">Terms of Service</button>
-        </div>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       9. AUTH MODAL
+       AUTH MODAL
   ========================================================== -->
   <div id="auth-modal" role="dialog" aria-modal="true" aria-label="Account Authentication" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/40 p-4 backdrop-blur-sm">
-    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-slateBorder bg-white p-6 text-heading shadow-xl sm:p-8">
-      <button id="auth-close-btn" type="button" aria-label="Close auth modal" class="absolute right-4 top-4 rounded-lg border border-slateBorder bg-white p-1.5 text-muted hover:bg-surfaceSlate">
+    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 text-heading shadow-xl sm:p-8">
+      <button id="auth-close-btn" type="button" aria-label="Close auth modal" class="absolute right-4 top-4 rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-muted hover:bg-[#F8FAFC]">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
       <div class="flex items-center gap-2.5">
-        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emeraldMain text-white">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyanMain text-white">
           <i data-lucide="recycle" class="h-4 w-4"></i>
         </span>
         <span class="font-display text-lg font-bold text-heading">Cyclie</span>
       </div>
 
-      <div class="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-slateBorder bg-surfaceSlate p-1">
-        <button type="button" id="tab-signin" data-auth-tab="signin" data-i18n="auth.signInTitle" class="rounded-lg bg-emeraldMain px-3 py-2 text-xs font-semibold text-white transition">
+      <div class="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+        <button type="button" id="tab-signin" data-auth-tab="signin" data-i18n="auth.signInTitle" class="rounded-lg bg-cyanMain px-3 py-2 text-xs font-semibold text-white transition">
           Sign In
         </button>
         <button type="button" id="tab-signup" data-auth-tab="signup" data-i18n="auth.signUpTitle" class="rounded-lg px-3 py-2 text-xs font-semibold text-muted transition hover:text-heading">
@@ -580,13 +378,13 @@
       <form id="signin-form" class="mt-5 space-y-3.5">
         <div>
           <label for="signin-email" data-i18n="auth.email" class="mb-1 block text-xs font-semibold text-heading">Email</label>
-          <input id="signin-email" type="email" required placeholder="you@society.org" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
+          <input id="signin-email" type="email" required placeholder="you@society.org" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
           <label for="signin-password" data-i18n="auth.password" class="mb-1 block text-xs font-semibold text-heading">Password</label>
-          <input id="signin-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
+          <input id="signin-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
-        <button type="submit" data-i18n="auth.submitSignIn" class="w-full rounded-xl bg-emeraldMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-emeraldHover">
+        <button type="submit" data-i18n="auth.submitSignIn" class="w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyanHover">
           Sign In
         </button>
       </form>
@@ -594,27 +392,27 @@
       <form id="signup-form" class="mt-5 hidden space-y-3">
         <div>
           <label for="signup-name" data-i18n="auth.fullName" class="mb-1 block text-xs font-semibold text-heading">Full Name</label>
-          <input id="signup-name" type="text" required placeholder="Priya Sharma" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
+          <input id="signup-name" type="text" required placeholder="Priya Sharma" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
           <label for="signup-facility" data-i18n="auth.facilityName" class="mb-1 block text-xs font-semibold text-heading">Society / School Name</label>
-          <input id="signup-facility" type="text" required placeholder="Sunrise Enclave RWA" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
+          <input id="signup-facility" type="text" required placeholder="Sunrise Enclave RWA" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
           <label for="signup-email" data-i18n="auth.email" class="mb-1 block text-xs font-semibold text-heading">Email</label>
-          <input id="signup-email" type="email" required placeholder="priya@sunrise.org" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
+          <input id="signup-email" type="email" required placeholder="priya@sunrise.org" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
         <div>
           <label for="signup-password" data-i18n="auth.password" class="mb-1 block text-xs font-semibold text-heading">Password</label>
-          <input id="signup-password" type="password" required minlength="4" placeholder="Create password" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
+          <input id="signup-password" type="password" required minlength="4" placeholder="Create password" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
         </div>
-        <button type="submit" data-i18n="auth.submitSignUp" class="w-full rounded-xl bg-emeraldMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-emeraldHover">
+        <button type="submit" data-i18n="auth.submitSignUp" class="w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyanHover">
           Create Account
         </button>
       </form>
 
-      <div class="mt-5 border-t border-slateBorder pt-4">
-        <button type="button" id="quick-demo-login-btn" class="flex w-full items-center justify-center gap-2 rounded-xl border border-emeraldBorder bg-emeraldTint px-4 py-2.5 text-xs font-semibold text-forestDeep transition hover:bg-emeraldMain hover:text-white">
+      <div class="mt-5 border-t border-[#E2E8F0] pt-4">
+        <button type="button" id="quick-demo-login-btn" class="flex w-full items-center justify-center gap-2 rounded-xl border border-greenBright bg-[#F0FDF4] px-4 py-2.5 text-xs font-bold text-[#15803D] transition hover:bg-greenBright hover:text-white">
           <i data-lucide="zap" class="h-3.5 w-3.5"></i>
           <span data-i18n="auth.quickDemo">Quick Demo Login</span>
         </button>
@@ -623,31 +421,13 @@
   </div>
 
   <!-- =========================================================
-       10. DEMO / LEGAL MODAL
+       LEGAL MODAL
   ========================================================== -->
   <div id="app-modal" role="dialog" aria-modal="true" aria-label="Cyclie Information Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/40 p-4 backdrop-blur-sm">
-    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-slateBorder bg-white p-6 text-heading shadow-xl sm:p-8">
-      <button id="modal-close-btn" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-slateBorder bg-white p-1.5 text-muted hover:bg-surfaceSlate">
+    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 text-heading shadow-xl sm:p-8">
+      <button id="modal-close-btn" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-muted hover:bg-[#F8FAFC]">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
-
-      <div id="modal-demo" class="modal-panel hidden">
-        <h3 class="font-display text-xl font-bold text-heading">Book a Cyclie Demo</h3>
-        <p class="mt-1 text-sm text-muted">See how your building can cut daily waste easily.</p>
-        <form id="demo-form" class="mt-5 space-y-3.5">
-          <input type="text" required placeholder="Your Name" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
-          <input type="email" required placeholder="Work or RWA Email" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm text-heading focus:border-emeraldMain focus:outline-none" />
-          <select id="demo-org-type" class="w-full rounded-xl border border-slateBorder bg-white px-3.5 py-2.5 text-sm font-medium text-heading focus:border-emeraldMain focus:outline-none">
-            <option value="Housing Society (RWA)">Housing Society (RWA)</option>
-            <option value="School / College">School / College</option>
-            <option value="Corporate Office / Mall">Corporate Office / Mall</option>
-          </select>
-          <button type="submit" class="w-full rounded-xl bg-emeraldMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-emeraldHover">
-            Confirm Demo Request
-          </button>
-          <p id="demo-feedback" class="hidden rounded-lg border border-emeraldBorder bg-emeraldTint p-3 text-xs font-semibold text-forestDeep"></p>
-        </form>
-      </div>
 
       <div id="modal-privacy" class="modal-panel hidden">
         <h3 data-i18n="footer.privacy" class="font-display text-xl font-bold text-heading">Privacy Policy</h3>
@@ -666,7 +446,7 @@
   </div>
 
   <!-- =========================================================
-       11. TOAST NOTIFICATION CONTAINER
+       TOAST NOTIFICATION CONTAINER
   ========================================================== -->
   <div id="toast-container" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 

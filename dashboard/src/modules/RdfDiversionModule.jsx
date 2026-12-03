@@ -51,7 +51,7 @@ export default function RdfDiversionModule({
       <div className="pop-card bg-[#F8FAFC] p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-0.5 text-xs font-semibold text-[#065F46]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFEFF] px-3 py-0.5 text-xs font-semibold text-[#0E7490]">
               <Factory className="h-3.5 w-3.5" />
               Non-Recyclable MLP Pooling Hub
             </span>
@@ -65,7 +65,7 @@ export default function RdfDiversionModule({
 
           <div className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-right">
             <p className="text-[11px] font-semibold text-[#475569]">Landfill Volume Saved</p>
-            <p className="font-display text-2xl font-bold text-[#065F46]">
+            <p className="font-display text-2xl font-bold text-[#0E7490]">
               <AnimatedNumber value={totalVolumeSavedM3} decimals={2} suffix=" m³" />
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function RdfDiversionModule({
         <div className="mt-5">
           <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#0F172A]">
             <span className="flex items-center gap-1.5">
-              <Truck className="h-4 w-4 text-[#10B981]" />
+              <Truck className="h-4 w-4 text-[#06B6D4]" />
               Truckload Capacity ({fillPct}% filled)
             </span>
             <span className="text-[#475569]">
@@ -89,7 +89,7 @@ export default function RdfDiversionModule({
               initial={{ width: 0 }}
               animate={{ width: `${fillPct}%` }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="flex h-full items-center justify-end rounded-full bg-gradient-to-r from-[#10B981] to-[#065F46] px-3 text-[11px] font-semibold text-white"
+              className="flex h-full items-center justify-end rounded-full bg-gradient-to-r from-[#06B6D4] to-[#0E7490] px-3 text-[11px] font-semibold text-white"
             >
               {fillPct > 18 ? `${pendingPoolKg} kg` : ''}
             </motion.div>
@@ -99,7 +99,7 @@ export default function RdfDiversionModule({
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
             <p className="text-xs text-[#475569]">Your Building&apos;s Pending MLP</p>
-            <p className="font-display mt-1 text-2xl font-bold text-[#065F46]">
+            <p className="font-display mt-1 text-2xl font-bold text-[#0E7490]">
               <AnimatedNumber value={pendingBuildingRdfKg} suffix=" kg" />
             </p>
             <p className="mt-0.5 text-[11px] text-[#475569]">
@@ -115,8 +115,8 @@ export default function RdfDiversionModule({
             <p className="mt-0.5 text-[11px] text-[#475569]">Within 4 km radius</p>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] p-4">
-            <p className="text-xs text-[#065F46]">CO₂ Coal Offset Potential</p>
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#ECFEFF] p-4">
+            <p className="text-xs text-[#0E7490]">CO₂ Coal Offset Potential</p>
             <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
               <AnimatedNumber value={pendingPoolKg * 1.4} suffix=" kg" />
             </p>
@@ -132,15 +132,15 @@ export default function RdfDiversionModule({
           </h3>
 
           <div className="mt-4 space-y-2.5">
-            <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] px-4 py-3">
+            <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#ECFEFF] px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <Building className="h-4 w-4 text-[#065F46]" />
+                <Building className="h-4 w-4 text-[#0E7490]" />
                 <div>
                   <p className="text-xs font-bold text-[#0F172A]">{facility.shortName} (You)</p>
                   <p className="text-[11px] text-[#475569]">Primary Facility</p>
                 </div>
               </div>
-              <span className="font-display text-sm font-bold text-[#065F46]">
+              <span className="font-display text-sm font-bold text-[#0E7490]">
                 {pendingBuildingRdfKg} kg
               </span>
             </div>
@@ -151,7 +151,7 @@ export default function RdfDiversionModule({
                 className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3"
               >
                 <div className="flex items-center gap-2.5">
-                  <Layers className="h-4 w-4 text-[#10B981]" />
+                  <Layers className="h-4 w-4 text-[#06B6D4]" />
                   <span className="text-xs font-semibold text-[#0F172A]">{b.name}</span>
                 </div>
                 <span className="font-display text-sm font-bold text-[#0F172A]">{b.kg} kg</span>
@@ -175,7 +175,7 @@ export default function RdfDiversionModule({
                     onClick={() => setSelectedPlant(p.name)}
                     className={`w-full rounded-xl border p-4 text-left transition ${
                       active
-                        ? 'border-[#10B981] bg-[#ECFDF5]'
+                        ? 'border-[#06B6D4] bg-[#ECFEFF]'
                         : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#E2E8F0]'
                     }`}
                   >
@@ -183,7 +183,7 @@ export default function RdfDiversionModule({
                       <span className="font-display text-sm font-bold text-[#0F172A]">
                         {p.name}
                       </span>
-                      {active && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />}
+                      {active && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#06B6D4]" />}
                     </div>
                     <p className="mt-1 text-xs text-[#475569]">{p.detail}</p>
                   </button>
@@ -197,7 +197,7 @@ export default function RdfDiversionModule({
               type="button"
               disabled={pendingPoolKg <= 0}
               onClick={handleDispatch}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#059669] disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0891B2] disabled:opacity-50"
             >
               <Factory className="h-4 w-4" />
               Request Industrial Dispatch ({pendingPoolKg} kg →{' '}
@@ -218,7 +218,7 @@ export default function RdfDiversionModule({
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 font-semibold text-[#065F46]">
+                <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 font-semibold text-[#0E7490]">
                   {d.id}
                 </span>
                 <span className="font-bold text-[#0F172A]">{d.plant}</span>
@@ -226,7 +226,7 @@ export default function RdfDiversionModule({
               </div>
               <div className="flex items-center gap-3 font-semibold text-[#0F172A]">
                 <span>{d.totalPoolKg} kg dispatched</span>
-                <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[#065F46] border border-[#E2E8F0]">
+                <span className="rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[#0E7490] border border-[#E2E8F0]">
                   {d.volumeSavedM3} m³ saved
                 </span>
               </div>

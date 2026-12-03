@@ -67,7 +67,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
           >
             <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-4">
               <div>
-                <span className="inline-block rounded-full bg-[#ECFDF5] px-3 py-0.5 text-[11px] font-semibold text-[#065F46]">
+                <span className="inline-block rounded-full bg-[#ECFEFF] px-3 py-0.5 text-[11px] font-semibold text-[#0E7490]">
                   Daily Entry
                 </span>
                 <h2 className="font-display mt-2 text-xl font-bold text-[#0F172A]">
@@ -112,7 +112,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
                         onClick={() => setCategory(cat)}
                         className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all ${
                           active
-                            ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                            ? 'border-[#06B6D4] bg-[#ECFEFF] text-[#0E7490]'
                             : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]'
                         }`}
                       >
@@ -180,7 +180,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
               <div className="mt-auto pt-4">
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#059669]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0891B2]"
                 >
                   <PlusCircle className="h-4 w-4" />
                   Save Log &amp; Recalculate
