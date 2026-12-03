@@ -112,20 +112,20 @@ export default function InteractiveTour() {
   };
 
   return (
-    <div className="flex min-h-[380px] w-full flex-col justify-between bg-[#F0F9FF] text-[#0F172A] sm:aspect-video">
+    <div className="flex min-h-[380px] w-full flex-col justify-between bg-[#F8FAFC] text-[#0F172A] sm:aspect-video">
       {/* Calm Top Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0F2FE] bg-white px-4 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-[#06B6D4]" />
+          <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-[#10B981]" />
           <span className="font-display text-xs font-bold text-[#0F172A] sm:text-sm">
             {facility.shortName}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+          <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-[#065F46]">
             {activeScene + 1} / 4
           </span>
-          <span className="rounded-full border border-[#BAE6FD] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
+          <span className="rounded-full border border-[#E2E8F0] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
             {t('tour.liveDataBadge')}
           </span>
         </div>
@@ -143,8 +143,8 @@ export default function InteractiveTour() {
               transition={{ duration: 0.25 }}
               className="grid w-full max-w-3xl grid-cols-1 items-center gap-5 sm:grid-cols-12"
             >
-              <div className="rounded-2xl border border-[#BAE6FD] bg-white p-5 shadow-sm sm:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFEFF] px-3 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-0.5 text-[11px] font-semibold text-[#065F46]">
                   <Camera className="h-3 w-3" />
                   0:00–0:15 • {t('tour.ch1')}
                 </span>
@@ -154,30 +154,30 @@ export default function InteractiveTour() {
                 <p className="mt-1 text-xs leading-relaxed text-[#475569]">{t('tour.s1Desc')}</p>
 
                 <div className="mt-4 grid grid-cols-4 gap-2 text-center text-[11px] font-semibold">
-                  <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] py-2 text-[#0284C7]">
+                  <div className="rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] py-2 text-[#065F46]">
                     Wet
                   </div>
-                  <div className="rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] py-2 text-[#0284C7]">
+                  <div className="rounded-xl border border-[#E2E8F0] bg-[#E2E8F0] py-2 text-[#065F46]">
                     Dry
                   </div>
-                  <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] py-2 text-[#0284C7]">
+                  <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 text-[#065F46]">
                     Sanitary
                   </div>
-                  <div className="rounded-xl border border-[#E0F2FE] bg-white py-2 text-[#475569]">
+                  <div className="rounded-xl border border-[#E2E8F0] bg-white py-2 text-[#475569]">
                     Hazard
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#BAE6FD] bg-white p-5 shadow-sm sm:col-span-5">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:col-span-5">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-[#065F46]">
                     <CheckCircle2 className="h-3 w-3" />
                     {t('earn.verified')}
                   </span>
-                  <Sparkles className="h-4 w-4 text-[#06B6D4]" />
+                  <Sparkles className="h-4 w-4 text-[#10B981]" />
                 </div>
-                <p className="font-display mt-3 text-2xl font-bold text-[#0284C7]">
+                <p className="font-display mt-3 text-2xl font-bold text-[#065F46]">
                   +30 Eco-Points
                 </p>
                 <p className="mt-1 text-xs text-[#475569]">
@@ -197,14 +197,14 @@ export default function InteractiveTour() {
               className="w-full max-w-3xl"
             >
               <div className="mb-4 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#0284C7] border border-[#BAE6FD]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#065F46] border border-[#E2E8F0]">
                   <BarChart3 className="h-3.5 w-3.5" />
                   0:15–0:30 • {t('tour.s2Title')}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-                <div className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-sm">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <p className="text-[11px] font-semibold text-[#475569]">
                     {t('dash.kpiDiverted')}
                   </p>
@@ -213,16 +213,16 @@ export default function InteractiveTour() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-sm">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <p className="text-[11px] font-semibold text-[#475569]">
                     {t('dash.kpiRate')}
                   </p>
-                  <p className="font-display mt-1.5 text-2xl font-bold text-[#0284C7]">
+                  <p className="font-display mt-1.5 text-2xl font-bold text-[#065F46]">
                     {metrics.diversionRatePct.toFixed(1)}%
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-sm">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <p className="text-[11px] font-semibold text-[#475569]">
                     {t('dash.kpiCo2')}
                   </p>
@@ -231,8 +231,8 @@ export default function InteractiveTour() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#BAE6FD] bg-[#ECFEFF] p-4 shadow-sm">
-                  <p className="flex items-center gap-1 text-[11px] font-semibold text-[#0284C7]">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#ECFDF5] p-4 shadow-sm">
+                  <p className="flex items-center gap-1 text-[11px] font-semibold text-[#065F46]">
                     <Leaf className="h-3 w-3" /> {t('dash.catWet')}
                   </p>
                   <p className="font-display mt-1.5 text-2xl font-bold text-[#0F172A]">
@@ -252,18 +252,18 @@ export default function InteractiveTour() {
               transition={{ duration: 0.25 }}
               className="w-full max-w-3xl space-y-3"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-white px-3 py-1 text-xs font-semibold text-[#0284C7]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-semibold text-[#065F46]">
                 <Truck className="h-3.5 w-3.5" />
                 0:30–0:45 • {t('tour.s3Title')}
               </span>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-sm">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-display text-xs font-bold text-[#0F172A]">
                       Kabadiwala
                     </span>
-                    <span className="rounded-full bg-[#ECFEFF] px-2 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+                    <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#065F46]">
                       {Math.round(metrics.dryKg).toLocaleString('en-IN')} kg
                     </span>
                   </div>
@@ -272,29 +272,29 @@ export default function InteractiveTour() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-sm">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-display text-xs font-bold text-[#0F172A]">
                       NCR E-Waste
                     </span>
-                    <Cpu className="h-4 w-4 text-[#06B6D4]" />
+                    <Cpu className="h-4 w-4 text-[#10B981]" />
                   </div>
                   <p className="mt-2 text-xs text-[#475569]">
                     Phones, chargers &amp; batteries sent to licensed Ghaziabad dismantlers.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#BAE6FD] bg-white p-4 shadow-sm">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-display text-xs font-bold text-[#0F172A]">
                       Cement Kiln RDF
                     </span>
-                    <span className="rounded-full bg-[#ECFEFF] px-2 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+                    <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#065F46]">
                       {Math.round(metrics.rdfKg).toLocaleString('en-IN')} kg
                     </span>
                   </div>
                   <p className="mt-2 text-xs text-[#475569]">
-                    <Factory className="mr-1 inline h-3.5 w-3.5 text-[#06B6D4]" />
+                    <Factory className="mr-1 inline h-3.5 w-3.5 text-[#10B981]" />
                     Dry MLP wrappers pooled for RDF co-processing.
                   </p>
                 </div>
@@ -311,8 +311,8 @@ export default function InteractiveTour() {
               transition={{ duration: 0.25 }}
               className="grid w-full max-w-3xl grid-cols-1 items-center gap-5 sm:grid-cols-12"
             >
-              <div className="rounded-2xl border border-[#BAE6FD] bg-white p-5 shadow-sm sm:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFEFF] px-3 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-0.5 text-[11px] font-semibold text-[#065F46]">
                   <ShoppingBag className="h-3 w-3" />
                   0:45–1:00 • {t('tour.s4Title')}
                 </span>
@@ -324,7 +324,7 @@ export default function InteractiveTour() {
                     ? `${featuredOrder.partner} • ${featuredOrder.id}`
                     : `${shampooBar.partner} (${shampooBar.points} pts) • ${t(glassLamp.nameKey)} (${glassLamp.points} pts)`}
                 </p>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] px-3 py-1.5 text-xs font-medium text-[#0284C7]">
+                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#065F46]">
                   <LampDesk className="h-4 w-4" />
                   <span>
                     {featuredOrder
@@ -334,8 +334,8 @@ export default function InteractiveTour() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#BAE6FD] bg-white p-5 shadow-sm sm:col-span-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#0284C7]">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:col-span-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#065F46]">
                   <Coins className="h-4 w-4" />
                   {t('store.walletLabel')}
                 </div>
@@ -344,7 +344,7 @@ export default function InteractiveTour() {
                 </p>
                 <a
                   href="#eco-store"
-                  className="mt-3 inline-flex items-center gap-1 rounded-xl bg-[#06B6D4] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#0EA5E9]"
+                  className="mt-3 inline-flex items-center gap-1 rounded-xl bg-[#10B981] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#059669]"
                 >
                   {t('tour.openStoreBtn')} →
                 </a>
@@ -355,7 +355,7 @@ export default function InteractiveTour() {
       </div>
 
       {/* Bottom Controls */}
-      <div className="border-t border-[#E0F2FE] bg-white px-4 py-3 sm:px-6">
+      <div className="border-t border-[#E2E8F0] bg-white px-4 py-3 sm:px-6">
         <div
           role="slider"
           aria-label="Tour Timeline"
@@ -364,10 +364,10 @@ export default function InteractiveTour() {
           aria-valuenow={Math.round(elapsed)}
           tabIndex={0}
           onClick={handleTimelineClick}
-          className="relative mb-2.5 h-2 w-full cursor-pointer overflow-hidden rounded-full bg-[#E0F2FE]"
+          className="relative mb-2.5 h-2 w-full cursor-pointer overflow-hidden rounded-full bg-[#E2E8F0]"
         >
           <div
-            className="h-full bg-[#06B6D4] transition-all duration-150"
+            className="h-full bg-[#10B981] transition-all duration-150"
             style={{ width: `${totalProgressPct}%` }}
           />
         </div>
@@ -378,7 +378,7 @@ export default function InteractiveTour() {
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
               aria-label={isPlaying ? t('tour.pause') : t('tour.play')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#06B6D4] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0EA5E9]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#059669]"
             >
               {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               <span>{isPlaying ? t('tour.pause') : t('tour.play')}</span>
@@ -388,7 +388,7 @@ export default function InteractiveTour() {
               type="button"
               onClick={handleRestart}
               aria-label={t('tour.restart')}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#BAE6FD] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#475569] hover:bg-[#F0F9FF] hover:text-[#0F172A]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{t('tour.restart')}</span>
@@ -412,8 +412,8 @@ export default function InteractiveTour() {
                   }}
                   className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
                     active
-                      ? 'border-[#06B6D4] bg-[#ECFEFF] text-[#0284C7]'
-                      : 'border-[#E0F2FE] bg-white text-[#475569] hover:bg-[#F0F9FF]'
+                      ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]'
                   }`}
                 >
                   <span className="hidden md:inline">{chap.label}</span>

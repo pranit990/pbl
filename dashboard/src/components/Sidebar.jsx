@@ -46,9 +46,9 @@ export default function Sidebar({
     <div className="flex h-full flex-col justify-between bg-white">
       <div>
         {/* Brand Header */}
-        <div className="flex items-center justify-between border-b border-[#E0F2FE] px-4 py-4">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-4">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#06B6D4] text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#10B981] text-white">
               <Recycle className="h-5 w-5" />
             </span>
             {!isCompact && (
@@ -68,7 +68,7 @@ export default function Sidebar({
               type="button"
               onClick={onCloseMobile}
               aria-label="Close navigation"
-              className="rounded-lg border border-[#E0F2FE] bg-white p-1.5 text-[#475569] hover:bg-[#F0F9FF] lg:hidden"
+              className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#475569] hover:bg-[#F8FAFC] lg:hidden"
             >
               <X className="h-4 w-4" />
             </button>
@@ -77,7 +77,7 @@ export default function Sidebar({
               type="button"
               onClick={onToggleCollapse}
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="hidden rounded-lg border border-[#E0F2FE] bg-white p-1.5 text-[#475569] transition hover:border-[#BAE6FD] hover:bg-[#F0F9FF] lg:inline-flex"
+              className="hidden rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#475569] transition hover:border-[#E2E8F0] hover:bg-[#F8FAFC] lg:inline-flex"
             >
               {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
             </button>
@@ -101,20 +101,20 @@ export default function Sidebar({
                 title={isCompact ? label : undefined}
                 className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-all ${
                   isActive
-                    ? 'bg-[#ECFEFF] font-semibold text-[#0284C7] ring-1 ring-[#BAE6FD]'
-                    : 'font-medium text-[#475569] hover:bg-[#F0F9FF] hover:text-[#0F172A]'
+                    ? 'bg-[#ECFDF5] font-semibold text-[#065F46] ring-1 ring-[#E2E8F0]'
+                    : 'font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
                 } ${isCompact ? 'justify-center' : ''}`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
-                    isActive ? 'text-[#06B6D4]' : 'text-[#64748B]'
+                    isActive ? 'text-[#10B981]' : 'text-[#64748B]'
                   }`}
                 />
                 {!isCompact && (
                   <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
                     <span className="truncate">{label}</span>
                     {item.id === 'ecostore' && typeof ecoPoints === 'number' && (
-                      <span className="rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+                      <span className="rounded-full bg-[#E2E8F0] px-2 py-0.5 text-[11px] font-semibold text-[#065F46]">
                         {ecoPoints}
                       </span>
                     )}
@@ -127,9 +127,9 @@ export default function Sidebar({
       </div>
 
       {/* Bottom User & Back Link */}
-      <div className="space-y-2.5 border-t border-[#E0F2FE] p-3">
+      <div className="space-y-2.5 border-t border-[#E2E8F0] p-3">
         {!isCompact && userProfile?.name && (
-          <div className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] px-3 py-2.5">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
             <p className="truncate text-xs font-semibold text-[#0F172A]">{userProfile.name}</p>
             <p className="truncate text-[11px] text-[#475569]">{userProfile.facility}</p>
           </div>
@@ -137,7 +137,7 @@ export default function Sidebar({
 
         <a
           href="../../index.html"
-          className={`flex w-full items-center gap-2 rounded-xl border border-[#BAE6FD] bg-white px-3 py-2 text-xs font-semibold text-[#0284C7] transition hover:bg-[#F0F9FF] ${
+          className={`flex w-full items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#065F46] transition hover:bg-[#F8FAFC] ${
             isCompact ? 'justify-center' : ''
           }`}
           title={t('dash.backToLanding')}
@@ -152,7 +152,7 @@ export default function Sidebar({
   return (
     <>
       <aside
-        className={`no-print hidden shrink-0 border-r border-[#E0F2FE] bg-white transition-all duration-200 lg:block ${
+        className={`no-print hidden shrink-0 border-r border-[#E2E8F0] bg-white transition-all duration-200 lg:block ${
           collapsed ? 'w-20' : 'w-64'
         }`}
       >
@@ -164,7 +164,7 @@ export default function Sidebar({
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-[#0F172A]/25 backdrop-blur-sm" onClick={onCloseMobile} />
-          <aside className="relative z-10 h-full w-72 overflow-y-auto border-r border-[#E0F2FE] bg-white shadow-xl">
+          <aside className="relative z-10 h-full w-72 overflow-y-auto border-r border-[#E2E8F0] bg-white shadow-xl">
             {renderNavContent(false)}
           </aside>
         </div>

@@ -22,7 +22,7 @@ import { formatINR } from '../utils/wasteMath';
 function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-[#BAE6FD] bg-white p-3 text-xs shadow-md">
+    <div className="rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs shadow-md">
       <p className="font-display mb-1.5 font-bold text-[#0F172A]">{label}</p>
       <div className="space-y-1">
         {payload.map((entry) => (
@@ -46,7 +46,7 @@ function DonutTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
   const item = payload[0];
   return (
-    <div className="rounded-xl border border-[#BAE6FD] bg-white px-3 py-2 text-xs shadow-md">
+    <div className="rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs shadow-md">
       <p className="font-bold text-[#0F172A]">{item.name}</p>
       <p className="text-[#475569]">{Math.round(item.value).toLocaleString('en-IN')} kg</p>
     </div>
@@ -84,7 +84,7 @@ export default function OverviewModule({ metrics }) {
             <span className="text-xs font-semibold text-[#475569]">
               {t('dash.kpiDiverted')}
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#06B6D4]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#10B981]">
               <Recycle className="h-4 w-4" />
             </span>
           </div>
@@ -92,7 +92,7 @@ export default function OverviewModule({ metrics }) {
             <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFEFF] px-2 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#065F46]">
               <TrendingUp className="h-3 w-3" />
               {metrics.divertedDeltaPct >= 0 ? '+' : ''}
               {metrics.divertedDeltaPct.toFixed(1)}%
@@ -123,7 +123,7 @@ export default function OverviewModule({ metrics }) {
                   cx="30"
                   cy="30"
                   r={ringRadius}
-                  stroke="#E0F2FE"
+                  stroke="#E2E8F0"
                   strokeWidth="6"
                   fill="none"
                 />
@@ -131,7 +131,7 @@ export default function OverviewModule({ metrics }) {
                   cx="30"
                   cy="30"
                   r={ringRadius}
-                  stroke="#06B6D4"
+                  stroke="#10B981"
                   strokeWidth="6"
                   strokeLinecap="round"
                   fill="none"
@@ -140,7 +140,7 @@ export default function OverviewModule({ metrics }) {
                   style={{ transition: 'stroke-dashoffset 0.6s ease' }}
                 />
               </svg>
-              <Leaf className="absolute h-4 w-4 text-[#0284C7]" />
+              <Leaf className="absolute h-4 w-4 text-[#065F46]" />
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function OverviewModule({ metrics }) {
             <span className="text-xs font-semibold text-[#475569]">
               {t('dash.kpiCo2')}
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0284C7]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
               <Trees className="h-4 w-4" />
             </span>
           </div>
@@ -169,7 +169,7 @@ export default function OverviewModule({ metrics }) {
             <span className="text-xs font-semibold text-[#475569]">
               {t('dash.kpiValue')}
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0EA5E9]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
               <Award className="h-4 w-4" />
             </span>
           </div>
@@ -187,12 +187,12 @@ export default function OverviewModule({ metrics }) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Daily Waste Diversion Trend (8 cols) */}
         <div className="pop-card p-6 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E0F2FE] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
             <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
               {t('dash.chartTrendTitle')}
             </h2>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] p-0.5">
+              <div className="flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
                 {[7, 14].map((d) => (
                   <button
                     key={d}
@@ -200,7 +200,7 @@ export default function OverviewModule({ metrics }) {
                     onClick={() => setRangeDays(d)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                       rangeDays === d
-                        ? 'bg-[#06B6D4] text-white'
+                        ? 'bg-[#10B981] text-white'
                         : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
@@ -208,7 +208,7 @@ export default function OverviewModule({ metrics }) {
                   </button>
                 ))}
               </div>
-              <div className="flex rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] p-0.5">
+              <div className="flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
                 {[
                   { id: 'bar', label: 'Bar' },
                   { id: 'area', label: 'Area' },
@@ -219,7 +219,7 @@ export default function OverviewModule({ metrics }) {
                     onClick={() => setChartType(opt.id)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                       chartType === opt.id
-                        ? 'bg-[#0EA5E9] text-white'
+                        ? 'bg-[#059669] text-white'
                         : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
@@ -234,7 +234,7 @@ export default function OverviewModule({ metrics }) {
             <ResponsiveContainer width="100%" height="100%">
               {chartType === 'bar' ? (
                 <BarChart data={chartData} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E0F2FE" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569' }} />
                   <YAxis tick={{ fontSize: 11, fill: '#475569' }} />
                   <Tooltip content={<ChartTooltip />} />
@@ -245,14 +245,14 @@ export default function OverviewModule({ metrics }) {
                 </BarChart>
               ) : (
                 <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E0F2FE" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569' }} />
                   <YAxis tick={{ fontSize: 11, fill: '#475569' }} />
                   <Tooltip content={<ChartTooltip />} />
-                  <Area type="monotone" dataKey="dry" name={t('dash.catDry')} stackId="1" stroke="#0284C7" fill="#0284C7" fillOpacity={0.85} />
-                  <Area type="monotone" dataKey="wet" name={t('dash.catWet')} stackId="1" stroke="#06B6D4" fill="#06B6D4" fillOpacity={0.8} />
-                  <Area type="monotone" dataKey="rdf" name={t('dash.catRdf')} stackId="1" stroke="#38BDF8" fill="#38BDF8" fillOpacity={0.75} />
-                  <Area type="monotone" dataKey="mixed" name={t('dash.catMixed')} stackId="1" stroke="#7DD3FC" fill="#BAE6FD" fillOpacity={0.85} />
+                  <Area type="monotone" dataKey="dry" name={t('dash.catDry')} stackId="1" stroke="#2563EB" fill="#2563EB" fillOpacity={0.8} />
+                  <Area type="monotone" dataKey="wet" name={t('dash.catWet')} stackId="1" stroke="#10B981" fill="#10B981" fillOpacity={0.8} />
+                  <Area type="monotone" dataKey="rdf" name={t('dash.catRdf')} stackId="1" stroke="#6366F1" fill="#6366F1" fillOpacity={0.75} />
+                  <Area type="monotone" dataKey="mixed" name={t('dash.catMixed')} stackId="1" stroke="#F43F5E" fill="#F43F5E" fillOpacity={0.75} />
                 </AreaChart>
               )}
             </ResponsiveContainer>
@@ -261,7 +261,7 @@ export default function OverviewModule({ metrics }) {
 
         {/* Waste Composition Donut Chart (4 cols) */}
         <div className="pop-card flex flex-col justify-between p-6 lg:col-span-4">
-          <div className="border-b border-[#E0F2FE] pb-4">
+          <div className="border-b border-[#E2E8F0] pb-4">
             <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
               {t('dash.chartCompTitle')}
             </h2>
@@ -291,7 +291,7 @@ export default function OverviewModule({ metrics }) {
             </ResponsiveContainer>
           </div>
 
-          <div className="space-y-2.5 border-t border-[#E0F2FE] pt-4">
+          <div className="space-y-2.5 border-t border-[#E2E8F0] pt-4">
             {localizedComp.map((item) => {
               const pct = metrics.totalWasteKg > 0 ? (item.value / metrics.totalWasteKg) * 100 : 0;
               return (

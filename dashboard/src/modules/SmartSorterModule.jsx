@@ -16,10 +16,10 @@ import { SORTER_PRESETS } from '../data/seedData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const BIN_THEMES = {
-  DRY: { badge: 'bg-[#0284C7] text-white' },
-  WET: { badge: 'bg-[#06B6D4] text-white' },
-  RDF: { badge: 'bg-[#0EA5E9] text-white' },
-  HAZARDOUS: { badge: 'bg-[#0F172A] text-white' },
+  DRY: { badge: 'bg-[#2563EB] text-white' },
+  WET: { badge: 'bg-[#10B981] text-white' },
+  RDF: { badge: 'bg-[#6366F1] text-white' },
+  HAZARDOUS: { badge: 'bg-[#F43F5E] text-white' },
 };
 
 function classifyInput(raw) {
@@ -112,7 +112,7 @@ export default function SmartSorterModule({ onQuickLogItem }) {
               </h2>
               <p className="text-xs text-[#475569]">{t('sorter.subtitle')}</p>
             </div>
-            <span className="rounded-full bg-[#ECFEFF] px-3 py-1 text-xs font-semibold text-[#0284C7]">
+            <span className="rounded-full bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#065F46]">
               10 Presets
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function SmartSorterModule({ onQuickLogItem }) {
             </div>
             <button
               type="submit"
-              className="rounded-xl bg-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0EA5E9]"
+              className="rounded-xl bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#059669]"
             >
               {t('sorter.checkBtn')}
             </button>
@@ -148,8 +148,8 @@ export default function SmartSorterModule({ onQuickLogItem }) {
                     onClick={() => handleSelectPreset(preset)}
                     className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                       isSelected
-                        ? 'border-[#06B6D4] bg-[#06B6D4] text-white'
-                        : 'border-[#BAE6FD] bg-[#F0F9FF] text-[#0F172A] hover:border-[#38BDF8] hover:bg-[#ECFEFF]'
+                        ? 'border-[#10B981] bg-[#10B981] text-white'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#10B981] hover:bg-[#ECFDF5]'
                     }`}
                   >
                     {preset.item}
@@ -165,9 +165,9 @@ export default function SmartSorterModule({ onQuickLogItem }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="pop-card bg-[#F0F9FF] p-6"
+          className="pop-card bg-[#F8FAFC] p-6"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#BAE6FD] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
             <h3 className="font-display text-xl font-bold text-[#0F172A]">{activeResult.item}</h3>
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold ${theme.badge}`}
@@ -178,9 +178,9 @@ export default function SmartSorterModule({ onQuickLogItem }) {
           </div>
 
           <div className="mt-4 space-y-3">
-            <div className="rounded-xl border border-[#BAE6FD] bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
               <div className="flex items-start gap-2.5">
-                <Route className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
+                <Route className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
                     {t('sorter.routeLabel')}
@@ -193,8 +193,8 @@ export default function SmartSorterModule({ onQuickLogItem }) {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#BAE6FD] bg-white p-4">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0284C7]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#065F46]">
                   <Info className="h-3.5 w-3.5" />
                   {t('sorter.tipLabel')}
                 </div>
@@ -203,8 +203,8 @@ export default function SmartSorterModule({ onQuickLogItem }) {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-4">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0284C7]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] p-4">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#065F46]">
                   <Clock className="h-3.5 w-3.5" />
                   Speed Impact
                 </div>
@@ -231,7 +231,7 @@ export default function SmartSorterModule({ onQuickLogItem }) {
                   notes: `Logged from Smart Sorter (${activeResult.item})`,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#06B6D4] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#0EA5E9]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#10B981] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#059669]"
             >
               <Plus className="h-3.5 w-3.5" />
               Log 12 kg Batch
@@ -246,7 +246,7 @@ export default function SmartSorterModule({ onQuickLogItem }) {
           <div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#06B6D4]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#10B981]">
                   <Camera className="h-4 w-4" />
                 </span>
                 <div>
@@ -256,7 +256,7 @@ export default function SmartSorterModule({ onQuickLogItem }) {
                   <p className="text-[11px] text-[#475569]">Vision bin detection</p>
                 </div>
               </div>
-              <span className="rounded-full bg-[#F0F9FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
+              <span className="rounded-full bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-semibold text-[#065F46] border border-[#E2E8F0]">
                 1.5s Demo
               </span>
             </div>
@@ -274,8 +274,8 @@ export default function SmartSorterModule({ onQuickLogItem }) {
                 if (file) handleFile(file);
               }}
               onClick={() => !scanning && fileInputRef.current?.click()}
-              className={`relative mt-5 flex h-64 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#38BDF8] p-4 text-center transition ${
-                dragActive ? 'bg-[#ECFEFF]' : 'bg-[#F0F9FF] hover:bg-[#ECFEFF]'
+              className={`relative mt-5 flex h-64 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#10B981] p-4 text-center transition ${
+                dragActive ? 'bg-[#ECFDF5]' : 'bg-[#F8FAFC] hover:bg-[#ECFDF5]'
               }`}
             >
               <input
@@ -297,7 +297,7 @@ export default function SmartSorterModule({ onQuickLogItem }) {
                 />
               ) : (
                 <div className="flex flex-col items-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#BAE6FD] bg-white text-[#06B6D4]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E2E8F0] bg-white text-[#10B981]">
                     {scanning ? (
                       <ScanLine className="h-7 w-7 animate-pulse" />
                     ) : (
@@ -312,8 +312,8 @@ export default function SmartSorterModule({ onQuickLogItem }) {
               )}
 
               {scanning && (
-                <div className="pointer-events-none absolute inset-0 bg-[#0EA5E9]/10">
-                  <div className="animate-scan-beam absolute left-0 right-0 h-1 bg-[#06B6D4] shadow-[0_0_12px_2px_rgba(6,182,212,0.8)]" />
+                <div className="pointer-events-none absolute inset-0 bg-[#059669]/10">
+                  <div className="animate-scan-beam absolute left-0 right-0 h-1 bg-[#10B981] shadow-[0_0_12px_2px_rgba(6,182,212,0.8)]" />
                 </div>
               )}
             </div>
@@ -323,7 +323,7 @@ export default function SmartSorterModule({ onQuickLogItem }) {
             type="button"
             disabled={scanning}
             onClick={handleTrySampleScan}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0EA5E9] disabled:opacity-50"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#059669] disabled:opacity-50"
           >
             <Sparkles className="h-4 w-4" />
             {scanning ? 'Scanning Item...' : 'Try Sample Scan (1.5s Vision AI)'}

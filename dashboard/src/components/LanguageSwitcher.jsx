@@ -56,9 +56,9 @@ export default function LanguageSwitcher({ compact = false, align = 'auto' }) {
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label="Select Language"
-        className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF] sm:text-sm"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#10B981] hover:bg-[#F8FAFC] sm:text-sm"
       >
-        <Globe className="h-4 w-4 shrink-0 text-[#0284C7]" />
+        <Globe className="h-4 w-4 shrink-0 text-[#065F46]" />
         <span className="max-w-[92px] truncate">
           {compact ? currentLanguage.nativeName : currentLanguage.nativeName}
         </span>
@@ -69,7 +69,7 @@ export default function LanguageSwitcher({ compact = false, align = 'auto' }) {
         <div
           role="listbox"
           aria-label="Available Languages"
-          className={`absolute top-11 z-50 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#BAE6FD] bg-white p-1.5 shadow-lg ${
+          className={`absolute top-11 z-50 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E2E8F0] bg-white p-1.5 shadow-lg ${
             resolvedAlign === 'left' ? 'left-0' : 'right-0'
           }`}
         >
@@ -88,15 +88,15 @@ export default function LanguageSwitcher({ compact = false, align = 'auto' }) {
                   }}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition ${
                     isSelected
-                      ? 'bg-[#ECFEFF] font-semibold text-[#0284C7]'
-                      : 'text-[#0F172A] hover:bg-[#F0F9FF]'
+                      ? 'bg-[#ECFDF5] font-semibold text-[#065F46]'
+                      : 'text-[#0F172A] hover:bg-[#F8FAFC]'
                   }`}
                 >
                   <span className="flex items-center gap-2">
                     <span className="font-semibold">{item.nativeName}</span>
                     <span className="text-[11px] text-[#475569]">({item.englishName})</span>
                   </span>
-                  {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-[#06B6D4]" />}
+                  {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />}
                 </button>
               );
             })}

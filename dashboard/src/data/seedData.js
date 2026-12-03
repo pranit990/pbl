@@ -4,29 +4,29 @@ export const BRAND_NAME = 'Cyclie';
 export const CATEGORY_META = {
   'Dry Recyclable': {
     short: 'Dry',
-    color: '#0284C7', // Deep Sky Blue
-    badgeBg: 'bg-[#E0F2FE] text-[#0284C7]',
+    color: '#2563EB', // Ocean Blue
+    badgeBg: 'bg-[#EFF6FF] text-[#1D4ED8]',
     route: 'Direct to Verified Recycler',
     co2Factor: 2.1,
   },
   'Wet Compostable': {
     short: 'Wet',
-    color: '#06B6D4', // Vibrant Cyan
-    badgeBg: 'bg-[#ECFEFF] text-[#0E7490]',
+    color: '#10B981', // Fresh Emerald
+    badgeBg: 'bg-[#ECFDF5] text-[#065F46]',
     route: 'On-Site Aerobic Composting / Biogas',
     co2Factor: 0.8,
   },
   'Non-Recyclable MLP/RDF': {
     short: 'RDF',
-    color: '#38BDF8', // Bright Sky Blue
-    badgeBg: 'bg-[#F0F9FF] text-[#0369A1]',
+    color: '#6366F1', // Indigo
+    badgeBg: 'bg-[#EEF2FF] text-[#4338CA]',
     route: 'Pooled for Cement Kiln Co-Processing (RDF)',
     co2Factor: 1.4,
   },
   'Mixed/Contaminated': {
     short: 'Mixed',
-    color: '#BAE6FD', // Pale Sky Blue
-    badgeBg: 'bg-[#F8FAFC] text-[#475569]',
+    color: '#F43F5E', // Coral Red
+    badgeBg: 'bg-[#FFF1F2] text-[#BE123C]',
     route: 'Municipal Landfill (Minimize to 0%)',
     co2Factor: 0,
   },

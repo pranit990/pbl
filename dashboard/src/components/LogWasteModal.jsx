@@ -63,11 +63,11 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
             role="dialog"
             aria-modal="true"
             aria-label={t('dash.logWasteBtn')}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E0F2FE] bg-white p-6 shadow-xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E2E8F0] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-start justify-between border-b border-[#E0F2FE] pb-4">
+            <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-4">
               <div>
-                <span className="inline-block rounded-full bg-[#ECFEFF] px-3 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+                <span className="inline-block rounded-full bg-[#ECFDF5] px-3 py-0.5 text-[11px] font-semibold text-[#065F46]">
                   Daily Entry
                 </span>
                 <h2 className="font-display mt-2 text-xl font-bold text-[#0F172A]">
@@ -79,7 +79,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
                 type="button"
                 onClick={onClose}
                 aria-label="Close slide-over"
-                className="rounded-xl border border-[#E0F2FE] bg-white p-2 text-[#475569] hover:bg-[#F0F9FF]"
+                className="rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:bg-[#F8FAFC]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -112,8 +112,8 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
                         onClick={() => setCategory(cat)}
                         className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all ${
                           active
-                            ? 'border-[#06B6D4] bg-[#ECFEFF] text-[#0284C7]'
-                            : 'border-[#E0F2FE] bg-white text-[#475569] hover:bg-[#F0F9FF]'
+                            ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                            : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]'
                         }`}
                       >
                         <span
@@ -173,14 +173,14 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
                 />
               </div>
 
-              <div className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-3 text-xs font-medium text-[#475569]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs font-medium text-[#475569]">
                 Destination: <strong className="text-[#0F172A]">{CATEGORY_META[category].route}</strong>
               </div>
 
               <div className="mt-auto pt-4">
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0EA5E9]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#059669]"
                 >
                   <PlusCircle className="h-4 w-4" />
                   Save Log &amp; Recalculate

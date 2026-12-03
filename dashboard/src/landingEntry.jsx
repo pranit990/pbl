@@ -2,7 +2,6 @@ import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, CheckCircle2, ShoppingBag } from 'lucide-react';
-import InteractiveTour from './components/InteractiveTour';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import EarnPointsModule from './modules/EarnPointsModule';
@@ -93,14 +92,14 @@ function LandingEcoHub() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex rounded-2xl border border-[#BAE6FD] bg-white p-1">
+        <div className="inline-flex rounded-2xl border border-[#E2E8F0] bg-white p-1">
           <button
             type="button"
             onClick={() => setTab('store')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
               tab === 'store'
-                ? 'bg-[#06B6D4] text-white'
-                : 'text-[#475569] hover:bg-[#F0F9FF] hover:text-[#0F172A]'
+                ? 'bg-[#10B981] text-white'
+                : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
             }`}
           >
             <ShoppingBag className="h-4 w-4" />
@@ -111,8 +110,8 @@ function LandingEcoHub() {
             onClick={() => setTab('earn')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
               tab === 'earn'
-                ? 'bg-[#06B6D4] text-white'
-                : 'text-[#475569] hover:bg-[#F0F9FF] hover:text-[#0F172A]'
+                ? 'bg-[#10B981] text-white'
+                : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
             }`}
           >
             <Camera className="h-4 w-4" />
@@ -122,7 +121,7 @@ function LandingEcoHub() {
 
         <a
           href="./dashboard/dist/#ecostore"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-white px-4 py-2 text-xs font-semibold text-[#0284C7] transition hover:border-[#38BDF8] hover:bg-[#F0F9FF]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#065F46] transition hover:border-[#10B981] hover:bg-[#F8FAFC]"
         >
           {t('auth.openDashboard')} →
         </a>
@@ -153,9 +152,9 @@ function LandingEcoHub() {
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 40 }}
-              className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#38BDF8] bg-white px-4 py-3 text-xs font-semibold text-[#0F172A] shadow-lg"
+              className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#10B981] bg-white px-4 py-3 text-xs font-semibold text-[#0F172A] shadow-lg"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
               <span>{tItem.message}</span>
             </motion.div>
           ))}
@@ -182,17 +181,6 @@ if (langMobileRoot) {
     <StrictMode>
       <LanguageProvider>
         <LanguageSwitcher align="left" />
-      </LanguageProvider>
-    </StrictMode>
-  );
-}
-
-const tourContainer = document.getElementById('landing-tour-root');
-if (tourContainer) {
-  createRoot(tourContainer).render(
-    <StrictMode>
-      <LanguageProvider>
-        <InteractiveTour />
       </LanguageProvider>
     </StrictMode>
   );

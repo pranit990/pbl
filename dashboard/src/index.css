@@ -6,7 +6,7 @@
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: #0f172a;
-    background-color: #f0f9ff;
+    background-color: #f8fafc;
     min-height: 100vh;
   }
 
@@ -17,19 +17,19 @@
 
 @layer components {
   .pop-card {
-    @apply rounded-2xl border border-[#E0F2FE] bg-white shadow-sm transition-all duration-200;
+    @apply rounded-2xl border border-[#E2E8F0] bg-white shadow-sm transition-all duration-200;
   }
 
   .pop-card-hover {
-    @apply rounded-2xl border border-[#E0F2FE] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md;
+    @apply rounded-2xl border border-[#E2E8F0] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981]/60 hover:shadow-md;
   }
 
   .pop-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#BAE6FD] font-semibold transition-all duration-150 hover:border-[#38BDF8] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] font-semibold transition-all duration-150 hover:border-[#CBD5E1] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .pop-input {
-    @apply w-full rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0F172A] placeholder:text-[#64748B] focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20;
+    @apply w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none focus:ring-2 focus:ring-[#10B981]/20;
   }
 }
 
@@ -66,7 +66,7 @@
     box-shadow: none !important;
   }
   .print-certificate {
-    border: 1px solid #bae6fd !important;
+    border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
     page-break-inside: avoid;
   }

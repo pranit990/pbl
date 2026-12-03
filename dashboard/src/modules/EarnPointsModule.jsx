@@ -26,12 +26,12 @@ function generateSamplePhotoDataUrl(actionId) {
       ? '4-Way Home Segregation'
       : '2-Way Wet & Dry Bins';
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" fill="#F0F9FF"/><rect x="18" y="34" width="60" height="114" rx="10" fill="#06B6D4"/><text x="48" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFF">WET</text><rect x="92" y="34" width="60" height="114" rx="10" fill="#0284C7"/><text x="122" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFF">DRY</text><rect x="166" y="34" width="60" height="114" rx="10" fill="${
-    isFourWay ? '#38BDF8' : '#E0F2FE'
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" fill="#F8FAFC"/><rect x="18" y="34" width="60" height="114" rx="10" fill="#10B981"/><text x="48" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFF">WET</text><rect x="92" y="34" width="60" height="114" rx="10" fill="#065F46"/><text x="122" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFF">DRY</text><rect x="166" y="34" width="60" height="114" rx="10" fill="${
+    isFourWay ? '#10B981' : '#E2E8F0'
   }"/><text x="196" y="95" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="${
-    isFourWay ? '#FFF' : '#0284C7'
+    isFourWay ? '#FFF' : '#065F46'
   }">${isFourWay ? 'SANITARY' : 'KABADI'}</text><rect x="240" y="34" width="60" height="114" rx="10" fill="${
-    isFourWay ? '#7DD3FC' : '#BAE6FD'
+    isFourWay ? '#7DD3FC' : '#E2E8F0'
   }"/><text x="270" y="95" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#0F172A">${
     isFourWay ? 'HAZARD' : 'COMPOST'
   }</text><text x="160" y="178" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">${label}</text></svg>`;
@@ -107,7 +107,7 @@ export default function EarnPointsModule({
     <div className="space-y-6">
       {/* Top Row: Wallet + Rules */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
-        <div className="pop-card flex items-center justify-between bg-[#F0F9FF] p-5 md:col-span-5">
+        <div className="pop-card flex items-center justify-between bg-[#F8FAFC] p-5 md:col-span-5">
           <div>
             <p className="text-xs font-semibold text-[#475569]">{t('store.walletLabel')}</p>
             <p className="font-display mt-1 text-3xl font-bold text-[#0F172A]">
@@ -116,30 +116,30 @@ export default function EarnPointsModule({
             <button
               type="button"
               onClick={onGoToStore}
-              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] hover:underline"
+              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#065F46] hover:underline"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               {t('store.tabStore')} →
             </button>
           </div>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#06B6D4] text-white">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#10B981] text-white">
             <Coins className="h-6 w-6" />
           </span>
         </div>
 
         <div className="pop-card p-5 md:col-span-7">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
-            <Award className="h-4 w-4 text-[#06B6D4]" />
+            <Award className="h-4 w-4 text-[#10B981]" />
             <span>Eco-Points Rewards</span>
           </div>
           <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
             {SEGREGATION_ACTIONS.map((act) => (
               <div
                 key={act.id}
-                className="flex items-center justify-between rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] px-3 py-2"
+                className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2"
               >
                 <span className="truncate pr-2 font-medium text-[#0F172A]">{t(act.labelKey)}</span>
-                <span className="shrink-0 rounded-full bg-[#ECFEFF] px-2 py-0.5 text-[11px] font-bold text-[#0284C7]">
+                <span className="shrink-0 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-bold text-[#065F46]">
                   +{act.points}
                 </span>
               </div>
@@ -151,7 +151,7 @@ export default function EarnPointsModule({
       {/* Upload Form + Community Feed */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form onSubmit={handleSubmit} className="pop-card p-6 lg:col-span-7">
-          <div className="border-b border-[#E0F2FE] pb-3">
+          <div className="border-b border-[#E2E8F0] pb-3">
             <h3 className="font-display text-lg font-bold text-[#0F172A]">{t('earn.title')}</h3>
             <p className="mt-0.5 text-xs text-[#475569]">{t('earn.subtitle')}</p>
           </div>
@@ -171,15 +171,15 @@ export default function EarnPointsModule({
                       onClick={() => setSelectedActionId(act.id)}
                       className={`rounded-xl border p-3 text-left transition ${
                         active
-                          ? 'border-[#06B6D4] bg-[#ECFEFF] text-[#0284C7]'
-                          : 'border-[#E0F2FE] bg-white text-[#475569] hover:border-[#BAE6FD] hover:bg-[#F0F9FF]'
+                          ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                          : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#E2E8F0] hover:bg-[#F8FAFC]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="text-xs font-semibold leading-snug text-[#0F172A]">
                           {t(act.labelKey)}
                         </span>
-                        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#0284C7] border border-[#BAE6FD]">
+                        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#065F46] border border-[#E2E8F0]">
                           +{act.points}
                         </span>
                       </div>
@@ -215,7 +215,7 @@ export default function EarnPointsModule({
                 <button
                   type="button"
                   onClick={handleUseSamplePhoto}
-                  className="text-xs font-semibold text-[#0284C7] hover:underline"
+                  className="text-xs font-semibold text-[#065F46] hover:underline"
                 >
                   {t('earn.samplePhoto')}
                 </button>
@@ -223,7 +223,7 @@ export default function EarnPointsModule({
 
               <div
                 onClick={() => !verifying && fileInputRef.current?.click()}
-                className="relative flex min-h-[168px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#38BDF8] bg-[#F0F9FF] p-4 text-center transition hover:bg-[#ECFEFF]"
+                className="relative flex min-h-[168px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#10B981] bg-[#F8FAFC] p-4 text-center transition hover:bg-[#ECFDF5]"
               >
                 <input
                   ref={fileInputRef}
@@ -238,7 +238,7 @@ export default function EarnPointsModule({
                     <img
                       src={previewUrl}
                       alt="Uploaded waste habit proof"
-                      className="h-32 w-auto rounded-xl border border-[#BAE6FD] object-cover"
+                      className="h-32 w-auto rounded-xl border border-[#E2E8F0] object-cover"
                     />
                     <span className="mt-2 text-xs font-medium text-[#0F172A]">
                       {fileName || 'Photo ready'}
@@ -246,7 +246,7 @@ export default function EarnPointsModule({
                   </div>
                 ) : (
                   <div className="flex flex-col items-center">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BAE6FD] bg-white text-[#06B6D4]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#10B981]">
                       <UploadCloud className="h-5 w-5" />
                     </span>
                     <p className="mt-2.5 text-sm font-semibold text-[#0F172A]">
@@ -258,8 +258,8 @@ export default function EarnPointsModule({
 
                 {verifying && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/90 p-4 text-[#0F172A] backdrop-blur-sm">
-                    <div className="animate-scan-beam absolute left-0 right-0 h-1 bg-[#06B6D4] shadow-[0_0_12px_2px_rgba(6,182,212,0.75)]" />
-                    <ScanLine className="h-8 w-8 animate-pulse text-[#0284C7]" />
+                    <div className="animate-scan-beam absolute left-0 right-0 h-1 bg-[#10B981] shadow-[0_0_12px_2px_rgba(6,182,212,0.75)]" />
+                    <ScanLine className="h-8 w-8 animate-pulse text-[#065F46]" />
                     <p className="font-display mt-2 text-sm font-bold">{t('earn.verifying')}</p>
                   </div>
                 )}
@@ -267,7 +267,7 @@ export default function EarnPointsModule({
             </div>
 
             {errorMsg && (
-              <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5 text-xs font-semibold text-[#0284C7]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-semibold text-[#065F46]">
                 {errorMsg}
               </div>
             )}
@@ -275,7 +275,7 @@ export default function EarnPointsModule({
             <button
               type="submit"
               disabled={verifying}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0EA5E9] disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#059669] disabled:opacity-50"
             >
               <Camera className="h-4 w-4" />
               {verifying
@@ -287,11 +287,11 @@ export default function EarnPointsModule({
 
         {/* Right 5 Cols: Verified Community Feed */}
         <div className="pop-card p-6 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#E0F2FE] pb-3">
+          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
             <h3 className="font-display text-base font-bold text-[#0F172A]">
               {t('earn.feedTitle')} ({ecoState.submissions.length})
             </h3>
-            <span className="rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0284C7]">
+            <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-[#065F46]">
               Live
             </span>
           </div>
@@ -302,16 +302,16 @@ export default function EarnPointsModule({
                 key={sub.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex gap-3 rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-3"
+                className="flex gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"
               >
                 <img
                   src={sub.thumbnail}
                   alt={sub.actionType}
-                  className="h-16 w-20 shrink-0 rounded-lg border border-[#BAE6FD] object-cover"
+                  className="h-16 w-20 shrink-0 rounded-lg border border-[#E2E8F0] object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#065F46] border border-[#E2E8F0]">
                       <CheckCircle2 className="h-3 w-3" />
                       {t('earn.verified')}
                     </span>
@@ -322,7 +322,7 @@ export default function EarnPointsModule({
                   </p>
                   <div className="mt-1.5 flex items-center justify-between text-xs">
                     <span className="text-[#475569]">{sub.weightKg} kg</span>
-                    <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#065F46] border border-[#E2E8F0]">
                       <Sparkles className="h-3 w-3" />+{sub.pointsEarned} pts
                     </span>
                   </div>

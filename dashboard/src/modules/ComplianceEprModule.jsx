@@ -80,7 +80,7 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-xs font-semibold text-[#0284C7] transition hover:bg-[#ECFEFF] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#065F46] transition hover:bg-[#ECFDF5] sm:text-sm"
           >
             <FileSpreadsheet className="h-4 w-4" />
             Export CSV Report
@@ -88,7 +88,7 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
           <button
             type="button"
             onClick={handlePrintCertificate}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0EA5E9] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#059669] sm:text-sm"
           >
             <Printer className="h-4 w-4" />
             Print / Save as PDF
@@ -99,13 +99,13 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
       {/* Printable Compliance Certificate */}
       <div className="print-only-area">
         <div className="print-certificate pop-card p-6 sm:p-10">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#BAE6FD] pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#06B6D4] text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#10B981] text-white">
                 <Award className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#065F46]">
                   {BRAND_NAME} Digital Sustainability Registry
                 </p>
                 <h3 className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
@@ -114,9 +114,9 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2 text-right">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-right">
               <p className="text-[10px] font-semibold uppercase text-[#475569]">Certificate ID</p>
-              <p className="font-display text-xs font-bold text-[#0284C7]">{certificateId}</p>
+              <p className="font-display text-xs font-bold text-[#065F46]">{certificateId}</p>
             </div>
           </div>
 
@@ -129,26 +129,26 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4">
-              <div className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                 <p className="text-[11px] font-semibold text-[#475569]">Total Diverted</p>
                 <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
                 </p>
               </div>
-              <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-4">
-                <p className="text-[11px] font-semibold text-[#0284C7]">Diversion Rate</p>
-                <p className="font-display mt-1 text-2xl font-bold text-[#0284C7]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] p-4">
+                <p className="text-[11px] font-semibold text-[#065F46]">Diversion Rate</p>
+                <p className="font-display mt-1 text-2xl font-bold text-[#065F46]">
                   <AnimatedNumber value={metrics.diversionRatePct} decimals={1} suffix="%" />
                 </p>
               </div>
-              <div className="rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                 <p className="text-[11px] font-semibold text-[#475569]">CO₂ Saved</p>
                 <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={metrics.co2SavedKg} suffix=" kg" />
                 </p>
               </div>
-              <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-4">
-                <p className="text-[11px] font-semibold text-[#0284C7]">RDF Co-Processed</p>
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] p-4">
+                <p className="text-[11px] font-semibold text-[#065F46]">RDF Co-Processed</p>
                 <p className="font-display mt-1 text-2xl font-bold text-[#0F172A]">
                   <AnimatedNumber value={metrics.rdfKg} suffix=" kg" />
                 </p>
@@ -156,9 +156,9 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E0F2FE] pt-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-5">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-6 w-6 text-[#06B6D4]" />
+              <ShieldCheck className="h-6 w-6 text-[#10B981]" />
               <div>
                 <p className="text-xs font-bold text-[#0F172A]">
                   Digitally Audited by {BRAND_NAME} Logistics Engine
@@ -168,7 +168,7 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
                 </p>
               </div>
             </div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#06B6D4] px-4 py-1.5 text-xs font-semibold text-white">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981] px-4 py-1.5 text-xs font-semibold text-white">
               <CheckCircle2 className="h-4 w-4" />
               SWM 2026 Compliant
             </div>
@@ -177,10 +177,10 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
       </div>
 
       {/* EPR Plastic Credit Ledger */}
-      <div className="no-print pop-card bg-[#F0F9FF] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#BAE6FD] pb-4">
+      <div className="no-print pop-card bg-[#F8FAFC] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
           <div>
-            <span className="inline-block rounded-full bg-[#ECFEFF] px-3 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
+            <span className="inline-block rounded-full bg-[#ECFDF5] px-3 py-0.5 text-[11px] font-semibold text-[#065F46] border border-[#E2E8F0]">
               EPR Plastic Credit Ledger
             </span>
             <h3 className="font-display mt-2 text-lg font-bold text-[#0F172A]">
@@ -192,9 +192,9 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#BAE6FD] bg-white px-5 py-3 text-right">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3 text-right">
             <p className="text-[11px] font-semibold text-[#475569]">Total EPR Value</p>
-            <p className="font-display text-2xl font-bold text-[#0284C7]">
+            <p className="font-display text-2xl font-bold text-[#065F46]">
               {formatINR(metrics.eprCreditsValueInr)}
             </p>
             <p className="text-xs font-semibold text-[#0F172A]">
@@ -204,22 +204,22 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-[#E0F2FE] bg-white p-4">
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
             <p className="text-xs font-semibold text-[#475569]">Rigid Dry Plastics (PET / HDPE)</p>
-            <p className="font-display mt-1 text-2xl font-bold text-[#0284C7]">
+            <p className="font-display mt-1 text-2xl font-bold text-[#065F46]">
               {Math.round(metrics.dryPlasticKg)} kg
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E0F2FE] bg-white p-4">
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
             <p className="text-xs font-semibold text-[#475569]">Multi-Layer Plastics (MLP / RDF)</p>
-            <p className="font-display mt-1 text-2xl font-bold text-[#06B6D4]">
+            <p className="font-display mt-1 text-2xl font-bold text-[#10B981]">
               {Math.round(metrics.rdfKg)} kg
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#BAE6FD] bg-[#ECFEFF] p-4">
-            <p className="text-xs font-semibold text-[#0284C7]">Business Model Summary</p>
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#ECFDF5] p-4">
+            <p className="text-xs font-semibold text-[#065F46]">Business Model Summary</p>
             <ul className="mt-2 space-y-1 text-xs font-medium text-[#0F172A]">
               <li>1. SaaS Plan: ₹6,000/mo</li>
               <li>2. Marketplace Fee (8%): {formatINR(metrics.platformCommissionInr)}</li>
@@ -228,14 +228,14 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E0F2FE] bg-white px-4 py-3 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-xs">
           <span className="font-medium text-[#475569]">
-            Status: <strong className="text-[#0284C7]">Ready for CPCB EPR Portal Settlement</strong>
+            Status: <strong className="text-[#065F46]">Ready for CPCB EPR Portal Settlement</strong>
           </span>
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#0284C7] hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#065F46] hover:underline"
           >
             <Download className="h-3.5 w-3.5" />
             Download Audit CSV

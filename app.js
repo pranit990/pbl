@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const palette =
       variant === 'info'
-        ? 'border border-[#BAE6FD] bg-[#F0F9FF] text-[#0284C7] shadow-lg'
-        : 'border border-[#38BDF8] bg-white text-[#0F172A] shadow-lg';
+        ? 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#065F46] shadow-lg'
+        : 'border border-[#10B981] bg-white text-[#0F172A] shadow-lg';
 
     const iconName = variant === 'info' ? 'log-out' : 'check-circle-2';
 
@@ -161,20 +161,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const themeClasses = {
     emerald: {
-      badge: 'border border-[#BAE6FD] bg-[#ECFEFF] text-[#0284C7]',
-      dot: 'bg-[#06B6D4]',
+      badge: 'border border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]',
+      dot: 'bg-[#10B981]',
     },
     teal: {
-      badge: 'border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]',
-      dot: 'bg-[#0284C7]',
+      badge: 'border border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]',
+      dot: 'bg-[#2563EB]',
     },
     indigo: {
-      badge: 'border border-[#BAE6FD] bg-[#F0F9FF] text-[#0369A1]',
-      dot: 'bg-[#38BDF8]',
+      badge: 'border border-[#C7D2FE] bg-[#EEF2FF] text-[#4338CA]',
+      dot: 'bg-[#6366F1]',
     },
     purple: {
-      badge: 'border border-[#BAE6FD] bg-white text-[#0F172A]',
-      dot: 'bg-[#0EA5E9]',
+      badge: 'border border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]',
+      dot: 'bg-[#F43F5E]',
     },
   };
 
@@ -247,8 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const displayLabel = chip.textContent.trim();
       if (sorterInput) sorterInput.value = displayLabel;
 
-      sorterChips.forEach((c) => c.classList.remove('border-[#06B6D4]', 'bg-[#ECFEFF]', 'text-[#0284C7]'));
-      chip.classList.add('border-[#06B6D4]', 'bg-[#ECFEFF]', 'text-[#0284C7]');
+      sorterChips.forEach((c) => c.classList.remove('border-[#10B981]', 'bg-[#ECFDF5]', 'text-[#065F46]'));
+      chip.classList.add('border-[#10B981]', 'bg-[#ECFDF5]', 'text-[#065F46]');
 
       renderSorterResult(itemKey, displayLabel);
     });
@@ -370,11 +370,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tabSignIn && tabSignUp) {
       tabSignIn.className = isSignIn
-        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
+        ? 'rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-white transition'
         : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
 
       tabSignUp.className = !isSignIn
-        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
+        ? 'rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-white transition'
         : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
     }
   }

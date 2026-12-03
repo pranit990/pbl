@@ -65,8 +65,8 @@ export default function EcoStoreModule({
       {/* Top Wallet + Actions Bar */}
       <div className="pop-card flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-3 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#06B6D4] text-white">
+          <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#10B981] text-white">
               <Coins className="h-5 w-5" />
             </span>
             <div>
@@ -91,7 +91,7 @@ export default function EcoStoreModule({
           <button
             type="button"
             onClick={onGoToEarnPoints}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-xs font-semibold text-[#0284C7] transition hover:border-[#38BDF8] hover:bg-[#ECFEFF] sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#065F46] transition hover:border-[#10B981] hover:bg-[#ECFDF5] sm:text-sm"
           >
             <Sparkles className="h-4 w-4" />
             {t('store.earnMore')}
@@ -99,7 +99,7 @@ export default function EcoStoreModule({
           <button
             type="button"
             onClick={() => setOrdersOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#06B6D4] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0EA5E9] sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#10B981] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#059669] sm:text-sm"
           >
             <Package className="h-4 w-4" />
             {t('store.myOrders')} ({ecoState.orders.length})
@@ -114,10 +114,10 @@ export default function EcoStoreModule({
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="pop-card flex flex-wrap items-center justify-between gap-3 border-[#38BDF8] bg-[#F0F9FF] p-4"
+            className="pop-card flex flex-wrap items-center justify-between gap-3 border-[#10B981] bg-[#F8FAFC] p-4"
           >
             <div className="flex items-center gap-3">
-              <AlertCircle className="h-5 w-5 shrink-0 text-[#0284C7]" />
+              <AlertCircle className="h-5 w-5 shrink-0 text-[#065F46]" />
               <p className="text-xs font-medium text-[#0F172A] sm:text-sm">
                 {t('store.needMorePts')}: <strong>+{shortfallAlert.needed} pts</strong> —{' '}
                 {shortfallAlert.productName}
@@ -127,7 +127,7 @@ export default function EcoStoreModule({
               <button
                 type="button"
                 onClick={onGoToEarnPoints}
-                className="rounded-xl bg-[#06B6D4] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0EA5E9]"
+                className="rounded-xl bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#059669]"
               >
                 {t('store.earnMore')} →
               </button>
@@ -135,7 +135,7 @@ export default function EcoStoreModule({
                 type="button"
                 onClick={() => setShortfallAlert(null)}
                 aria-label="Dismiss message"
-                className="rounded-lg border border-[#BAE6FD] bg-white p-1 text-[#475569]"
+                className="rounded-lg border border-[#E2E8F0] bg-white p-1 text-[#475569]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -155,8 +155,8 @@ export default function EcoStoreModule({
               onClick={() => setSelectedCategory(cat.id)}
               className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                 active
-                  ? 'border-[#06B6D4] bg-[#06B6D4] text-white'
-                  : 'border-[#BAE6FD] bg-white text-[#475569] hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0F172A]'
+                  ? 'border-[#10B981] bg-[#10B981] text-white'
+                  : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#10B981] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
               }`}
             >
               {cat.label}
@@ -178,12 +178,12 @@ export default function EcoStoreModule({
               className="pop-card-hover flex flex-col justify-between p-5"
             >
               <div>
-                <div className="flex items-center justify-between rounded-xl border border-[#E0F2FE] bg-[#F0F9FF] p-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BAE6FD] bg-white text-[#06B6D4]">
+                <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#10B981]">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="text-right">
-                    <span className="inline-block rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[10px] font-semibold text-[#0284C7]">
+                    <span className="inline-block rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-semibold text-[#065F46]">
                       {categoryTabs.find((c) => c.id === product.category)?.label || product.category}
                     </span>
                     <div className="font-display mt-1 text-lg font-bold text-[#0F172A]">
@@ -197,23 +197,23 @@ export default function EcoStoreModule({
                 </h3>
 
                 <div className="mt-3 space-y-2 text-xs">
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E0F2FE] bg-[#F8FAFC] px-2.5 py-1.5">
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
                     <span className="text-[#475569]">{t('store.partnerLabel')}</span>
                     <span className="text-right font-semibold text-[#0F172A]">{product.partner}</span>
                   </div>
-                  <div className="rounded-lg border border-[#E0F2FE] bg-[#F0F9FF] px-2.5 py-2">
-                    <span className="font-semibold text-[#0284C7]">{t('store.impactLabel')}: </span>
+                  <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2">
+                    <span className="font-semibold text-[#065F46]">{t('store.impactLabel')}: </span>
                     <span className="text-[#475569]">{t(product.impactKey)}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-[#E0F2FE] pt-4">
+              <div className="mt-5 border-t border-[#E2E8F0] pt-4">
                 <div className="mb-3 flex items-center justify-between text-xs font-medium">
                   <span className="text-[#475569]">
                     {t('store.priceLabel')}: ₹{product.priceInr}
                   </span>
-                  <span className={canAfford ? 'font-semibold text-[#0284C7]' : 'text-[#475569]'}>
+                  <span className={canAfford ? 'font-semibold text-[#065F46]' : 'text-[#475569]'}>
                     {canAfford ? t('store.readyToRedeem') : `${t('store.needMorePts')} (+${shortfall})`}
                   </span>
                 </div>
@@ -223,8 +223,8 @@ export default function EcoStoreModule({
                   onClick={() => handleRedeem(product)}
                   className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
                     canAfford
-                      ? 'bg-[#06B6D4] text-white hover:bg-[#0EA5E9]'
-                      : 'border border-[#BAE6FD] bg-[#F0F9FF] text-[#0284C7] hover:bg-[#ECFEFF]'
+                      ? 'bg-[#10B981] text-white hover:bg-[#059669]'
+                      : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#065F46] hover:bg-[#ECFDF5]'
                   }`}
                 >
                   <Coins className="h-4 w-4" />
@@ -255,9 +255,9 @@ export default function EcoStoreModule({
               role="dialog"
               aria-modal="true"
               aria-label={t('store.myOrders')}
-              className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E0F2FE] bg-white p-6 shadow-xl"
+              className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E2E8F0] bg-white p-6 shadow-xl"
             >
-              <div className="flex items-center justify-between border-b border-[#E0F2FE] pb-4">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
                 <div>
                   <h3 className="font-display text-lg font-bold text-[#0F172A]">
                     {t('store.myOrders')}
@@ -268,7 +268,7 @@ export default function EcoStoreModule({
                   type="button"
                   onClick={() => setOrdersOpen(false)}
                   aria-label="Close orders drawer"
-                  className="rounded-xl border border-[#E0F2FE] bg-white p-2 text-[#475569] hover:bg-[#F0F9FF]"
+                  className="rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:bg-[#F8FAFC]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -276,8 +276,8 @@ export default function EcoStoreModule({
 
               <div className="mt-4 flex-1 space-y-3 overflow-y-auto pr-1">
                 {ecoState.orders.length === 0 ? (
-                  <div className="rounded-2xl border border-[#E0F2FE] bg-[#F0F9FF] p-6 text-center">
-                    <Package className="mx-auto h-8 w-8 text-[#06B6D4]" />
+                  <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center">
+                    <Package className="mx-auto h-8 w-8 text-[#10B981]" />
                     <p className="font-display mt-2 text-sm font-bold text-[#0F172A]">
                       No orders yet
                     </p>
@@ -289,13 +289,13 @@ export default function EcoStoreModule({
                   ecoState.orders.map((ord) => (
                     <div
                       key={ord.id}
-                      className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4"
+                      className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0284C7] border border-[#BAE6FD]">
+                        <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#065F46] border border-[#E2E8F0]">
                           {ord.id}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0284C7]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#065F46]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           {ord.status}
                         </span>
@@ -306,9 +306,9 @@ export default function EcoStoreModule({
                       <p className="mt-0.5 text-xs text-[#475569]">
                         {t('store.partnerLabel')}: {ord.partner}
                       </p>
-                      <div className="mt-2 flex items-center justify-between border-t border-[#BAE6FD] pt-2 text-xs font-medium text-[#0F172A]">
+                      <div className="mt-2 flex items-center justify-between border-t border-[#E2E8F0] pt-2 text-xs font-medium text-[#0F172A]">
                         <span>{ord.date}</span>
-                        <span className="font-semibold text-[#0284C7]">-{ord.pointsSpent} pts</span>
+                        <span className="font-semibold text-[#065F46]">-{ord.pointsSpent} pts</span>
                       </div>
                     </div>
                   ))

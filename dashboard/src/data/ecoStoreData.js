@@ -17,7 +17,7 @@ export const ECO_STORE_PRODUCTS = [
     impact: 'Replaces 2–3 plastic bottles & lasts 50–80 washes; bamboo tray keeps bar dry',
     points: 250,
     priceInr: 220,
-    accentBg: 'bg-[#F0F9FF]',
+    accentBg: 'bg-[#ECFDF5]',
     iconName: 'sparkles',
   },
   {
@@ -30,7 +30,7 @@ export const ECO_STORE_PRODUCTS = [
     impact: 'Zero plastic waste, paper-packed natural cleanser',
     points: 150,
     priceInr: 130,
-    accentBg: 'bg-[#ECFEFF]',
+    accentBg: 'bg-[#F8FAFC]',
     iconName: 'leaf',
   },
   {
@@ -43,7 +43,7 @@ export const ECO_STORE_PRODUCTS = [
     impact: 'Made from reclaimed textiles; replaces single-use carry bags',
     points: 300,
     priceInr: 250,
-    accentBg: 'bg-[#F0F9FF]',
+    accentBg: 'bg-[#ECFDF5]',
     iconName: 'shopping-bag',
   },
   {
@@ -56,7 +56,7 @@ export const ECO_STORE_PRODUCTS = [
     impact: 'Handcrafted decorative lamp from reclaimed glass bottles',
     points: 450,
     priceInr: 380,
-    accentBg: 'bg-[#ECFEFF]',
+    accentBg: 'bg-[#F8FAFC]',
     iconName: 'lamp-desk',
   },
   {
@@ -69,7 +69,7 @@ export const ECO_STORE_PRODUCTS = [
     impact: 'Upcycled from 40+ non-recyclable chip wrappers & sachets',
     points: 200,
     priceInr: 160,
-    accentBg: 'bg-[#F0F9FF]',
+    accentBg: 'bg-[#ECFDF5]',
     iconName: 'layers',
   },
   {
@@ -82,7 +82,7 @@ export const ECO_STORE_PRODUCTS = [
     impact: 'Made from 400g clean office paper scrap',
     points: 150,
     priceInr: 120,
-    accentBg: 'bg-[#ECFEFF]',
+    accentBg: 'bg-[#F8FAFC]',
     iconName: 'book-open',
   },
 ];
