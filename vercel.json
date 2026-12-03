@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "cd dashboard && npm install && npm run build && cd .. && rm -rf vercel-dist && mkdir -p vercel-dist/dashboard/dist && cp index.html styles.css app.js vercel-dist/ && cp -R dashboard/dist/* vercel-dist/dashboard/dist/",
+  "outputDirectory": "vercel-dist",
+  "redirects": [
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard/dist/",
+      "permanent": false
+    }
+  ]
+}

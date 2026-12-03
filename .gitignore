@@ -1,0 +1,16 @@
+# Dependencies & build artifacts
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+vercel-dist/
+
+# Logs & environment files
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# macOS / Editor files
+.DS_Store
+.vscode/
+.idea/

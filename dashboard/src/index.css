@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0f172a;
+    background: linear-gradient(155deg, #ecfeff 0%, #e0f2fe 52%, #cffafe 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer components {
+  .pop-card {
+    @apply rounded-2xl border-2 border-black bg-white shadow-pop transition-all duration-200;
+  }
+
+  .pop-card-hover {
+    @apply rounded-2xl border-2 border-black bg-white shadow-pop transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-lg;
+  }
+
+  .pop-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-black font-bold text-black shadow-pop-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .pop-input {
+    @apply w-full rounded-xl border-2 border-black bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-slate-500 focus:bg-[#F0FDFA] focus:outline-none;
+  }
+}
+
+/* Simulated AI scanner laser beam */
+@keyframes scan-beam {
+  0% {
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+  100% {
+    top: 8%;
+  }
+}
+
+.animate-scan-beam {
+  animation: scan-beam 1.4s ease-in-out infinite;
+}
+
+/* Clean Certificate Printing */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  .print-only-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .print-certificate {
+    border: 3px solid #000000 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}
