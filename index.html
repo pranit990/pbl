@@ -18,16 +18,15 @@
       theme: {
         extend: {
           colors: {
-            cyanMain: '#06B6D4',
-            cyanHover: '#0891B2',
-            skyBlue: '#38BDF8',
-            greenBright: '#22C55E',
-            yellowBright: '#FACC15',
-            orangeBright: '#F97316',
-            orangeHover: '#EA580C',
-            redBright: '#EF4444',
-            heading: '#0F172A',
-            muted: '#475569',
+            ink: '#1E293B',
+            mintNav: '#C2ECEF',
+            iceCyan: '#E0F7FA',
+            dashCyan: '#E6F9FA',
+            pastelYellow: '#FDE68A',
+            softYellow: '#FEF08A',
+            coralPeach: '#FDBA74',
+            coralHover: '#F59E6C',
+            offWhite: '#F8FAFC',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -42,72 +41,74 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- React Widgets Styles & Custom Styles -->
-  <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css?v=neo1" />
+  <link rel="stylesheet" href="styles.css?v=neo1" />
 </head>
-<body class="bg-white text-heading antialiased selection:bg-[#E0F2FE] selection:text-[#0F172A]">
+<body class="bg-offWhite text-ink antialiased selection:bg-[#FDE68A] selection:text-[#1E293B]">
 
   <!-- =========================================================
-       TOP NAVIGATION BAR (CLEAN & MINIMAL)
+       TOP NAVIGATION BAR (PALE MINT-CYAN #C2ECEF + PILL NAV)
   ========================================================== -->
-  <header class="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <!-- Logo -->
+  <header class="sticky top-0 z-40 w-full border-b-2 border-ink bg-mintNav">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <!-- Brand Logo (Soft Coral-Peach Box) -->
       <a href="#" class="flex shrink-0 items-center gap-2.5 focus:outline-none">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyanMain text-white shadow-sm">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-coralPeach text-ink shadow-[2px_2px_0px_#1E293B]">
           <i data-lucide="recycle" class="h-5 w-5"></i>
         </span>
-        <span class="font-display text-xl font-bold tracking-tight text-heading">Cyclie</span>
+        <span class="font-display text-xl font-extrabold tracking-tight text-ink">Cyclie</span>
       </a>
 
-      <!-- Clean Links: Dashboard, Eco-Store -->
-      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 whitespace-nowrap lg:flex">
-        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#0284C7] transition hover:bg-[#E0F2FE]">Dashboard</a>
-        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#EA580C] transition hover:bg-[#FFF7ED]">Eco-Store</a>
+      <!-- Center White Pill Navigation Container -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 rounded-full border-2 border-ink bg-white px-2 py-1 shadow-[2px_2px_0px_#1E293B] whitespace-nowrap lg:flex">
+        <a href="#our-solution" data-i18n="sol.title" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Our Solution</a>
+        <a href="#waste-sorter" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Demo</a>
+        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-coralPeach">Eco-Store</a>
+        <a href="#faq" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">FAQ</a>
       </nav>
 
-      <!-- Right Controls: Language Switcher + Log In / Sign Up -->
-      <div class="hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
+      <!-- Right Controls: Language Switcher + Warm Yellow Dashboard + Auth -->
+      <div class="hidden shrink-0 items-center gap-2.5 whitespace-nowrap lg:flex">
         <div id="landing-lang-root"></div>
 
+        <a href="./dashboard/dist/" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-pastelYellow px-4 py-1.5 text-xs font-extrabold text-ink shadow-[3px_3px_0px_#1E293B]">
+          <i data-lucide="layout-dashboard" class="h-3.5 w-3.5"></i>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+
         <!-- Logged-Out Controls -->
-        <div id="nav-auth-logged-out" class="flex items-center gap-2.5">
-          <button type="button" data-open-auth="signin" data-i18n="auth.login" class="rounded-xl border border-skyBlue bg-white px-4 py-2 text-sm font-semibold text-heading transition hover:bg-[#F0F9FF]">
+        <div id="nav-auth-logged-out" class="flex items-center gap-2">
+          <button type="button" data-open-auth="signin" data-i18n="auth.login" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-full border-2 border-ink bg-white px-4 py-1.5 text-xs font-bold text-ink shadow-[3px_3px_0px_#1E293B]">
             Log In
           </button>
-          <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="rounded-xl bg-cyanMain px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyanHover">
+          <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-full border-2 border-ink bg-coralPeach px-4 py-1.5 text-xs font-bold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-coralHover">
             Sign Up
           </button>
         </div>
 
-        <!-- Logged-In Controls -->
-        <div id="nav-auth-logged-in" class="relative hidden items-center gap-2.5">
-          <button type="button" id="nav-dashboard-btn" class="inline-flex items-center gap-1.5 rounded-xl border border-skyBlue bg-[#E0F2FE] px-3.5 py-2 text-sm font-semibold text-heading transition hover:bg-skyBlue hover:text-white">
-            <i data-lucide="layout-dashboard" class="h-4 w-4 text-cyanMain"></i>
-            <span data-i18n="nav.dashboard">Dashboard</span>
-          </button>
-
-          <button type="button" id="profile-pill-btn" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white py-1 pl-1.5 pr-3 text-sm font-semibold text-heading transition hover:bg-[#F8FAFC]">
-            <span id="profile-avatar-initials" class="flex h-7 w-7 items-center justify-center rounded-full bg-cyanMain text-xs font-bold text-white">
+        <!-- Logged-In Profile Pill -->
+        <div id="nav-auth-logged-in" class="relative hidden items-center gap-2">
+          <button type="button" id="profile-pill-btn" aria-expanded="false" aria-haspopup="true" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] flex items-center gap-2 rounded-full border-2 border-ink bg-white py-1 pl-1.5 pr-3 text-xs font-bold text-ink shadow-[3px_3px_0px_#1E293B]">
+            <span id="profile-avatar-initials" class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-ink bg-coralPeach text-[11px] font-extrabold text-ink">
               AM
             </span>
-            <span id="profile-pill-name" class="max-w-[100px] truncate text-sm font-semibold text-heading">Aarav Mehta</span>
-            <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-muted"></i>
+            <span id="profile-pill-name" class="max-w-[96px] truncate">Aarav Mehta</span>
+            <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-ink"></i>
           </button>
 
           <!-- Profile Dropdown -->
-          <div id="profile-dropdown" class="absolute right-0 top-12 z-50 hidden w-64 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-lg">
-            <div class="border-b border-[#E2E8F0] px-3 py-2.5">
-              <p id="dropdown-user-name" class="truncate text-sm font-bold text-heading">Aarav Mehta</p>
-              <p id="dropdown-facility-name" class="mt-0.5 truncate text-xs font-semibold text-[#0284C7]">Greenwood Residency (RWA)</p>
-              <p id="dropdown-user-email" class="mt-0.5 truncate text-[11px] text-muted">aarav@greenwoodrwa.in</p>
+          <div id="profile-dropdown" class="absolute right-0 top-12 z-50 hidden w-64 rounded-2xl border-2 border-ink bg-white p-2 shadow-[4px_4px_0px_#1E293B]">
+            <div class="border-b-2 border-ink/15 px-3 py-2.5">
+              <p id="dropdown-user-name" class="truncate text-sm font-extrabold text-ink">Aarav Mehta</p>
+              <p id="dropdown-facility-name" class="mt-0.5 truncate text-xs font-bold text-ink/80">Greenwood Residency (RWA)</p>
+              <p id="dropdown-user-email" class="mt-0.5 truncate text-[11px] text-ink/70">aarav@greenwoodrwa.in</p>
             </div>
             <div class="mt-1.5 space-y-1">
-              <button type="button" id="dropdown-open-dashboard" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-heading transition hover:bg-[#F0F9FF]">
-                <i data-lucide="bar-chart-3" class="h-4 w-4 text-cyanMain"></i>
+              <button type="button" id="dropdown-open-dashboard" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-ink transition hover:bg-softYellow">
+                <i data-lucide="bar-chart-3" class="h-4 w-4 text-ink"></i>
                 <span data-i18n="auth.openDashboard">Open Dashboard</span>
               </button>
-              <button type="button" id="logout-btn" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-redBright transition hover:bg-[#FEF2F2]">
+              <button type="button" id="logout-btn" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-ink transition hover:bg-[#FEE2E2]">
                 <i data-lucide="log-out" class="h-4 w-4"></i>
                 <span data-i18n="auth.logout">Log Out</span>
               </button>
@@ -117,46 +118,48 @@
       </div>
 
       <!-- Mobile/Tablet Hamburger Button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-2 text-heading transition hover:bg-[#F0F9FF] lg:hidden">
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex items-center justify-center rounded-xl bg-white p-2 text-ink lg:hidden">
         <i data-lucide="menu" id="menu-icon-open" class="h-5 w-5"></i>
         <i data-lucide="x" id="menu-icon-close" class="hidden h-5 w-5"></i>
       </button>
     </div>
 
     <!-- Mobile/Tablet Drawer -->
-    <div id="mobile-menu" class="hidden border-t border-[#E2E8F0] bg-white px-4 pb-6 pt-4 lg:hidden">
+    <div id="mobile-menu" class="hidden border-t-2 border-ink bg-white px-4 pb-6 pt-4 lg:hidden">
       <nav class="flex flex-col space-y-1.5">
-        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-semibold text-[#0284C7] hover:bg-[#F0F9FF]">Dashboard</a>
-        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-semibold text-[#EA580C] hover:bg-[#FFF7ED]">Eco-Store</a>
+        <a href="#our-solution" data-i18n="sol.title" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-softYellow">Our Solution</a>
+        <a href="#waste-sorter" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-softYellow">Demo</a>
+        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-coralPeach/40">Eco-Store</a>
+        <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="mobile-nav-link rounded-xl border-2 border-ink bg-pastelYellow px-3 py-2.5 text-base font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">Dashboard</a>
       </nav>
 
-      <div class="mt-4 border-t border-[#E2E8F0] pt-4">
+      <div class="mt-4 border-t-2 border-ink/15 pt-4">
         <div id="landing-lang-mobile-root"></div>
       </div>
 
       <!-- Mobile Logged-Out Auth -->
-      <div id="mobile-auth-logged-out" class="mt-4 flex flex-col gap-2.5 border-t border-[#E2E8F0] pt-4">
-        <button type="button" data-open-auth="signin" data-i18n="auth.login" class="w-full rounded-xl border border-skyBlue bg-white px-4 py-2.5 text-center text-sm font-semibold text-heading">
+      <div id="mobile-auth-logged-out" class="mt-4 flex flex-col gap-2.5 border-t-2 border-ink/15 pt-4">
+        <button type="button" data-open-auth="signin" data-i18n="auth.login" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] w-full rounded-xl bg-white px-4 py-2.5 text-center text-sm font-bold text-ink">
           Log In
         </button>
-        <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="w-full rounded-xl bg-cyanMain px-4 py-2.5 text-center text-sm font-semibold text-white">
+        <button type="button" data-open-auth="signup" data-i18n="auth.signup" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] w-full rounded-xl bg-coralPeach px-4 py-2.5 text-center text-sm font-bold text-ink">
           Sign Up
         </button>
       </div>
 
       <!-- Mobile Logged-In Auth -->
-      <div id="mobile-auth-logged-in" class="mt-4 hidden flex-col gap-2.5 border-t border-[#E2E8F0] pt-4">
-        <div class="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
-          <span id="mobile-avatar-initials" class="flex h-8 w-8 items-center justify-center rounded-full bg-cyanMain text-xs font-bold text-white">AM</span>
+      <div id="mobile-auth-logged-in" class="mt-4 hidden flex-col gap-2.5 border-t-2 border-ink/15 pt-4">
+        <div class="flex items-center gap-3 rounded-xl border-2 border-ink bg-iceCyan px-3 py-2.5 shadow-[2px_2px_0px_#1E293B]">
+          <span id="mobile-avatar-initials" class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-coralPeach text-xs font-extrabold text-ink">AM</span>
           <div class="min-w-0 flex-1">
-            <p id="mobile-user-name" class="truncate text-sm font-bold text-heading">Aarav Mehta</p>
-            <p id="mobile-facility-name" class="truncate text-xs text-[#0284C7]">Greenwood Residency (RWA)</p>
+            <p id="mobile-user-name" class="truncate text-sm font-extrabold text-ink">Aarav Mehta</p>
+            <p id="mobile-facility-name" class="truncate text-xs font-semibold text-ink/80">Greenwood Residency (RWA)</p>
           </div>
         </div>
-        <button type="button" id="mobile-dashboard-btn" data-i18n="auth.openDashboard" class="w-full rounded-xl bg-cyanMain px-4 py-2.5 text-center text-sm font-semibold text-white">
+        <button type="button" id="mobile-dashboard-btn" data-i18n="auth.openDashboard" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] w-full rounded-xl bg-pastelYellow px-4 py-2.5 text-center text-sm font-bold text-ink">
           Open Dashboard
         </button>
-        <button type="button" id="mobile-logout-btn" data-i18n="auth.logout" class="w-full rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-2.5 text-center text-sm font-semibold text-redBright">
+        <button type="button" id="mobile-logout-btn" data-i18n="auth.logout" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] w-full rounded-xl bg-[#FEE2E2] px-4 py-2.5 text-center text-sm font-bold text-ink">
           Log Out
         </button>
       </div>
@@ -165,91 +168,95 @@
 
   <main>
     <!-- =========================================================
-         SECTION 1: WHAT THIS WEBSITE DOES (SHORT HERO)
+         SECTION 1: HERO (TURQUOISE-TEAL GRADIENT + YELLOW-CORAL HIGHLIGHT BOX)
     ========================================================== -->
-    <section class="bg-white py-16 sm:py-24">
+    <section class="hero-turquoise border-b-2 border-ink bg-gradient-to-br from-[#2AC3C8] to-[#22B8CF] py-16 sm:py-24">
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <div data-i18n="hero.badge" class="mb-6 inline-flex items-center rounded-full border border-yellowBright bg-[#FEF9C3] px-4 py-1.5 text-xs font-bold text-heading">
+        <div data-i18n="hero.badge" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] mb-6 inline-flex items-center rounded-full border-2 border-ink bg-softYellow px-4 py-1.5 text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
           Simple Waste &amp; Recycling
         </div>
 
-        <h1 class="font-display text-4xl font-extrabold tracking-tight text-heading sm:text-5xl lg:text-6xl lg:leading-[1.12]">
-          <span data-i18n="hero.headlinePrefix">Sort at the Source. Recycle Faster.</span>
-          <span data-i18n="hero.headlineHighlight" class="mt-2 block text-redBright">
-            Leave Nothing for the Landfill.
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl lg:leading-[1.15]">
+          <span data-i18n="hero.headlinePrefix" class="block">Sort at the Source. Recycle Faster.</span>
+          <span class="yellow-coral-grad mt-4 inline-block rounded-2xl border-2 border-ink bg-gradient-to-r from-[#FDE047] to-[#FB923C] px-5 py-2.5 text-ink shadow-[4px_4px_0px_#1E293B]">
+            <span data-i18n="hero.headlineHighlight">Leave Nothing for the Landfill.</span>
           </span>
         </h1>
 
-        <p data-i18n="hero.subheadline" class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        <p data-i18n="hero.subheadline" class="mx-auto mt-7 max-w-2xl rounded-2xl border-2 border-ink bg-white/95 px-5 py-3.5 text-base font-medium leading-relaxed text-ink shadow-[3px_3px_0px_#1E293B] sm:text-lg">
           A simple platform that connects homes, societies, and schools directly with local recyclers—and rewards you with Eco-Points for segregating waste.
         </p>
 
-        <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-          <a href="./dashboard/dist/" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyanMain px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cyanHover sm:w-auto">
+        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="./dashboard/dist/" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-pastelYellow px-6 py-3.5 text-sm font-extrabold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-softYellow sm:w-auto">
             <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
             <span data-i18n="hero.ctaTour">Open Dashboard</span>
           </a>
-          <a href="./dashboard/dist/#ecostore" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orangeBright px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orangeHover sm:w-auto">
+          <a href="./dashboard/dist/#ecostore" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-coralPeach px-6 py-3.5 text-sm font-extrabold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-coralHover sm:w-auto">
             <i data-lucide="shopping-bag" class="h-4 w-4"></i>
             <span data-i18n="hero.ctaDemo">Visit Eco-Store</span>
+          </a>
+          <a href="#waste-sorter" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-white px-6 py-3.5 text-sm font-extrabold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-[#F1F5F9] sm:w-auto">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+            <span>Explore Live Demo</span>
           </a>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SECTION 2: OUR SOLUTION (FOR COMMUNITIES & LANDFILLS)
+         SECTION 2: OUR SOLUTION (SOFT ICE-CYAN #E0F7FA)
     ========================================================== -->
-    <section id="our-solution" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
+    <section id="our-solution" class="border-b-2 border-ink bg-iceCyan py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <span data-i18n="sol.eyebrow" class="inline-flex items-center rounded-full border border-skyBlue bg-[#E0F2FE] px-3.5 py-1 text-xs font-bold text-[#0369A1]">
+          <span data-i18n="sol.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-white px-4 py-1 text-xs font-extrabold text-ink">
             For Communities &amp; Landfills
           </span>
-          <h2 data-i18n="sol.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          <h2 data-i18n="sol.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Our Solution
           </h2>
-          <p data-i18n="sol.subtitle" class="mt-2.5 text-base text-muted">
+          <p data-i18n="sol.subtitle" class="mt-2.5 text-base font-medium text-ink/85">
             Turning mixed city trash into clean recycling streams.
           </p>
         </div>
 
         <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <!-- Light Blue Card -->
-          <div class="bright-card border-2 border-skyBlue bg-[#F0F9FF] p-6">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-skyBlue text-white">
+          <!-- Card 1: Clean Dry Waste -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-mintNav text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="recycle" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="sol.c1Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="sol.c1Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Clean Dry Waste → Local Recyclers
             </h3>
-            <p data-i18n="sol.c1Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+            <p data-i18n="sol.c1Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Pre-sorted paper, plastic, metal, and e-waste go straight to kabadiwalas and licensed recyclers 3x faster.
             </p>
           </div>
 
-          <!-- Green Card -->
-          <div class="bright-card border-2 border-greenBright bg-[#F0FDF4] p-6">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-greenBright text-white">
+          <!-- Card 2: Wet Waste -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-pastelYellow text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="sprout" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="sol.c2Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="sol.c2Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Wet Waste → Local Compost
             </h3>
-            <p data-i18n="sol.c2Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+            <p data-i18n="sol.c2Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Kitchen and garden waste is composted on-site instead of rotting in landfills like Ghazipur.
             </p>
           </div>
 
-          <!-- Red / Orange Card -->
-          <div class="bright-card border-2 border-redBright bg-[#FFF7ED] p-6">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-redBright to-orangeBright text-white">
+          <!-- Card 3: Non-Recyclables -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-coralPeach text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="factory" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="sol.c3Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="sol.c3Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Non-Recyclables → Cement Kilns
             </h3>
-            <p data-i18n="sol.c3Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+            <p data-i18n="sol.c3Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Multi-layered wrappers are pooled and sent as fuel (RDF) to cement factories instead of dump yards.
             </p>
           </div>
@@ -258,58 +265,55 @@
     </section>
 
     <!-- =========================================================
-         SECTION 3: THE INDIVIDUAL SOLUTION (AT HOME)
+         SECTION 3: THE INDIVIDUAL SOLUTION (CRISP OFF-WHITE #F8FAFC)
     ========================================================== -->
-    <section id="individual-solution" class="border-t border-[#E2E8F0] bg-white py-16 sm:py-20">
+    <section id="individual-solution" class="border-b-2 border-ink bg-offWhite py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <span data-i18n="ind.eyebrow" class="inline-flex items-center rounded-full border border-greenBright bg-[#DCFCE7] px-3.5 py-1 text-xs font-bold text-[#15803D]">
+          <span data-i18n="ind.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-pastelYellow px-4 py-1 text-xs font-extrabold text-ink">
             The Individual Solution
           </span>
-          <h2 data-i18n="ind.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          <h2 data-i18n="ind.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             What YOU Can Do at Home
           </h2>
-          <p data-i18n="ind.subtitle" class="mt-2.5 text-base text-muted">
+          <p data-i18n="ind.subtitle" class="mt-2.5 text-base font-medium text-ink/85">
             Three simple steps that cut waste and reward your household.
           </p>
         </div>
 
         <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <!-- Yellow Action Card -->
-          <a href="./dashboard/dist/#sorter" class="bright-card block border-2 border-yellowBright bg-[#FEFCE8] p-6 focus:outline-none focus:ring-2 focus:ring-yellowBright">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-yellowBright text-heading">
+          <a href="./dashboard/dist/#sorter" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-softYellow p-6 focus:outline-none">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="split" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="ind.c1Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="ind.c1Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               4-Way Home Sorting
             </h3>
-            <p data-i18n="ind.c1Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+            <p data-i18n="ind.c1Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Separate wet, dry, sanitary, and hazardous waste at home.
             </p>
           </a>
 
-          <!-- Green Action Card -->
-          <a href="./dashboard/dist/#earnpoints" class="bright-card block border-2 border-greenBright bg-[#F0FDF4] p-6 focus:outline-none focus:ring-2 focus:ring-greenBright">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-greenBright text-white">
+          <a href="./dashboard/dist/#earnpoints" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-mintNav p-6 focus:outline-none">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="camera" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="ind.c2Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="ind.c2Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Snap a Photo &amp; Earn Points
             </h3>
-            <p data-i18n="ind.c2Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+            <p data-i18n="ind.c2Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Upload a quick photo of your segregated bins to earn Eco-Points.
             </p>
           </a>
 
-          <!-- Orange Action Card -->
-          <a href="./dashboard/dist/#ecostore" class="bright-card block border-2 border-orangeBright bg-[#FFF7ED] p-6 focus:outline-none focus:ring-2 focus:ring-orangeBright">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orangeBright text-white">
+          <a href="./dashboard/dist/#ecostore" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-coralPeach p-6 focus:outline-none">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="shopping-bag" class="h-5 w-5"></i>
             </span>
-            <h3 data-i18n="ind.c3Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="ind.c3Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Shop Plastic-Free &amp; Recycled
             </h3>
-            <p data-i18n="ind.c3Desc" class="mt-2 text-sm leading-relaxed text-heading/80">
+            <p data-i18n="ind.c3Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Redeem your points in our Eco-Store for recycled decor, notebooks, or zero-waste shampoo bars.
             </p>
           </a>
@@ -318,42 +322,42 @@
     </section>
 
     <!-- =========================================================
-         SECTION 4: WHY LANDFILLS GROW — BEFORE & AFTER STRIP
+         SECTION 4: WHY LANDFILLS GROW — BEFORE & AFTER (SOFT ICE-CYAN)
     ========================================================== -->
-    <section id="why-landfills-grow" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16">
+    <section id="why-landfills-grow" class="border-b-2 border-ink bg-iceCyan py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <span data-i18n="why.eyebrow" class="inline-flex items-center rounded-full border border-yellowBright bg-[#FEF9C3] px-3.5 py-1 text-xs font-bold text-heading">
+          <span data-i18n="why.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-white px-4 py-1 text-xs font-extrabold text-ink">
             Why It Matters
           </span>
-          <h2 data-i18n="why.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          <h2 data-i18n="why.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Why Landfills Grow
           </h2>
         </div>
 
         <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Left Card: The Problem (Soft Red Tint) -->
-          <div class="bright-card border-2 border-redBright bg-[#FEF2F2] p-6 sm:p-8">
-            <span data-i18n="why.beforeTag" class="inline-flex items-center rounded-full bg-redBright px-3 py-1 text-xs font-bold text-white">
+          <!-- Left Card: The Problem -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFE4E6] p-6 sm:p-8">
+            <span data-i18n="why.beforeTag" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-coralPeach px-3.5 py-1 text-xs font-extrabold text-ink">
               The Problem
             </span>
-            <h3 data-i18n="why.beforeTitle" class="font-display mt-4 text-xl font-bold text-heading">
+            <h3 data-i18n="why.beforeTitle" class="font-display mt-4 text-xl font-extrabold text-ink">
               What Happens Today
             </h3>
-            <p data-i18n="why.beforeDesc" class="mt-2.5 text-sm leading-relaxed text-heading/85">
+            <p data-i18n="why.beforeDesc" class="mt-2.5 text-sm font-medium leading-relaxed text-ink/90">
               When wet kitchen waste is thrown in the same bin as dry plastic and paper, everything gets dirty and spoiled. Recyclers can&apos;t use it, so it ends up piling up in landfills like Ghazipur.
             </p>
           </div>
 
-          <!-- Right Card: Our Fix (Soft Green Tint) -->
-          <div class="bright-card border-2 border-greenBright bg-[#F0FDF4] p-6 sm:p-8">
-            <span data-i18n="why.afterTag" class="inline-flex items-center rounded-full bg-greenBright px-3 py-1 text-xs font-bold text-white">
+          <!-- Right Card: Our Fix -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#CCFBF1] p-6 sm:p-8">
+            <span data-i18n="why.afterTag" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-pastelYellow px-3.5 py-1 text-xs font-extrabold text-ink">
               Our Fix
             </span>
-            <h3 data-i18n="why.afterTitle" class="font-display mt-4 text-xl font-bold text-heading">
+            <h3 data-i18n="why.afterTitle" class="font-display mt-4 text-xl font-extrabold text-ink">
               What Happens With Our Platform
             </h3>
-            <p data-i18n="why.afterDesc" class="mt-2.5 text-sm leading-relaxed text-heading/85">
+            <p data-i18n="why.afterDesc" class="mt-2.5 text-sm font-medium leading-relaxed text-ink/90">
               You sort waste at home before it leaves your door. Clean dry waste goes straight to local recyclers, wet waste becomes compost, and non-recyclable wrappers go to cement factories as fuel.
             </p>
           </div>
@@ -362,30 +366,30 @@
     </section>
 
     <!-- =========================================================
-         SECTION 5: LIVE INTERACTIVE DEMO — TRY THE WASTE SORTER
+         SECTION 5: LIVE INTERACTIVE DEMO — QUICK WASTE SORTER (OFF-WHITE)
     ========================================================== -->
-    <section id="waste-sorter" class="border-t border-[#E2E8F0] bg-white py-16">
+    <section id="waste-sorter" class="border-b-2 border-ink bg-offWhite py-16">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <span data-i18n="demo.eyebrow" class="inline-flex items-center rounded-full border border-skyBlue bg-[#E0F2FE] px-3.5 py-1 text-xs font-bold text-[#0369A1]">
+          <span data-i18n="demo.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-mintNav px-4 py-1 text-xs font-extrabold text-ink">
             Live Interactive Demo
           </span>
-          <h2 data-i18n="demo.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          <h2 data-i18n="demo.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Not Sure Which Bin? Try Our Quick Demo
           </h2>
-          <p data-i18n="demo.subtitle" class="mt-2.5 text-base text-muted">
+          <p data-i18n="demo.subtitle" class="mt-2.5 text-base font-medium text-ink/85">
             Click any everyday item below to see what happens to it.
           </p>
         </div>
 
-        <!-- 5 Colorful Clickable Buttons -->
+        <!-- 5 Neo-Brutalist Item Buttons -->
         <div id="demo-sorter-buttons" class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             data-demo-idx="1"
             data-i18n="demo.i1Name"
             aria-pressed="true"
-            class="demo-item-btn rounded-xl border-2 border-orangeBright bg-orangeBright px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-95"
+            class="demo-item-btn neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-xl bg-coralPeach px-4 py-2.5 text-sm font-extrabold text-ink"
           >
             Chips Packet
           </button>
@@ -394,7 +398,7 @@
             data-demo-idx="2"
             data-i18n="demo.i2Name"
             aria-pressed="false"
-            class="demo-item-btn rounded-xl border-2 border-greenBright bg-[#F0FDF4] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-greenBright hover:text-white"
+            class="demo-item-btn neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-ink hover:bg-softYellow"
           >
             Vegetable Peels
           </button>
@@ -403,7 +407,7 @@
             data-demo-idx="3"
             data-i18n="demo.i3Name"
             aria-pressed="false"
-            class="demo-item-btn rounded-xl border-2 border-skyBlue bg-[#F0F9FF] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-skyBlue hover:text-white"
+            class="demo-item-btn neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-ink hover:bg-mintNav"
           >
             Newspaper / Cardboard
           </button>
@@ -412,7 +416,7 @@
             data-demo-idx="4"
             data-i18n="demo.i4Name"
             aria-pressed="false"
-            class="demo-item-btn rounded-xl border-2 border-redBright bg-[#FEF2F2] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-redBright hover:text-white"
+            class="demo-item-btn neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-ink hover:bg-[#FECACA]"
           >
             Old Phone Charger
           </button>
@@ -421,43 +425,43 @@
             data-demo-idx="5"
             data-i18n="demo.i5Name"
             aria-pressed="false"
-            class="demo-item-btn rounded-xl border-2 border-cyanMain bg-[#ECFEFF] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-cyanMain hover:text-white"
+            class="demo-item-btn neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-ink hover:bg-iceCyan"
           >
             Glass Bottle
           </button>
         </div>
 
-        <!-- Clean Result Box -->
-        <div id="demo-sorter-result" class="bright-card mt-7 border-2 border-orangeBright bg-[#FFF7ED]/50 p-6 sm:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
-            <h3 id="demo-selected-name" data-i18n="demo.i1Name" class="font-display text-xl font-bold text-heading">
+        <!-- Result Box -->
+        <div id="demo-sorter-result" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] mt-7 bg-white p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink/15 pb-4">
+            <h3 id="demo-selected-name" data-i18n="demo.i1Name" class="font-display text-xl font-extrabold text-ink">
               Chips Packet
             </h3>
-            <span id="demo-selected-dot" class="h-3.5 w-3.5 rounded-full bg-orangeBright"></span>
+            <span id="demo-selected-dot" class="h-4 w-4 rounded-full border-2 border-ink bg-coralPeach"></span>
           </div>
 
           <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div class="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <p data-i18n="demo.labelBin" class="text-[11px] font-bold uppercase tracking-wider text-muted">
+            <div class="rounded-xl border-2 border-ink bg-offWhite p-4 shadow-[2px_2px_0px_#1E293B]">
+              <p data-i18n="demo.labelBin" class="text-[11px] font-extrabold uppercase tracking-wider text-ink/75">
                 Which Bin
               </p>
-              <p id="demo-result-bin" data-i18n="demo.i1Bin" class="mt-1.5 text-sm font-bold text-heading">
+              <p id="demo-result-bin" data-i18n="demo.i1Bin" class="mt-1.5 text-sm font-bold text-ink">
                 Dry Non-Recyclable Bin
               </p>
             </div>
-            <div class="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <p data-i18n="demo.labelWhere" class="text-[11px] font-bold uppercase tracking-wider text-muted">
+            <div class="rounded-xl border-2 border-ink bg-iceCyan p-4 shadow-[2px_2px_0px_#1E293B]">
+              <p data-i18n="demo.labelWhere" class="text-[11px] font-extrabold uppercase tracking-wider text-ink/75">
                 Where It Goes
               </p>
-              <p id="demo-result-where" data-i18n="demo.i1Where" class="mt-1.5 text-sm font-semibold text-heading">
+              <p id="demo-result-where" data-i18n="demo.i1Where" class="mt-1.5 text-sm font-bold text-ink">
                 Sent to a Cement Factory as Fuel — Zero Landfill!
               </p>
             </div>
-            <div class="rounded-xl border border-[#86EFAC] bg-[#F0FDF4] p-4">
-              <p data-i18n="demo.labelReward" class="text-[11px] font-bold uppercase tracking-wider text-[#15803D]">
+            <div class="rounded-xl border-2 border-ink bg-pastelYellow p-4 shadow-[2px_2px_0px_#1E293B]">
+              <p data-i18n="demo.labelReward" class="text-[11px] font-extrabold uppercase tracking-wider text-ink">
                 Your Reward
               </p>
-              <p id="demo-result-reward" data-i18n="demo.i1Reward" class="mt-1.5 text-sm font-bold text-heading">
+              <p id="demo-result-reward" data-i18n="demo.i1Reward" class="mt-1.5 text-sm font-bold text-ink">
                 Log this at home to earn +15 to +30 Eco-Points
               </p>
             </div>
@@ -467,65 +471,62 @@
     </section>
 
     <!-- =========================================================
-         SECTION 6: SIMPLE 3-STEP VISUAL FLOW (ECO-POINTS & STORE)
+         SECTION 6: HOW ECO-POINTS & ECO-STORE WORK (SOFT ICE-CYAN)
     ========================================================== -->
-    <section id="points-flow" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16">
+    <section id="points-flow" class="border-b-2 border-ink bg-iceCyan py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <span data-i18n="flow.eyebrow" class="inline-flex items-center rounded-full border border-yellowBright bg-[#FEF9C3] px-3.5 py-1 text-xs font-bold text-heading">
+          <span data-i18n="flow.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-pastelYellow px-4 py-1 text-xs font-extrabold text-ink">
             Eco-Points &amp; Eco-Store
           </span>
-          <h2 data-i18n="flow.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          <h2 data-i18n="flow.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             How Eco-Points &amp; Eco-Store Work
           </h2>
         </div>
 
         <div class="mt-10 flex flex-col items-stretch gap-4 md:flex-row md:items-center">
-          <!-- Step 1: Yellow -->
-          <div class="bright-card flex-1 border-2 border-yellowBright bg-[#FEFCE8] p-6">
-            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full bg-yellowBright text-base font-extrabold text-heading shadow-sm">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] flex-1 bg-white p-6">
+            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-softYellow text-base font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
               1
             </span>
-            <h3 data-i18n="flow.s1Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="flow.s1Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Sort &amp; Snap a Photo
             </h3>
-            <p data-i18n="flow.s1Desc" class="mt-2 text-sm leading-relaxed text-heading/85">
+            <p data-i18n="flow.s1Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Separate your home waste into clean bins and upload a quick photo on our website.
             </p>
           </div>
 
-          <div class="flex shrink-0 items-center justify-center text-cyanMain">
+          <div class="flex shrink-0 items-center justify-center text-ink">
             <i data-lucide="arrow-right" class="hidden h-6 w-6 md:block"></i>
             <i data-lucide="arrow-down" class="h-6 w-6 md:hidden"></i>
           </div>
 
-          <!-- Step 2: Green -->
-          <div class="bright-card flex-1 border-2 border-greenBright bg-[#F0FDF4] p-6">
-            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full bg-greenBright text-base font-extrabold text-white shadow-sm">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] flex-1 bg-white p-6">
+            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-mintNav text-base font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
               2
             </span>
-            <h3 data-i18n="flow.s2Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="flow.s2Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Earn Eco-Points
             </h3>
-            <p data-i18n="flow.s2Desc" class="mt-2 text-sm leading-relaxed text-heading/85">
+            <p data-i18n="flow.s2Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Our system verifies your photo and instantly adds Eco-Points to your wallet.
             </p>
           </div>
 
-          <div class="flex shrink-0 items-center justify-center text-orangeBright">
+          <div class="flex shrink-0 items-center justify-center text-ink">
             <i data-lucide="arrow-right" class="hidden h-6 w-6 md:block"></i>
             <i data-lucide="arrow-down" class="h-6 w-6 md:hidden"></i>
           </div>
 
-          <!-- Step 3: Orange -->
-          <div class="bright-card flex-1 border-2 border-orangeBright bg-[#FFF7ED] p-6">
-            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full bg-orangeBright text-base font-extrabold text-white shadow-sm">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] flex-1 bg-white p-6">
+            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-coralPeach text-base font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
               3
             </span>
-            <h3 data-i18n="flow.s3Title" class="font-display mt-4 text-lg font-bold text-heading">
+            <h3 data-i18n="flow.s3Title" class="font-display mt-4 text-lg font-extrabold text-ink">
               Shop or Publish
             </h3>
-            <p data-i18n="flow.s3Desc" class="mt-2 text-sm leading-relaxed text-heading/85">
+            <p data-i18n="flow.s3Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
               Use your points in the Eco-Store to get recycled decor, notebooks, or shampoo bars—or make your own recycled crafts and publish them for others to buy.
             </p>
           </div>
@@ -534,66 +535,63 @@
     </section>
 
     <!-- =========================================================
-         SECTION 7: QUICK FAQ ACCORDION (3 SIMPLE QUESTIONS)
+         SECTION 7: QUICK FAQ ACCORDION (CRISP OFF-WHITE)
     ========================================================== -->
-    <section id="faq" class="border-t border-[#E2E8F0] bg-white py-16">
+    <section id="faq" class="border-b-2 border-ink bg-offWhite py-16">
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div class="text-center">
-          <span data-i18n="faq.eyebrow" class="inline-flex items-center rounded-full border border-orangeBright bg-[#FFF7ED] px-3.5 py-1 text-xs font-bold text-[#C2410C]">
+          <span data-i18n="faq.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-coralPeach px-4 py-1 text-xs font-extrabold text-ink">
             Quick FAQ
           </span>
-          <h2 data-i18n="faq.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          <h2 data-i18n="faq.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Common Questions Answered Simply
           </h2>
         </div>
 
-        <div class="mt-10 space-y-3.5">
-          <!-- FAQ 1 -->
-          <div class="faq-item overflow-hidden rounded-2xl border-2 border-skyBlue bg-[#F0F9FF]/50">
+        <div class="mt-10 space-y-4">
+          <div class="faq-item neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] overflow-hidden bg-pastelYellow">
             <button
               type="button"
               aria-expanded="true"
-              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-heading transition hover:bg-[#F0F9FF]"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-extrabold text-ink transition"
             >
               <span data-i18n="faq.q1">Is this free for residents and students?</span>
-              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 rotate-180 text-cyanMain transition-transform duration-200"></i>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 rotate-180 text-ink transition-transform duration-200"></i>
             </button>
-            <div class="faq-panel border-t border-skyBlue/40 bg-white px-5 py-4">
-              <p data-i18n="faq.a1" class="text-sm leading-relaxed text-muted">
+            <div class="faq-panel border-t-2 border-ink bg-white px-5 py-4">
+              <p data-i18n="faq.a1" class="text-sm font-medium leading-relaxed text-ink/90">
                 Yes! Residents can sort waste, earn Eco-Points, and publish recycled crafts for free. Only large societies, schools, and offices pay a monthly plan for the tracking dashboard.
               </p>
             </div>
           </div>
 
-          <!-- FAQ 2 -->
-          <div class="faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+          <div class="faq-item neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] overflow-hidden bg-white">
             <button
               type="button"
               aria-expanded="false"
-              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-heading transition hover:bg-[#F8FAFC]"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-extrabold text-ink transition hover:bg-softYellow/40"
             >
               <span data-i18n="faq.q2">What happens to things that cannot be recycled, like chip packets?</span>
-              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-muted transition-transform duration-200"></i>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-ink transition-transform duration-200"></i>
             </button>
-            <div class="faq-panel hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
-              <p data-i18n="faq.a2" class="text-sm leading-relaxed text-muted">
+            <div class="faq-panel hidden border-t-2 border-ink bg-white px-5 py-4">
+              <p data-i18n="faq.a2" class="text-sm font-medium leading-relaxed text-ink/90">
                 When kept dry and clean, multi-layered wrappers are collected from nearby buildings and sent to cement factories to be used as industrial fuel (RDF) instead of going to a landfill.
               </p>
             </div>
           </div>
 
-          <!-- FAQ 3 -->
-          <div class="faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+          <div class="faq-item neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] overflow-hidden bg-white">
             <button
               type="button"
               aria-expanded="false"
-              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-heading transition hover:bg-[#F8FAFC]"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-extrabold text-ink transition hover:bg-softYellow/40"
             >
               <span data-i18n="faq.q3">Can I really sell or publish my own recycled crafts?</span>
-              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-muted transition-transform duration-200"></i>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-ink transition-transform duration-200"></i>
             </button>
-            <div class="faq-panel hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
-              <p data-i18n="faq.a3" class="text-sm leading-relaxed text-muted">
+            <div class="faq-panel hidden border-t-2 border-ink bg-white px-5 py-4">
+              <p data-i18n="faq.a3" class="text-sm font-medium leading-relaxed text-ink/90">
                 Yes! Go to the Eco-Store, click &apos;+ Publish Recycled Item&apos;, upload a photo of what you made, and it goes live right away.
               </p>
             </div>
@@ -604,100 +602,100 @@
   </main>
 
   <!-- =========================================================
-       SHORT & TIDY FOOTER
+       FOOTER (PALE MINT-CYAN #C2ECEF)
   ========================================================== -->
-  <footer class="border-t border-[#E2E8F0] bg-[#F8FAFC] text-muted">
+  <footer class="bg-mintNav text-ink">
     <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
         <div>
           <a href="#" class="flex items-center gap-2.5">
-            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyanMain text-white">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl border-2 border-ink bg-coralPeach text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="recycle" class="h-4 w-4"></i>
             </span>
-            <span class="font-display text-lg font-bold text-heading">Cyclie</span>
+            <span class="font-display text-lg font-extrabold text-ink">Cyclie</span>
           </a>
-          <p data-i18n="footer.mission" class="mt-2 max-w-md text-xs leading-relaxed text-muted">
+          <p data-i18n="footer.mission" class="mt-2 max-w-md text-xs font-semibold leading-relaxed text-ink/85">
             Connecting homes, societies, and schools directly with local recyclers.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-sm font-medium">
-          <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="text-[#0284C7] hover:underline">Dashboard</a>
-          <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="text-[#EA580C] hover:underline">Eco-Store</a>
-          <button type="button" data-open-modal="privacy" data-i18n="footer.privacy" class="hover:text-heading">Privacy Policy</button>
-          <button type="button" data-open-modal="terms" data-i18n="footer.terms" class="hover:text-heading">Terms of Service</button>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+          <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-full bg-pastelYellow px-3.5 py-1.5 text-ink">Dashboard</a>
+          <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-full bg-coralPeach px-3.5 py-1.5 text-ink">Eco-Store</a>
+          <button type="button" data-open-modal="privacy" data-i18n="footer.privacy" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-full bg-white px-3.5 py-1.5 text-ink">Privacy Policy</button>
+          <button type="button" data-open-modal="terms" data-i18n="footer.terms" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] rounded-full bg-white px-3.5 py-1.5 text-ink">Terms of Service</button>
         </div>
       </div>
 
-      <div class="mt-6 border-t border-[#E2E8F0] pt-6 text-xs text-muted">
+      <div class="mt-6 border-t-2 border-ink/20 pt-6 text-xs font-bold text-ink/80">
         <p data-i18n="footer.copyright">© 2026 Cyclie. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       AUTH MODAL
+       AUTH MODAL (NEO-BRUTALIST)
   ========================================================== -->
-  <div id="auth-modal" role="dialog" aria-modal="true" aria-label="Account Authentication" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/40 p-4 backdrop-blur-sm">
-    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 text-heading shadow-xl sm:p-8">
-      <button id="auth-close-btn" type="button" aria-label="Close auth modal" class="absolute right-4 top-4 rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-muted hover:bg-[#F8FAFC]">
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-label="Account Authentication" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E293B]/45 p-4 backdrop-blur-sm">
+    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border-2 border-ink bg-white p-6 text-ink shadow-[6px_6px_0px_#1E293B] sm:p-8">
+      <button id="auth-close-btn" type="button" aria-label="Close auth modal" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] absolute right-4 top-4 rounded-lg bg-white p-1.5 text-ink">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
       <div class="flex items-center gap-2.5">
-        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyanMain text-white">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl border-2 border-ink bg-coralPeach text-ink shadow-[2px_2px_0px_#1E293B]">
           <i data-lucide="recycle" class="h-4 w-4"></i>
         </span>
-        <span class="font-display text-lg font-bold text-heading">Cyclie</span>
+        <span class="font-display text-lg font-extrabold text-ink">Cyclie</span>
       </div>
 
-      <div class="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1">
-        <button type="button" id="tab-signin" data-auth-tab="signin" data-i18n="auth.signInTitle" class="rounded-lg bg-cyanMain px-3 py-2 text-xs font-semibold text-white transition">
+      <div class="mt-5 grid grid-cols-2 gap-1.5 rounded-xl border-2 border-ink bg-offWhite p-1">
+        <button type="button" id="tab-signin" data-auth-tab="signin" data-i18n="auth.signInTitle" class="rounded-lg border-2 border-ink bg-pastelYellow px-3 py-2 text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B] transition">
           Sign In
         </button>
-        <button type="button" id="tab-signup" data-auth-tab="signup" data-i18n="auth.signUpTitle" class="rounded-lg px-3 py-2 text-xs font-semibold text-muted transition hover:text-heading">
+        <button type="button" id="tab-signup" data-auth-tab="signup" data-i18n="auth.signUpTitle" class="rounded-lg px-3 py-2 text-xs font-bold text-ink transition hover:bg-white">
           Sign Up
         </button>
       </div>
 
       <form id="signin-form" class="mt-5 space-y-3.5">
         <div>
-          <label for="signin-email" data-i18n="auth.email" class="mb-1 block text-xs font-semibold text-heading">Email</label>
-          <input id="signin-email" type="email" required placeholder="you@society.org" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <label for="signin-email" data-i18n="auth.email" class="mb-1 block text-xs font-bold text-ink">Email</label>
+          <input id="signin-email" type="email" required placeholder="you@society.org" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
         </div>
         <div>
-          <label for="signin-password" data-i18n="auth.password" class="mb-1 block text-xs font-semibold text-heading">Password</label>
-          <input id="signin-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <label for="signin-password" data-i18n="auth.password" class="mb-1 block text-xs font-bold text-ink">Password</label>
+          <input id="signin-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
         </div>
-        <button type="submit" data-i18n="auth.submitSignIn" class="w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyanHover">
+        <button type="submit" data-i18n="auth.submitSignIn" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] w-full rounded-xl bg-coralPeach px-4 py-3 text-sm font-extrabold text-ink hover:bg-coralHover">
           Sign In
         </button>
       </form>
 
       <form id="signup-form" class="mt-5 hidden space-y-3">
         <div>
-          <label for="signup-name" data-i18n="auth.fullName" class="mb-1 block text-xs font-semibold text-heading">Full Name</label>
-          <input id="signup-name" type="text" required placeholder="Priya Sharma" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <label for="signup-name" data-i18n="auth.fullName" class="mb-1 block text-xs font-bold text-ink">Full Name</label>
+          <input id="signup-name" type="text" required placeholder="Priya Sharma" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
         </div>
         <div>
-          <label for="signup-facility" data-i18n="auth.facilityName" class="mb-1 block text-xs font-semibold text-heading">Society / School Name</label>
-          <input id="signup-facility" type="text" required placeholder="Sunrise Enclave RWA" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <label for="signup-facility" data-i18n="auth.facilityName" class="mb-1 block text-xs font-bold text-ink">Society / School Name</label>
+          <input id="signup-facility" type="text" required placeholder="Sunrise Enclave RWA" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
         </div>
         <div>
-          <label for="signup-email" data-i18n="auth.email" class="mb-1 block text-xs font-semibold text-heading">Email</label>
-          <input id="signup-email" type="email" required placeholder="priya@sunrise.org" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <label for="signup-email" data-i18n="auth.email" class="mb-1 block text-xs font-bold text-ink">Email</label>
+          <input id="signup-email" type="email" required placeholder="priya@sunrise.org" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
         </div>
         <div>
-          <label for="signup-password" data-i18n="auth.password" class="mb-1 block text-xs font-semibold text-heading">Password</label>
-          <input id="signup-password" type="password" required minlength="4" placeholder="Create password" class="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-heading focus:border-cyanMain focus:outline-none" />
+          <label for="signup-password" data-i18n="auth.password" class="mb-1 block text-xs font-bold text-ink">Password</label>
+          <input id="signup-password" type="password" required minlength="4" placeholder="Create password" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
         </div>
-        <button type="submit" data-i18n="auth.submitSignUp" class="w-full rounded-xl bg-cyanMain px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyanHover">
+        <button type="submit" data-i18n="auth.submitSignUp" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] w-full rounded-xl bg-coralPeach px-4 py-3 text-sm font-extrabold text-ink hover:bg-coralHover">
           Create Account
         </button>
       </form>
 
-      <div class="mt-5 border-t border-[#E2E8F0] pt-4">
-        <button type="button" id="quick-demo-login-btn" class="flex w-full items-center justify-center gap-2 rounded-xl border border-greenBright bg-[#F0FDF4] px-4 py-2.5 text-xs font-bold text-[#15803D] transition hover:bg-greenBright hover:text-white">
+      <div class="mt-5 border-t-2 border-ink/15 pt-4">
+        <button type="button" id="quick-demo-login-btn" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] flex w-full items-center justify-center gap-2 rounded-xl bg-pastelYellow px-4 py-2.5 text-xs font-extrabold text-ink hover:bg-softYellow">
           <i data-lucide="zap" class="h-3.5 w-3.5"></i>
           <span data-i18n="auth.quickDemo">Quick Demo Login</span>
         </button>
@@ -708,22 +706,22 @@
   <!-- =========================================================
        LEGAL MODAL
   ========================================================== -->
-  <div id="app-modal" role="dialog" aria-modal="true" aria-label="Cyclie Information Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/40 p-4 backdrop-blur-sm">
-    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 text-heading shadow-xl sm:p-8">
-      <button id="modal-close-btn" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-muted hover:bg-[#F8FAFC]">
+  <div id="app-modal" role="dialog" aria-modal="true" aria-label="Cyclie Information Modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E293B]/45 p-4 backdrop-blur-sm">
+    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border-2 border-ink bg-white p-6 text-ink shadow-[6px_6px_0px_#1E293B] sm:p-8">
+      <button id="modal-close-btn" type="button" aria-label="Close modal" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] absolute right-4 top-4 rounded-lg bg-white p-1.5 text-ink">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
       <div id="modal-privacy" class="modal-panel hidden">
-        <h3 data-i18n="footer.privacy" class="font-display text-xl font-bold text-heading">Privacy Policy</h3>
-        <p class="mt-3 text-sm leading-relaxed text-muted">
+        <h3 data-i18n="footer.privacy" class="font-display text-xl font-extrabold text-ink">Privacy Policy</h3>
+        <p class="mt-3 text-sm font-medium leading-relaxed text-ink/85">
           Cyclie collects only the building waste logs, pickup schedules, and contact details required to coordinate recycling and compliance certificates.
         </p>
       </div>
 
       <div id="modal-terms" class="modal-panel hidden">
-        <h3 data-i18n="footer.terms" class="font-display text-xl font-bold text-heading">Terms of Service</h3>
-        <p class="mt-3 text-sm leading-relaxed text-muted">
+        <h3 data-i18n="footer.terms" class="font-display text-xl font-extrabold text-ink">Terms of Service</h3>
+        <p class="mt-3 text-sm font-medium leading-relaxed text-ink/85">
           Subscriptions are billed monthly per building or campus. Pickups follow local source-segregation guidelines.
         </p>
       </div>
@@ -735,7 +733,7 @@
   ========================================================== -->
   <div id="toast-container" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
-  <script src="app.js"></script>
-  <script type="module" src="./dashboard/dist/widgets/landing-widgets.js"></script>
+  <script src="app.js?v=neo1"></script>
+  <script type="module" src="./dashboard/dist/widgets/landing-widgets.js?v=neo1"></script>
 </body>
 </html>

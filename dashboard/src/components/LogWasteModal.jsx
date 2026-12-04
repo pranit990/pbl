@@ -63,23 +63,23 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
             role="dialog"
             aria-modal="true"
             aria-label={t('dash.logWasteBtn')}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E2E8F0] bg-white p-6 shadow-xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l-2 border-[#1E293B] bg-white p-6 shadow-xl"
           >
-            <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-4">
+            <div className="flex items-start justify-between border-b-2 border-[#1E293B] pb-4">
               <div>
-                <span className="inline-block rounded-full bg-[#ECFEFF] px-3 py-0.5 text-[11px] font-semibold text-[#0E7490]">
+                <span className="inline-block rounded-full bg-[#E0F7FA] px-3 py-0.5 text-[11px] font-semibold text-[#1E293B]">
                   Daily Entry
                 </span>
-                <h2 className="font-display mt-2 text-xl font-bold text-[#0F172A]">
+                <h2 className="font-display mt-2 text-xl font-bold text-[#1E293B]">
                   {t('dash.logWasteBtn')}
                 </h2>
-                <p className="mt-0.5 text-xs text-[#475569]">{facilityName}</p>
+                <p className="mt-0.5 text-xs text-[#1E293B]/80">{facilityName}</p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close slide-over"
-                className="rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:bg-[#F8FAFC]"
+                className="rounded-xl border-2 border-[#1E293B] bg-white p-2 text-[#1E293B]/80 hover:bg-[#F8FAFC]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -87,7 +87,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
 
             <form onSubmit={handleSubmit} className="mt-5 flex flex-1 flex-col gap-4 overflow-y-auto pr-1">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">Date</label>
+                <label className="mb-1.5 block text-xs font-semibold text-[#1E293B]">Date</label>
                 <input
                   type="date"
                   required
@@ -98,7 +98,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                <label className="mb-1.5 block text-xs font-semibold text-[#1E293B]">
                   Waste Category
                 </label>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -112,8 +112,8 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
                         onClick={() => setCategory(cat)}
                         className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all ${
                           active
-                            ? 'border-[#06B6D4] bg-[#ECFEFF] text-[#0E7490]'
-                            : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]'
+                            ? 'border-2 border-[#1E293B] bg-[#FDE68A] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                            : 'border-2 border-[#1E293B] bg-white text-[#1E293B]/80 hover:bg-[#F8FAFC]'
                         }`}
                       >
                         <span
@@ -128,7 +128,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                <label className="mb-1.5 block text-xs font-semibold text-[#1E293B]">
                   Material Sub-type
                 </label>
                 <select
@@ -145,7 +145,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                <label className="mb-1.5 block text-xs font-semibold text-[#1E293B]">
                   Weight (kg)
                 </label>
                 <input
@@ -161,7 +161,7 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                <label className="mb-1.5 block text-xs font-semibold text-[#1E293B]">
                   Notes (Optional)
                 </label>
                 <textarea
@@ -173,14 +173,14 @@ export default function LogWasteModal({ isOpen, onClose, onAddLog, facilityName 
                 />
               </div>
 
-              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs font-medium text-[#475569]">
-                Destination: <strong className="text-[#0F172A]">{CATEGORY_META[category].route}</strong>
+              <div className="rounded-xl border-2 border-[#1E293B] bg-[#F8FAFC] p-3 text-xs font-medium text-[#1E293B]/80">
+                Destination: <strong className="text-[#1E293B]">{CATEGORY_META[category].route}</strong>
               </div>
 
               <div className="mt-auto pt-4">
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#06B6D4] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0891B2]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FDBA74] border-2 border-[#1E293B] text-[#1E293B] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#F59E6C]"
                 >
                   <PlusCircle className="h-4 w-4" />
                   Save Log &amp; Recalculate

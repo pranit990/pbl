@@ -4,29 +4,29 @@ export const BRAND_NAME = 'Cyclie';
 export const CATEGORY_META = {
   'Dry Recyclable': {
     short: 'Dry',
-    color: '#38BDF8', // Bright Light Blue / Cyan
-    badgeBg: 'bg-[#E0F2FE] text-[#0369A1]',
+    color: '#14B8A6', // Teal
+    badgeBg: 'border-2 border-[#1E293B] bg-[#CCFBF1] text-[#1E293B]',
     route: 'Direct to Verified Recycler',
     co2Factor: 2.1,
   },
   'Wet Compostable': {
     short: 'Wet',
-    color: '#22C55E', // Bright Green
-    badgeBg: 'bg-[#DCFCE7] text-[#15803D]',
+    color: '#FACC15', // Warm Yellow
+    badgeBg: 'border-2 border-[#1E293B] bg-[#FEF08A] text-[#1E293B]',
     route: 'On-Site Aerobic Composting / Biogas',
     co2Factor: 0.8,
   },
   'Non-Recyclable MLP/RDF': {
     short: 'RDF',
-    color: '#F97316', // Vibrant Orange
-    badgeBg: 'bg-[#FFEDD5] text-[#C2410C]',
+    color: '#FB923C', // Coral
+    badgeBg: 'border-2 border-[#1E293B] bg-[#FFEDD5] text-[#1E293B]',
     route: 'Pooled for Cement Kiln Co-Processing (RDF)',
     co2Factor: 1.4,
   },
   'Mixed/Contaminated': {
     short: 'Mixed',
-    color: '#EF4444', // Bright Red
-    badgeBg: 'bg-[#FEE2E2] text-[#B91C1C]',
+    color: '#1E293B', // Deep Ink
+    badgeBg: 'border-2 border-[#1E293B] bg-[#E2E8F0] text-[#1E293B]',
     route: 'Municipal Landfill (Minimize to 0%)',
     co2Factor: 0,
   },

@@ -56,20 +56,20 @@ export default function LanguageSwitcher({ compact = false, align = 'auto' }) {
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label="Select Language"
-        className="inline-flex items-center gap-1.5 rounded-xl border border-[#38BDF8] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#06B6D4] hover:bg-[#F0F9FF] sm:text-sm"
+        className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3 py-1.5 text-xs font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B] transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-[#FEF08A] hover:shadow-[3px_3px_0px_#1E293B] sm:text-sm"
       >
-        <Globe className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+        <Globe className="h-4 w-4 shrink-0 text-[#1E293B]" />
         <span className="max-w-[92px] truncate">
           {compact ? currentLanguage.nativeName : currentLanguage.nativeName}
         </span>
-        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
+        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#1E293B]" />
       </button>
 
       {open && (
         <div
           role="listbox"
           aria-label="Available Languages"
-          className={`absolute top-11 z-50 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E2E8F0] bg-white p-1.5 shadow-lg ${
+          className={`absolute top-11 z-50 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border-2 border-[#1E293B] bg-white p-1.5 shadow-[4px_4px_0px_#1E293B] ${
             resolvedAlign === 'left' ? 'left-0' : 'right-0'
           }`}
         >
@@ -88,15 +88,15 @@ export default function LanguageSwitcher({ compact = false, align = 'auto' }) {
                   }}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition ${
                     isSelected
-                      ? 'bg-[#ECFEFF] font-semibold text-[#0E7490]'
-                      : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+                      ? 'border-2 border-[#1E293B] bg-[#FDE68A] font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                      : 'border-2 border-transparent font-semibold text-[#1E293B] hover:bg-[#E0F7FA]'
                   }`}
                 >
                   <span className="flex items-center gap-2">
-                    <span className="font-semibold">{item.nativeName}</span>
-                    <span className="text-[11px] text-[#475569]">({item.englishName})</span>
+                    <span className="font-bold">{item.nativeName}</span>
+                    <span className="text-[11px] text-[#1E293B]/75">({item.englishName})</span>
                   </span>
-                  {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-[#06B6D4]" />}
+                  {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-[#1E293B]" />}
                 </button>
               );
             })}

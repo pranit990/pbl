@@ -1,18 +1,18 @@
 /* ==========================================================================
-   Cyclie Vibrant Multi-Color Eco-SaaS Design System
+   Cyclie Soft Neo-Brutalist Design System
    ========================================================================== */
 
 :root {
-  --bg-white: #ffffff;
-  --bg-canvas: #f8fafc;
-  --accent-cyan: #06b6d4;
-  --accent-sky: #38bdf8;
-  --accent-green: #22c55e;
-  --accent-yellow: #facc15;
-  --accent-orange: #f97316;
-  --accent-red: #ef4444;
-  --text-heading: #0f172a;
-  --text-body: #475569;
+  --ink: #1e293b;
+  --mint-nav: #c2ecef;
+  --turquoise-from: #2ac3c8;
+  --turquoise-to: #22b8cf;
+  --ice-cyan: #e0f7fa;
+  --off-white: #f8fafc;
+  --pastel-yellow: #fde68a;
+  --pastel-yellow-soft: #fef08a;
+  --coral-peach: #fdba74;
+  --coral-peach-hover: #f59e6c;
 }
 
 html {
@@ -22,8 +22,8 @@ html {
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--text-heading);
-  background-color: var(--bg-white);
+  color: var(--ink);
+  background-color: var(--off-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -33,16 +33,50 @@ h1, h2, h3, h4, .font-display {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.bright-card {
-  background-color: #ffffff;
-  border-radius: 1rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.hero-turquoise {
+  background: linear-gradient(135deg, #2ac3c8 0%, #22b8cf 100%);
 }
 
-.bright-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
+.yellow-coral-grad {
+  background: linear-gradient(90deg, #fde047 0%, #fb923c 100%);
+}
+
+.neo-card {
+  border: 2px solid #1e293b;
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0px #1e293b;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.neo-card-press:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #1e293b;
+}
+
+.neo-card-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1e293b;
+}
+
+.neo-btn {
+  border: 2px solid #1e293b;
+  box-shadow: 3px 3px 0px #1e293b;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.neo-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1e293b;
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1e293b;
+}
+
+.neo-pill {
+  border: 2px solid #1e293b;
+  box-shadow: 2px 2px 0px #1e293b;
 }
 
 .modal-panel-animate {
@@ -64,7 +98,8 @@ h1, h2, h3, h4, .font-display {
   html {
     scroll-behavior: auto;
   }
-  .bright-card,
+  .neo-card,
+  .neo-btn,
   .modal-panel-animate {
     transition: none !important;
     animation: none !important;

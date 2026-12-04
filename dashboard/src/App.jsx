@@ -575,7 +575,7 @@ export default function App() {
         ecoPoints={ecoState.points}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col bg-[#E6F9FA]">
         <Header
           activeTab={activeTab}
           facilityId={appState.activeFacilityId}
@@ -691,18 +691,18 @@ export default function App() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 40 }}
               transition={{ duration: 0.2 }}
-              className={`pointer-events-auto flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold text-[#0F172A] shadow-lg ${
+              className={`pointer-events-auto flex items-center gap-2.5 rounded-xl border-2 border-[#1E293B] px-4 py-3 text-xs font-extrabold text-[#1E293B] shadow-[4px_4px_0px_#1E293B] ${
                 t.tone === 'info'
-                  ? 'border-[#38BDF8] bg-[#F0F9FF]'
-                  : 'border-[#22C55E] bg-white'
+                  ? 'bg-[#C2ECEF]'
+                  : 'bg-[#FDE68A]'
               }`}
             >
               {t.tone === 'info' ? (
-                <Info className="h-4 w-4 shrink-0 text-[#0284C7]" />
+                <Info className="h-4 w-4 shrink-0 text-[#1E293B]" />
               ) : t.message.includes('Reset') ? (
-                <RotateCcw className="h-4 w-4 shrink-0 text-[#F97316]" />
+                <RotateCcw className="h-4 w-4 shrink-0 text-[#1E293B]" />
               ) : (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22C55E]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1E293B]" />
               )}
               <span>{t.message}</span>
             </motion.div>

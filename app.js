@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const palette =
       variant === 'info'
-        ? 'border border-[#38BDF8] bg-[#F0F9FF] text-[#0369A1] shadow-lg'
-        : 'border border-[#22C55E] bg-white text-[#0F172A] shadow-lg';
+        ? 'border-2 border-[#1E293B] bg-[#C2ECEF] text-[#1E293B] shadow-[3px_3px_0px_#1E293B]'
+        : 'border-2 border-[#1E293B] bg-[#FDE68A] text-[#1E293B] shadow-[3px_3px_0px_#1E293B]';
 
     const iconName = variant === 'info' ? 'log-out' : 'check-circle-2';
 
@@ -102,10 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
   ---------------------------------------------------------- */
   const demoSorterMeta = {
     1: {
-      activeBtn: 'border-orangeBright bg-orangeBright text-white',
-      idleBtn: 'border-orangeBright bg-[#FFF7ED] text-heading hover:bg-orangeBright hover:text-white',
-      box: 'bright-card mt-7 border-2 border-orangeBright bg-[#FFF7ED]/50 p-6 sm:p-7',
-      dot: 'h-3.5 w-3.5 rounded-full bg-orangeBright',
+      activeBtn: 'bg-coralPeach text-ink',
+      idleBtn: 'bg-white text-ink hover:bg-softYellow',
+      box: 'neo-card mt-7 bg-white p-6 sm:p-7',
+      dot: 'h-4 w-4 rounded-full border-2 border-ink bg-coralPeach',
       keys: ['demo.i1Name', 'demo.i1Bin', 'demo.i1Where', 'demo.i1Reward'],
       fallback: {
         name: 'Chips Packet',
@@ -115,10 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     },
     2: {
-      activeBtn: 'border-greenBright bg-greenBright text-white',
-      idleBtn: 'border-greenBright bg-[#F0FDF4] text-heading hover:bg-greenBright hover:text-white',
-      box: 'bright-card mt-7 border-2 border-greenBright bg-[#F0FDF4]/60 p-6 sm:p-7',
-      dot: 'h-3.5 w-3.5 rounded-full bg-greenBright',
+      activeBtn: 'bg-pastelYellow text-ink',
+      idleBtn: 'bg-white text-ink hover:bg-softYellow',
+      box: 'neo-card mt-7 bg-white p-6 sm:p-7',
+      dot: 'h-4 w-4 rounded-full border-2 border-ink bg-pastelYellow',
       keys: ['demo.i2Name', 'demo.i2Bin', 'demo.i2Where', 'demo.i2Reward'],
       fallback: {
         name: 'Vegetable Peels',
@@ -128,10 +128,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     },
     3: {
-      activeBtn: 'border-skyBlue bg-skyBlue text-white',
-      idleBtn: 'border-skyBlue bg-[#F0F9FF] text-heading hover:bg-skyBlue hover:text-white',
-      box: 'bright-card mt-7 border-2 border-skyBlue bg-[#F0F9FF]/60 p-6 sm:p-7',
-      dot: 'h-3.5 w-3.5 rounded-full bg-skyBlue',
+      activeBtn: 'bg-mintNav text-ink',
+      idleBtn: 'bg-white text-ink hover:bg-mintNav',
+      box: 'neo-card mt-7 bg-white p-6 sm:p-7',
+      dot: 'h-4 w-4 rounded-full border-2 border-ink bg-mintNav',
       keys: ['demo.i3Name', 'demo.i3Bin', 'demo.i3Where', 'demo.i3Reward'],
       fallback: {
         name: 'Newspaper / Cardboard',
@@ -141,10 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     },
     4: {
-      activeBtn: 'border-redBright bg-redBright text-white',
-      idleBtn: 'border-redBright bg-[#FEF2F2] text-heading hover:bg-redBright hover:text-white',
-      box: 'bright-card mt-7 border-2 border-redBright bg-[#FEF2F2]/60 p-6 sm:p-7',
-      dot: 'h-3.5 w-3.5 rounded-full bg-redBright',
+      activeBtn: 'bg-[#FCA5A5] text-ink',
+      idleBtn: 'bg-white text-ink hover:bg-[#FECACA]',
+      box: 'neo-card mt-7 bg-white p-6 sm:p-7',
+      dot: 'h-4 w-4 rounded-full border-2 border-ink bg-[#FCA5A5]',
       keys: ['demo.i4Name', 'demo.i4Bin', 'demo.i4Where', 'demo.i4Reward'],
       fallback: {
         name: 'Old Phone Charger',
@@ -154,10 +154,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     },
     5: {
-      activeBtn: 'border-cyanMain bg-cyanMain text-white',
-      idleBtn: 'border-cyanMain bg-[#ECFEFF] text-heading hover:bg-cyanMain hover:text-white',
-      box: 'bright-card mt-7 border-2 border-cyanMain bg-[#ECFEFF]/60 p-6 sm:p-7',
-      dot: 'h-3.5 w-3.5 rounded-full bg-cyanMain',
+      activeBtn: 'bg-[#99F6E4] text-ink',
+      idleBtn: 'bg-white text-ink hover:bg-iceCyan',
+      box: 'neo-card mt-7 bg-white p-6 sm:p-7',
+      dot: 'h-4 w-4 rounded-full border-2 border-ink bg-[#99F6E4]',
       keys: ['demo.i5Name', 'demo.i5Bin', 'demo.i5Where', 'demo.i5Reward'],
       fallback: {
         name: 'Glass Bottle',
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!bCfg) return;
       const isSelected = String(bIdx) === String(idx);
       btn.setAttribute('aria-pressed', String(isSelected));
-      btn.className = `demo-item-btn rounded-xl border-2 px-4 py-2.5 text-sm font-bold shadow-sm transition ${
+      btn.className = `demo-item-btn neo-btn rounded-xl px-4 py-2.5 text-sm font-extrabold ${
         isSelected ? bCfg.activeBtn : bCfg.idleBtn
       }`;
     });
@@ -239,7 +239,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const panel = parentItem?.querySelector('.faq-panel');
       const chevron = toggle.querySelector('.faq-chevron');
 
-      // Close other FAQ panels for clean, calm spacing
       faqToggles.forEach((otherToggle) => {
         if (otherToggle === toggle) return;
         otherToggle.setAttribute('aria-expanded', 'false');
@@ -247,10 +246,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const otherPanel = otherItem?.querySelector('.faq-panel');
         const otherChevron = otherToggle.querySelector('.faq-chevron');
         otherPanel?.classList.add('hidden');
-        otherChevron?.classList.remove('rotate-180', 'text-cyanMain');
-        otherChevron?.classList.add('text-muted');
+        otherChevron?.classList.remove('rotate-180');
         if (otherItem) {
-          otherItem.className = 'faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white';
+          otherItem.className = 'faq-item neo-card overflow-hidden bg-white';
         }
       });
 
@@ -260,14 +258,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (chevron) {
         chevron.classList.toggle('rotate-180', nextExpanded);
-        chevron.classList.toggle('text-cyanMain', nextExpanded);
-        chevron.classList.toggle('text-muted', !nextExpanded);
       }
 
       if (parentItem) {
         parentItem.className = nextExpanded
-          ? 'faq-item overflow-hidden rounded-2xl border-2 border-skyBlue bg-[#F0F9FF]/50'
-          : 'faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white';
+          ? 'faq-item neo-card overflow-hidden bg-pastelYellow'
+          : 'faq-item neo-card overflow-hidden bg-white';
       }
     });
   });
@@ -388,12 +384,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tabSignIn && tabSignUp) {
       tabSignIn.className = isSignIn
-        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
-        : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
+        ? 'rounded-lg border-2 border-[#1E293B] bg-[#FDE68A] px-3 py-2 text-xs font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B] transition'
+        : 'rounded-lg px-3 py-2 text-xs font-bold text-[#1E293B] transition hover:bg-white';
 
       tabSignUp.className = !isSignIn
-        ? 'rounded-lg bg-[#06B6D4] px-3 py-2 text-xs font-semibold text-white transition'
-        : 'rounded-lg px-3 py-2 text-xs font-semibold text-[#475569] transition hover:text-[#0F172A]';
+        ? 'rounded-lg border-2 border-[#1E293B] bg-[#FDE68A] px-3 py-2 text-xs font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B] transition'
+        : 'rounded-lg px-3 py-2 text-xs font-bold text-[#1E293B] transition hover:bg-white';
     }
   }
 
