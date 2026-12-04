@@ -50,6 +50,64 @@
   animation: scan-beam 1.4s ease-in-out infinite;
 }
 
+/* Dashboard Calm Neo-Brutalist Backdrop (GPU transform / opacity only) */
+.dash-dots-layer {
+  position: absolute;
+  inset: -28px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  background-image: radial-gradient(#1e293b 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+  will-change: transform;
+  animation: dash-grid-drift 22s linear infinite;
+}
+
+@keyframes dash-grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(26px, 26px, 0);
+  }
+}
+
+.dash-float-a {
+  will-change: transform;
+  animation: dash-bob-a 11s ease-in-out infinite;
+}
+
+.dash-float-b {
+  will-change: transform;
+  animation: dash-bob-b 13s ease-in-out infinite;
+}
+
+@keyframes dash-bob-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+
+@keyframes dash-bob-b {
+  0%, 100% {
+    transform: translate3d(0, -6px, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(6px, 8px, 0) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-dots-layer,
+  .dash-float-a,
+  .dash-float-b {
+    animation: none !important;
+  }
+}
+
 /* Clean Certificate Printing */
 @media print {
   body {

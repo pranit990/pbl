@@ -575,7 +575,28 @@ export default function App() {
         ecoPoints={ecoState.points}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col bg-[#E6F9FA]">
+      <div className="relative flex min-w-0 flex-1 flex-col overflow-x-clip bg-[#E6F9FA]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div className="dash-dots-layer" />
+          {/* Top-right Teal Circle */}
+          <svg className="dash-float-a absolute right-6 top-20 h-20 w-20 opacity-[0.14]" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="30" fill="#14B8A6" stroke="#1E293B" strokeWidth="2" />
+            <circle cx="40" cy="40" r="14" fill="none" stroke="#1E293B" strokeWidth="2" strokeDasharray="4 4" />
+          </svg>
+          {/* Top-left Warm Yellow Rounded Square */}
+          <svg className="dash-float-b absolute left-4 top-24 h-16 w-16 opacity-[0.14]" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="8" width="48" height="48" rx="14" fill="#FACC15" stroke="#1E293B" strokeWidth="2" />
+          </svg>
+          {/* Bottom-left Teal Leaf */}
+          <svg className="dash-float-a absolute bottom-10 left-8 h-16 w-16 opacity-[0.13]" viewBox="0 0 64 64" fill="none">
+            <path d="M50 14C30 14 16 26 16 44C34 44 50 32 50 14Z" fill="#14B8A6" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          {/* Bottom-right Warm Yellow Triangle */}
+          <svg className="dash-float-b absolute bottom-12 right-10 h-16 w-16 opacity-[0.14]" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,10 54,50 10,50" fill="#FACC15" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+        </div>
+
         <Header
           activeTab={activeTab}
           facilityId={appState.activeFacilityId}
@@ -589,7 +610,7 @@ export default function App() {
           onMarkNotificationsRead={handleMarkNotificationsRead}
         />
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
+        <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${activeTab}-${appState.activeFacilityId}`}

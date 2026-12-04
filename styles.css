@@ -79,6 +79,72 @@ h1, h2, h3, h4, .font-display {
   box-shadow: 2px 2px 0px #1e293b;
 }
 
+/* ==========================================================================
+   Soft Neo-Brutalist GPU Background Animations (transform / opacity only)
+   ========================================================================== */
+.blueprint-dots-layer {
+  position: absolute;
+  inset: -28px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  background-image: radial-gradient(#1e293b 1.35px, transparent 1.35px);
+  background-size: 24px 24px;
+  will-change: transform;
+  animation: blueprint-drift 18s linear infinite;
+}
+
+@keyframes blueprint-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(24px, 24px, 0);
+  }
+}
+
+.neo-float-slow {
+  will-change: transform;
+  animation: neo-bob-slow 8s ease-in-out infinite;
+}
+
+.neo-float-med {
+  will-change: transform;
+  animation: neo-bob-med 6.5s ease-in-out infinite;
+}
+
+.neo-float-alt {
+  will-change: transform;
+  animation: neo-bob-alt 9.5s ease-in-out infinite;
+}
+
+@keyframes neo-bob-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+@keyframes neo-bob-med {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -11px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes neo-bob-alt {
+  0%, 100% {
+    transform: translate3d(0, -8px, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(-6px, 10px, 0) rotate(4deg);
+  }
+}
+
 .modal-panel-animate {
   animation: modal-pop 0.18s ease-out;
 }
@@ -100,7 +166,11 @@ h1, h2, h3, h4, .font-display {
   }
   .neo-card,
   .neo-btn,
-  .modal-panel-animate {
+  .modal-panel-animate,
+  .blueprint-dots-layer,
+  .neo-float-slow,
+  .neo-float-med,
+  .neo-float-alt {
     transition: none !important;
     animation: none !important;
   }

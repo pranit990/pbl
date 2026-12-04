@@ -42,7 +42,7 @@
 
   <!-- React Widgets Styles & Custom Styles -->
   <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css?v=neo1" />
-  <link rel="stylesheet" href="styles.css?v=neo1" />
+  <link rel="stylesheet" href="styles.css?v=neo2" />
 </head>
 <body class="bg-offWhite text-ink antialiased selection:bg-[#FDE68A] selection:text-[#1E293B]">
 
@@ -61,6 +61,7 @@
 
       <!-- Center White Pill Navigation Container -->
       <nav aria-label="Primary Navigation" class="hidden items-center gap-1 rounded-full border-2 border-ink bg-white px-2 py-1 shadow-[2px_2px_0px_#1E293B] whitespace-nowrap lg:flex">
+        <a href="#the-problem" data-i18n="nav.problem" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-[#FFE4E6]">The Problem</a>
         <a href="#our-solution" data-i18n="sol.title" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Our Solution</a>
         <a href="#waste-sorter" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Demo</a>
         <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-coralPeach">Eco-Store</a>
@@ -127,6 +128,7 @@
     <!-- Mobile/Tablet Drawer -->
     <div id="mobile-menu" class="hidden border-t-2 border-ink bg-white px-4 pb-6 pt-4 lg:hidden">
       <nav class="flex flex-col space-y-1.5">
+        <a href="#the-problem" data-i18n="nav.problem" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-[#FFE4E6]">The Problem</a>
         <a href="#our-solution" data-i18n="sol.title" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-softYellow">Our Solution</a>
         <a href="#waste-sorter" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-softYellow">Demo</a>
         <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-coralPeach/40">Eco-Store</a>
@@ -170,8 +172,33 @@
     <!-- =========================================================
          SECTION 1: HERO (TURQUOISE-TEAL GRADIENT + YELLOW-CORAL HIGHLIGHT BOX)
     ========================================================== -->
-    <section class="hero-turquoise border-b-2 border-ink bg-gradient-to-br from-[#2AC3C8] to-[#22B8CF] py-16 sm:py-24">
-      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <section class="hero-turquoise relative overflow-hidden border-b-2 border-ink bg-gradient-to-br from-[#2AC3C8] to-[#22B8CF] py-16 sm:py-24">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+        <!-- Floating Neo Circle (Top Left) -->
+        <svg class="neo-float-slow absolute left-4 top-8 h-16 w-16 opacity-[0.23] sm:left-12 sm:h-20 sm:w-20" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="30" fill="#FDE68A" stroke="#1E293B" stroke-width="2" />
+          <circle cx="40" cy="40" r="14" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="5 5" />
+        </svg>
+        <!-- Floating Leaf Line Icon (Top Right) -->
+        <svg class="neo-float-med absolute right-5 top-10 h-14 w-14 opacity-[0.23] sm:right-14 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
+          <path d="M50 14C30 14 16 26 16 44C34 44 50 32 50 14Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M16 44L38 24" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <!-- Floating Rounded Square (Bottom Left) -->
+        <svg class="neo-float-alt absolute bottom-8 left-6 hidden h-14 w-14 opacity-[0.22] sm:block sm:left-20" viewBox="0 0 64 64" fill="none">
+          <rect x="8" y="8" width="48" height="48" rx="14" fill="#FDBA74" stroke="#1E293B" stroke-width="2" />
+        </svg>
+        <!-- Floating Recycling Arrows Badge (Bottom Right) -->
+        <svg class="neo-float-slow absolute bottom-8 right-6 h-16 w-16 opacity-[0.22] sm:right-20 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
+          <path d="M22 20L32 10L42 20" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M46 28L52 44H36" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M28 44H12L18 28" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="32" cy="34" r="22" fill="#FDE68A" stroke="#1E293B" stroke-width="2" opacity="0.55" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <div data-i18n="hero.badge" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] mb-6 inline-flex items-center rounded-full border-2 border-ink bg-softYellow px-4 py-1.5 text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
           Simple Waste &amp; Recycling
         </div>
@@ -205,10 +232,105 @@
     </section>
 
     <!-- =========================================================
-         SECTION 2: OUR SOLUTION (SOFT ICE-CYAN #E0F7FA)
+         SECTION 2: THE PROBLEM (CRISP OFF-WHITE #F8FAFC)
     ========================================================== -->
-    <section id="our-solution" class="border-b-2 border-ink bg-iceCyan py-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="the-problem" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+        <svg class="neo-float-med absolute right-6 top-10 h-16 w-16 opacity-[0.20] sm:right-14" viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="10" width="44" height="44" rx="12" fill="#FDBA74" stroke="#1E293B" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span data-i18n="prob.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-[#FFE4E6] px-4 py-1 text-xs font-extrabold text-ink">
+            Why Are Landfills Like Ghazipur Still Growing?
+          </span>
+          <h2 data-i18n="prob.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            First, Let&apos;s Understand the Real Problem
+          </h2>
+          <p data-i18n="prob.subtitle" class="mt-2.5 text-base font-medium text-ink/85">
+            Most of the trash in landfills like Ghazipur didn&apos;t start as useless garbage—it became garbage because of 3 everyday mistakes:
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Mistake 1 -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-[#FCA5A5] text-ink shadow-[2px_2px_0px_#1E293B]">
+                <i data-lucide="droplets" class="h-5 w-5"></i>
+              </span>
+              <span class="rounded-lg border-2 border-ink bg-[#FFE4E6] px-2.5 py-0.5 font-display text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
+                01
+              </span>
+            </div>
+            <h3 data-i18n="prob.c1Title" class="font-display mt-4 text-lg font-extrabold text-ink">
+              Mixed Trash Ruins Recyclables
+            </h3>
+            <p data-i18n="prob.c1Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
+              When wet kitchen peels are thrown in the same bin as dry paper, plastic, and cardboard, everything gets wet and dirty. Once spoiled, recyclers cannot use it.
+            </p>
+          </div>
+
+          <!-- Mistake 2 -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-[#FDBA74] text-ink shadow-[2px_2px_0px_#1E293B]">
+                <i data-lucide="clock" class="h-5 w-5"></i>
+              </span>
+              <span class="rounded-lg border-2 border-ink bg-[#FFE4E6] px-2.5 py-0.5 font-display text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
+                02
+              </span>
+            </div>
+            <h3 data-i18n="prob.c2Title" class="font-display mt-4 text-lg font-extrabold text-ink">
+              Dump-Yard Sorting Is Too Slow
+            </h3>
+            <p data-i18n="prob.c2Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
+              Trying to separate thousands of tons of mixed, rotting garbage by hand after it reaches the landfill is simply too slow to keep up with the trucks arriving every day.
+            </p>
+          </div>
+
+          <!-- Mistake 3 -->
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-[#FCA5A5] text-ink shadow-[2px_2px_0px_#1E293B]">
+                <i data-lucide="package-x" class="h-5 w-5"></i>
+              </span>
+              <span class="rounded-lg border-2 border-ink bg-[#FFE4E6] px-2.5 py-0.5 font-display text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
+                03
+              </span>
+            </div>
+            <h3 data-i18n="prob.c3Title" class="font-display mt-4 text-lg font-extrabold text-ink">
+              Wrappers Have Nowhere to Go
+            </h3>
+            <p data-i18n="prob.c3Desc" class="mt-2 text-sm font-medium leading-relaxed text-ink/85">
+              Multi-layered plastics like chip packets and shampoo sachets cannot be recycled normally, so they pile up forever unless they are kept dry and sent to cement factories as fuel.
+            </p>
+          </div>
+        </div>
+
+        <!-- Transition Bridge -->
+        <div class="mt-10 text-center">
+          <a href="#our-solution" data-i18n="prob.bridge" class="neo-btn inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-pastelYellow px-6 py-3 text-sm font-extrabold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-softYellow">
+            That&apos;s why fixing trash AT the landfill fails. Here is how we stop it AT THE SOURCE ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: OUR SOLUTION (SOFT ICE-CYAN #E0F7FA)
+    ========================================================== -->
+    <section id="our-solution" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+        <svg class="neo-float-slow absolute left-6 bottom-10 h-16 w-16 opacity-[0.21] sm:left-12" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="24" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <span data-i18n="sol.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-white px-4 py-1 text-xs font-extrabold text-ink">
             For Communities &amp; Landfills
@@ -265,10 +387,16 @@
     </section>
 
     <!-- =========================================================
-         SECTION 3: THE INDIVIDUAL SOLUTION (CRISP OFF-WHITE #F8FAFC)
+         SECTION 4: THE INDIVIDUAL SOLUTION (CRISP OFF-WHITE #F8FAFC)
     ========================================================== -->
-    <section id="individual-solution" class="border-b-2 border-ink bg-offWhite py-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="individual-solution" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+        <svg class="neo-float-alt absolute right-8 top-8 h-14 w-14 opacity-[0.20] sm:right-16" viewBox="0 0 64 64" fill="none">
+          <path d="M50 14C30 14 16 26 16 44C34 44 50 32 50 14Z" fill="#FDE68A" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <span data-i18n="ind.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-pastelYellow px-4 py-1 text-xs font-extrabold text-ink">
             The Individual Solution
@@ -322,54 +450,11 @@
     </section>
 
     <!-- =========================================================
-         SECTION 4: WHY LANDFILLS GROW — BEFORE & AFTER (SOFT ICE-CYAN)
+         SECTION 5: LIVE INTERACTIVE DEMO — QUICK WASTE SORTER (SOFT ICE-CYAN)
     ========================================================== -->
-    <section id="why-landfills-grow" class="border-b-2 border-ink bg-iceCyan py-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center">
-          <span data-i18n="why.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-white px-4 py-1 text-xs font-extrabold text-ink">
-            Why It Matters
-          </span>
-          <h2 data-i18n="why.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            Why Landfills Grow
-          </h2>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Left Card: The Problem -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFE4E6] p-6 sm:p-8">
-            <span data-i18n="why.beforeTag" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-coralPeach px-3.5 py-1 text-xs font-extrabold text-ink">
-              The Problem
-            </span>
-            <h3 data-i18n="why.beforeTitle" class="font-display mt-4 text-xl font-extrabold text-ink">
-              What Happens Today
-            </h3>
-            <p data-i18n="why.beforeDesc" class="mt-2.5 text-sm font-medium leading-relaxed text-ink/90">
-              When wet kitchen waste is thrown in the same bin as dry plastic and paper, everything gets dirty and spoiled. Recyclers can&apos;t use it, so it ends up piling up in landfills like Ghazipur.
-            </p>
-          </div>
-
-          <!-- Right Card: Our Fix -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#CCFBF1] p-6 sm:p-8">
-            <span data-i18n="why.afterTag" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-pastelYellow px-3.5 py-1 text-xs font-extrabold text-ink">
-              Our Fix
-            </span>
-            <h3 data-i18n="why.afterTitle" class="font-display mt-4 text-xl font-extrabold text-ink">
-              What Happens With Our Platform
-            </h3>
-            <p data-i18n="why.afterDesc" class="mt-2.5 text-sm font-medium leading-relaxed text-ink/90">
-              You sort waste at home before it leaves your door. Clean dry waste goes straight to local recyclers, wet waste becomes compost, and non-recyclable wrappers go to cement factories as fuel.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 5: LIVE INTERACTIVE DEMO — QUICK WASTE SORTER (OFF-WHITE)
-    ========================================================== -->
-    <section id="waste-sorter" class="border-b-2 border-ink bg-offWhite py-16">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <section id="waste-sorter" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <span data-i18n="demo.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-mintNav px-4 py-1 text-xs font-extrabold text-ink">
             Live Interactive Demo
@@ -471,10 +556,16 @@
     </section>
 
     <!-- =========================================================
-         SECTION 6: HOW ECO-POINTS & ECO-STORE WORK (SOFT ICE-CYAN)
+         SECTION 6: HOW ECO-POINTS & ECO-STORE WORK (CRISP OFF-WHITE)
     ========================================================== -->
-    <section id="points-flow" class="border-b-2 border-ink bg-iceCyan py-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="points-flow" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+        <svg class="neo-float-med absolute left-6 top-8 h-14 w-14 opacity-[0.20] sm:left-12" viewBox="0 0 64 64" fill="none">
+          <rect x="8" y="8" width="48" height="48" rx="14" fill="#FDE68A" stroke="#1E293B" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <span data-i18n="flow.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-pastelYellow px-4 py-1 text-xs font-extrabold text-ink">
             Eco-Points &amp; Eco-Store
@@ -535,10 +626,16 @@
     </section>
 
     <!-- =========================================================
-         SECTION 7: QUICK FAQ ACCORDION (CRISP OFF-WHITE)
+         SECTION 7: QUICK FAQ ACCORDION (SOFT ICE-CYAN)
     ========================================================== -->
-    <section id="faq" class="border-b-2 border-ink bg-offWhite py-16">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section id="faq" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+        <svg class="neo-float-slow absolute right-6 bottom-8 h-14 w-14 opacity-[0.20] sm:right-14" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="24" fill="#FDBA74" stroke="#1E293B" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div class="text-center">
           <span data-i18n="faq.eyebrow" class="neo-pill border-2 border-ink shadow-[2px_2px_0px_#1E293B] inline-flex items-center rounded-full bg-coralPeach px-4 py-1 text-xs font-extrabold text-ink">
             Quick FAQ
