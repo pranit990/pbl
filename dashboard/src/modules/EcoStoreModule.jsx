@@ -171,7 +171,7 @@ export default function EcoStoreModule({
               onClick={() => setPublishOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-xl border border-[#38BDF8] bg-[#F0F9FF] px-4 py-2.5 text-xs font-semibold text-[#0369A1] transition hover:bg-[#06B6D4] hover:text-white sm:text-sm"
             >
-              <Plus className="h-4 w-4" />
+              <UploadCloud className="h-4 w-4" />
               + Publish Recycled Item
             </button>
           )}
@@ -277,7 +277,7 @@ export default function EcoStoreModule({
                     <span className="absolute left-2.5 top-2.5 rounded-full border border-[#FACC15] bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-bold text-[#0F172A]">
                       Community Craft
                     </span>
-                    <span className="font-display absolute bottom-2.5 right-2.5 rounded-lg bg-white/95 px-2.5 py-1 text-sm font-bold text-[#0F172A] shadow-sm">
+                    <span className="font-display absolute right-2.5 top-2.5 rounded-lg bg-white/95 px-2.5 py-1 text-sm font-bold text-[#0F172A] shadow-sm">
                       {product.points} pts
                     </span>
                   </div>
