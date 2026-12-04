@@ -21,10 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function showToast(message, variant = 'success') {
     if (!toastContainer) return;
 
-    const palette =
-      variant === 'info'
-        ? 'border-2 border-[#1E293B] bg-[#C2ECEF] text-[#1E293B] shadow-[3px_3px_0px_#1E293B]'
-        : 'border-2 border-[#1E293B] bg-[#FDE68A] text-[#1E293B] shadow-[3px_3px_0px_#1E293B]';
+    let palette = 'border-2 border-[#1E293B] bg-[#FDE68A] text-[#1E293B] shadow-[3px_3px_0px_#1E293B]';
+    if (variant === 'info') {
+      palette = 'border-2 border-[#1E293B] bg-[#C2ECEF] text-[#1E293B] shadow-[3px_3px_0px_#1E293B]';
+    } else if (variant === 'green') {
+      palette = 'border-2 border-[#1E293B] bg-[#4ADE80] text-[#1E293B] font-extrabold shadow-[3px_3px_0px_#1E293B]';
+    }
 
     const iconName = variant === 'info' ? 'log-out' : 'check-circle-2';
 
@@ -581,9 +583,68 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === appModal) closeModal();
   });
 
+  const auditModal = document.getElementById('audit-modal');
+  const auditCloseBtn = document.getElementById('audit-close-btn');
+  const pricingAuditForm = document.getElementById('pricing-audit-form');
+  const auditPlanSelect = document.getElementById('audit-plan-select');
+  const auditUserName = document.getElementById('audit-user-name');
+  const auditOrgName = document.getElementById('audit-org-name');
+  const auditContact = document.getElementById('audit-contact');
+
+  function openAuditModal(planValue) {
+    if (!auditModal) return;
+    if (auditPlanSelect && planValue) {
+      auditPlanSelect.value = planValue;
+    }
+    const currentUser = getCurrentUser();
+    if (currentUser) {
+      if (auditUserName && !auditUserName.value) auditUserName.value = currentUser.name || '';
+      if (auditOrgName && !auditOrgName.value) auditOrgName.value = currentUser.facility || '';
+      if (auditContact && !auditContact.value) auditContact.value = currentUser.email || '';
+    }
+    auditModal.classList.remove('hidden');
+    auditModal.classList.add('flex');
+    setMobileMenu(false);
+    if (window.lucide) window.lucide.createIcons({ nodes: [auditModal] });
+  }
+
+  function closeAuditModal() {
+    if (!auditModal) return;
+    auditModal.classList.add('hidden');
+    auditModal.classList.remove('flex');
+  }
+
+  document.querySelectorAll('[data-open-audit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedPlan = btn.getAttribute('data-open-audit');
+      openAuditModal(selectedPlan);
+    });
+  });
+
+  auditCloseBtn?.addEventListener('click', closeAuditModal);
+  auditModal?.addEventListener('click', (e) => {
+    if (e.target === auditModal) closeAuditModal();
+  });
+
+  pricingAuditForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const org = auditOrgName?.value.trim() || 'your facility';
+    const plan = auditPlanSelect?.value || 'Pro';
+    closeAuditModal();
+    pricingAuditForm.reset();
+
+    const localizedToast = getLocalizedDemoText('audit.toastMsg', '');
+    const toastMessage =
+      localizedToast && document.documentElement.lang !== 'en'
+        ? `${localizedToast} (${org})`
+        : `Free 1-week audit booked for ${org} (${plan})!`;
+    showToast(toastMessage, 'green');
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
+      closeAuditModal();
       closeAuthModal();
       closeDashboardModal();
       setProfileDropdown(false);

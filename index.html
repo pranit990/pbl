@@ -61,11 +61,12 @@
 
       <!-- Center White Pill Navigation Container -->
       <nav aria-label="Primary Navigation" class="hidden items-center gap-1 rounded-full border-2 border-ink bg-white px-2 py-1 shadow-[2px_2px_0px_#1E293B] whitespace-nowrap lg:flex">
-        <a href="#the-problem" data-i18n="nav.problem" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-[#FFE4E6]">The Problem</a>
-        <a href="#our-solution" data-i18n="sol.title" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Our Solution</a>
-        <a href="#waste-sorter" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Demo</a>
-        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-coralPeach">Eco-Store</a>
-        <a href="#faq" class="rounded-full px-3.5 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">FAQ</a>
+        <a href="#the-problem" data-i18n="nav.problem" class="rounded-full px-3 py-1 text-xs font-bold text-ink transition hover:bg-[#FFE4E6]">The Problem</a>
+        <a href="#our-solution" data-i18n="sol.title" class="rounded-full px-3 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Our Solution</a>
+        <a href="#waste-sorter" class="rounded-full px-3 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">Demo</a>
+        <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="rounded-full px-3 py-1 text-xs font-bold text-ink transition hover:bg-coralPeach">Eco-Store</a>
+        <a href="#pricing" data-i18n="nav.pricing" class="rounded-full px-3 py-1 text-xs font-bold text-ink transition hover:bg-pastelYellow">Pricing</a>
+        <a href="#faq" class="rounded-full px-3 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">FAQ</a>
       </nav>
 
       <!-- Right Controls: Language Switcher + Warm Yellow Dashboard + Auth -->
@@ -132,6 +133,8 @@
         <a href="#our-solution" data-i18n="sol.title" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-softYellow">Our Solution</a>
         <a href="#waste-sorter" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-softYellow">Demo</a>
         <a href="./dashboard/dist/#ecostore" data-i18n="nav.ecoStore" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-coralPeach/40">Eco-Store</a>
+        <a href="#pricing" data-i18n="nav.pricing" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-pastelYellow/60">Pricing</a>
+        <a href="#faq" class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-bold text-ink hover:bg-softYellow">FAQ</a>
         <a href="./dashboard/dist/" data-i18n="nav.dashboard" class="mobile-nav-link rounded-xl border-2 border-ink bg-pastelYellow px-3 py-2.5 text-base font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">Dashboard</a>
       </nav>
 
@@ -626,9 +629,197 @@
     </section>
 
     <!-- =========================================================
-         SECTION 7: QUICK FAQ ACCORDION (SOFT ICE-CYAN)
+         SECTION 7: SIMPLE, TRANSPARENT PRICING (SOFT ICE-CYAN #E0F7FA)
     ========================================================== -->
-    <section id="faq" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+    <section id="pricing" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+      <div class="blueprint-dots-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+        <svg class="neo-float-alt absolute left-6 bottom-12 h-16 w-16 opacity-[0.20] sm:left-12" viewBox="0 0 64 64" fill="none">
+          <rect x="8" y="8" width="48" height="48" rx="14" fill="#FDE68A" stroke="#1E293B" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span data-i18n="pricing.eyebrow" class="neo-pill inline-flex items-center rounded-full border-2 border-ink bg-white px-4 py-1 text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
+            Simple Plans
+          </span>
+          <h2 data-i18n="pricing.title" class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            Simple, Transparent Pricing
+          </h2>
+          <p data-i18n="pricing.subtitle" class="mt-2.5 text-base font-medium text-ink/85">
+            100% free for families and students. Affordable monthly plans for societies, schools, and malls.
+          </p>
+
+          <!-- Free for Residents Highlight Strip -->
+          <div class="mt-6 flex justify-center">
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-ink bg-mintNav px-5 py-3 text-center text-xs font-semibold text-ink shadow-[3px_3px_0px_#1E293B] sm:rounded-full sm:text-sm">
+              <span data-i18n="pricing.freePrefix">🏠 Individual Residents &amp; Students:</span>
+              <strong data-i18n="pricing.freeBold" class="rounded-md border-2 border-ink bg-pastelYellow px-2 py-0.5 font-display text-xs font-extrabold uppercase tracking-wide text-ink">
+                FREE Forever
+              </strong>
+              <span data-i18n="pricing.freeSuffix">— Sort waste, earn Eco-Points, shop the Eco-Store, and publish recycled crafts at ₹0.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Responsive B2B Pricing Grid -->
+        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
+          <!-- Card 1: Basic — Schools & Small Societies -->
+          <div class="neo-card flex flex-col justify-between rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0px_#1E293B] sm:p-7">
+            <div>
+              <h3 data-i18n="pricing.c1Audience" class="font-display text-lg font-extrabold text-ink">
+                Basic — Schools &amp; Small Societies
+              </h3>
+              <div class="mt-4 flex items-baseline gap-1.5 border-b-2 border-ink/15 pb-5">
+                <span data-i18n="pricing.c1Price" class="font-display text-4xl font-extrabold text-ink">₹2,500</span>
+                <span data-i18n="pricing.perMonth" class="text-sm font-bold text-ink/75">/ month</span>
+              </div>
+              <ul class="mt-5 space-y-3 text-sm font-medium text-ink/90">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c1B1">Live Waste &amp; CO₂ Tracking Dashboard</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c1B2">Direct Local Recycler Pickups</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c1B3">Student &amp; Resident Eco-Points App</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c1B4">Monthly Recycling Summary Report</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-audit="Basic — Schools & Small Societies (₹2,500/mo)"
+              data-i18n="pricing.c1Cta"
+              class="neo-btn mt-7 w-full rounded-xl border-2 border-ink bg-offWhite px-4 py-3 text-sm font-extrabold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-softYellow"
+            >
+              Start Free 1-Week Audit
+            </button>
+          </div>
+
+          <!-- Card 2: Pro — Housing Societies (RWAs) (Highlighted Warm Pastel Yellow + Most Popular Coral Badge) -->
+          <div class="neo-card relative flex flex-col justify-between rounded-2xl border-2 border-ink bg-pastelYellow p-6 shadow-[4px_4px_0px_#1E293B] sm:p-7">
+            <span data-i18n="pricing.popular" class="absolute -top-3.5 right-5 rounded-full border-2 border-ink bg-coralPeach px-3.5 py-1 text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">
+              Most Popular
+            </span>
+
+            <div>
+              <h3 data-i18n="pricing.c2Audience" class="font-display text-lg font-extrabold text-ink">
+                Pro — Housing Societies (RWAs)
+              </h3>
+              <div class="mt-4 flex items-baseline gap-1.5 border-b-2 border-ink/20 pb-5">
+                <span data-i18n="pricing.c2Price" class="font-display text-4xl font-extrabold text-ink">₹6,000</span>
+                <span data-i18n="pricing.perMonth" class="text-sm font-bold text-ink/80">/ month</span>
+              </div>
+              <ul class="mt-5 space-y-3 text-sm font-semibold text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-white text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c2B1">Everything in Basic + Unlimited Flats</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-white text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c2B2">Auto-Generated SWM 2026 Compliance Certificates</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-white text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c2B3">Pooled Non-Recyclable (RDF) Cement-Kiln Dispatch</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-white text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c2B4">Licensed E-Waste Pickup Scheduling</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-audit="Pro — Housing Societies / RWAs (₹6,000/mo)"
+              data-i18n="pricing.c2Cta"
+              class="neo-btn mt-7 w-full rounded-xl border-2 border-ink bg-coralPeach px-4 py-3 text-sm font-extrabold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-coralHover"
+            >
+              Get Started with Pro
+            </button>
+          </div>
+
+          <!-- Card 3: Enterprise — Malls & Corporate Parks -->
+          <div class="neo-card flex flex-col justify-between rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0px_#1E293B] sm:p-7">
+            <div>
+              <h3 data-i18n="pricing.c3Audience" class="font-display text-lg font-extrabold text-ink">
+                Enterprise — Malls &amp; Corporate Parks
+              </h3>
+              <div class="mt-4 flex items-baseline gap-1.5 border-b-2 border-ink/15 pb-5">
+                <span data-i18n="pricing.c3Price" class="font-display text-4xl font-extrabold text-ink">₹15,000+</span>
+                <span data-i18n="pricing.perMonth" class="text-sm font-bold text-ink/75">/ month</span>
+              </div>
+              <ul class="mt-5 space-y-3 text-sm font-medium text-ink/90">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c3B1">Everything in Pro + Multi-Building Analytics</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c3B2">Daily Bulk Cardboard &amp; Food-Court Compost Logs</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c3B3">CPCB-Verified EPR Plastic Credit Documentation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-mintNav text-ink">
+                    <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  </span>
+                  <span data-i18n="pricing.c3B4">Dedicated Field Coordinator &amp; Custom CSR Reports</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-audit="Enterprise — Malls & Corporate Parks (₹15,000+/mo)"
+              data-i18n="pricing.c3Cta"
+              class="neo-btn mt-7 w-full rounded-xl border-2 border-ink bg-offWhite px-4 py-3 text-sm font-extrabold text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-softYellow"
+            >
+              Contact for Enterprise
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: QUICK FAQ ACCORDION (CRISP OFF-WHITE)
+    ========================================================== -->
+    <section id="faq" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
         <svg class="neo-float-slow absolute right-6 bottom-8 h-14 w-14 opacity-[0.20] sm:right-14" viewBox="0 0 64 64" fill="none">
@@ -826,11 +1017,61 @@
   </div>
 
   <!-- =========================================================
+       FREE 1-WEEK WASTE AUDIT MODAL (NEO-BRUTALIST)
+  ========================================================== -->
+  <div id="audit-modal" role="dialog" aria-modal="true" aria-labelledby="audit-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1E293B]/45 p-4 backdrop-blur-sm">
+    <div class="modal-panel-animate relative w-full max-w-md rounded-2xl border-2 border-ink bg-white p-6 text-ink shadow-[6px_6px_0px_#1E293B] sm:p-8">
+      <button id="audit-close-btn" type="button" aria-label="Close audit modal" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] absolute right-4 top-4 rounded-lg bg-white p-1.5 text-ink">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2.5 pr-8">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-pastelYellow text-ink shadow-[2px_2px_0px_#1E293B]">
+          <i data-lucide="clipboard-check" class="h-4 w-4"></i>
+        </span>
+        <h3 id="audit-modal-title" data-i18n="audit.title" class="font-display text-lg font-extrabold text-ink">
+          Book Your Free 1-Week Waste Audit
+        </h3>
+      </div>
+      <p data-i18n="audit.subtitle" class="mt-2 text-xs font-medium leading-relaxed text-ink/80">
+        Share your society, school, or office details and our team will contact you within 24 hours.
+      </p>
+
+      <form id="pricing-audit-form" class="mt-5 space-y-3.5">
+        <div>
+          <label for="audit-user-name" data-i18n="audit.nameLabel" class="mb-1 block text-xs font-bold text-ink">Your Name</label>
+          <input id="audit-user-name" type="text" required placeholder="Priya Sharma" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
+        </div>
+        <div>
+          <label for="audit-org-name" data-i18n="audit.orgLabel" class="mb-1 block text-xs font-bold text-ink">Organization / Society Name</label>
+          <input id="audit-org-name" type="text" required placeholder="Greenwood Residency RWA" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
+        </div>
+        <div>
+          <label for="audit-contact" data-i18n="audit.contactLabel" class="mb-1 block text-xs font-bold text-ink">Phone / Email</label>
+          <input id="audit-contact" type="text" required placeholder="+91 98110 XXXXX or priya@rwa.in" class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none" />
+        </div>
+        <div>
+          <label for="audit-plan-select" data-i18n="audit.planLabel" class="mb-1 block text-xs font-bold text-ink">Selected Plan</label>
+          <select id="audit-plan-select" required class="w-full rounded-xl border-2 border-ink bg-pastelYellow px-3.5 py-2.5 text-sm font-bold text-ink shadow-[2px_2px_0px_#1E293B] focus:outline-none">
+            <option value="Basic — Schools & Small Societies (₹2,500/mo)">Basic — Schools &amp; Small Societies (₹2,500/mo)</option>
+            <option value="Pro — Housing Societies / RWAs (₹6,000/mo)">Pro — Housing Societies / RWAs (₹6,000/mo)</option>
+            <option value="Enterprise — Malls & Corporate Parks (₹15,000+/mo)">Enterprise — Malls &amp; Corporate Parks (₹15,000+/mo)</option>
+          </select>
+        </div>
+
+        <button type="submit" data-i18n="audit.submitBtn" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] w-full rounded-xl bg-coralPeach px-4 py-3 text-sm font-extrabold text-ink hover:bg-coralHover">
+          Confirm Free 1-Week Audit
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
        TOAST NOTIFICATION CONTAINER
   ========================================================== -->
   <div id="toast-container" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
-  <script src="app.js?v=neo1"></script>
-  <script type="module" src="./dashboard/dist/widgets/landing-widgets.js?v=neo1"></script>
+  <script src="app.js?v=neo2"></script>
+  <script type="module" src="./dashboard/dist/widgets/landing-widgets.js?v=neo2"></script>
 </body>
 </html>
