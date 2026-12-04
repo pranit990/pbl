@@ -142,6 +142,7 @@ export function createInitialEcoPointsState() {
     points: 260,
     streakDays: 4,
     orders: [],
+    publishedProducts: [],
     submissions: [
       {
         id: 'SUB-102',

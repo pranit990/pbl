@@ -24,6 +24,7 @@ function applyDocumentLanguage(langCode) {
   const meta = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
   document.documentElement.lang = meta.code;
   document.documentElement.dir = meta.dir;
+  window.__cyclieTranslate = (key) => translate(meta.code, key);
 
   // Sync static landing page elements annotated with data-i18n
   document.querySelectorAll('[data-i18n]').forEach((el) => {

@@ -382,6 +382,27 @@ export default function App() {
     addToast(`Redeemed "${product.name}" (-${product.points} pts)!`);
   };
 
+  // Creator Publishing: Publish user-crafted recycled item to Eco-Store
+  const handlePublishProduct = (newProduct) => {
+    const item = {
+      id: `creator-${Date.now().toString(36)}`,
+      ...newProduct,
+      isUserPublished: true,
+    };
+    const nextEco = {
+      ...ecoState,
+      publishedProducts: [item, ...(ecoState.publishedProducts || [])],
+    };
+    setEcoState(nextEco);
+    saveEcoPointsState(nextEco);
+
+    setAppState((prev) => ({
+      ...prev,
+      ...pushActivity(prev, `Published "${item.name}" to the Eco-Store.`),
+    }));
+    addToast(`Published "${item.name}" to Eco-Store!`);
+  };
+
   // Home 4-Way Photo Upload & Eco-Points Verification
   const handleSubmitSegregationPhoto = ({
     actionType,
@@ -599,6 +620,7 @@ export default function App() {
                 <EcoStoreModule
                   ecoState={ecoState}
                   onRedeemProduct={handleRedeemProduct}
+                  onPublishProduct={handlePublishProduct}
                   onGoToEarnPoints={() => setActiveTab('earnpoints')}
                 />
               )}

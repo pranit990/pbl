@@ -316,6 +316,291 @@
         </div>
       </div>
     </section>
+
+    <!-- =========================================================
+         SECTION 4: WHY LANDFILLS GROW — BEFORE & AFTER STRIP
+    ========================================================== -->
+    <section id="why-landfills-grow" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="why.eyebrow" class="inline-flex items-center rounded-full border border-yellowBright bg-[#FEF9C3] px-3.5 py-1 text-xs font-bold text-heading">
+            Why It Matters
+          </span>
+          <h2 data-i18n="why.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            Why Landfills Grow
+          </h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Left Card: The Problem (Soft Red Tint) -->
+          <div class="bright-card border-2 border-redBright bg-[#FEF2F2] p-6 sm:p-8">
+            <span data-i18n="why.beforeTag" class="inline-flex items-center rounded-full bg-redBright px-3 py-1 text-xs font-bold text-white">
+              The Problem
+            </span>
+            <h3 data-i18n="why.beforeTitle" class="font-display mt-4 text-xl font-bold text-heading">
+              What Happens Today
+            </h3>
+            <p data-i18n="why.beforeDesc" class="mt-2.5 text-sm leading-relaxed text-heading/85">
+              When wet kitchen waste is thrown in the same bin as dry plastic and paper, everything gets dirty and spoiled. Recyclers can&apos;t use it, so it ends up piling up in landfills like Ghazipur.
+            </p>
+          </div>
+
+          <!-- Right Card: Our Fix (Soft Green Tint) -->
+          <div class="bright-card border-2 border-greenBright bg-[#F0FDF4] p-6 sm:p-8">
+            <span data-i18n="why.afterTag" class="inline-flex items-center rounded-full bg-greenBright px-3 py-1 text-xs font-bold text-white">
+              Our Fix
+            </span>
+            <h3 data-i18n="why.afterTitle" class="font-display mt-4 text-xl font-bold text-heading">
+              What Happens With Our Platform
+            </h3>
+            <p data-i18n="why.afterDesc" class="mt-2.5 text-sm leading-relaxed text-heading/85">
+              You sort waste at home before it leaves your door. Clean dry waste goes straight to local recyclers, wet waste becomes compost, and non-recyclable wrappers go to cement factories as fuel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: LIVE INTERACTIVE DEMO — TRY THE WASTE SORTER
+    ========================================================== -->
+    <section id="waste-sorter" class="border-t border-[#E2E8F0] bg-white py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="demo.eyebrow" class="inline-flex items-center rounded-full border border-skyBlue bg-[#E0F2FE] px-3.5 py-1 text-xs font-bold text-[#0369A1]">
+            Live Interactive Demo
+          </span>
+          <h2 data-i18n="demo.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            Not Sure Which Bin? Try Our Quick Demo
+          </h2>
+          <p data-i18n="demo.subtitle" class="mt-2.5 text-base text-muted">
+            Click any everyday item below to see what happens to it.
+          </p>
+        </div>
+
+        <!-- 5 Colorful Clickable Buttons -->
+        <div id="demo-sorter-buttons" class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            data-demo-idx="1"
+            data-i18n="demo.i1Name"
+            aria-pressed="true"
+            class="demo-item-btn rounded-xl border-2 border-orangeBright bg-orangeBright px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-95"
+          >
+            Chips Packet
+          </button>
+          <button
+            type="button"
+            data-demo-idx="2"
+            data-i18n="demo.i2Name"
+            aria-pressed="false"
+            class="demo-item-btn rounded-xl border-2 border-greenBright bg-[#F0FDF4] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-greenBright hover:text-white"
+          >
+            Vegetable Peels
+          </button>
+          <button
+            type="button"
+            data-demo-idx="3"
+            data-i18n="demo.i3Name"
+            aria-pressed="false"
+            class="demo-item-btn rounded-xl border-2 border-skyBlue bg-[#F0F9FF] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-skyBlue hover:text-white"
+          >
+            Newspaper / Cardboard
+          </button>
+          <button
+            type="button"
+            data-demo-idx="4"
+            data-i18n="demo.i4Name"
+            aria-pressed="false"
+            class="demo-item-btn rounded-xl border-2 border-redBright bg-[#FEF2F2] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-redBright hover:text-white"
+          >
+            Old Phone Charger
+          </button>
+          <button
+            type="button"
+            data-demo-idx="5"
+            data-i18n="demo.i5Name"
+            aria-pressed="false"
+            class="demo-item-btn rounded-xl border-2 border-cyanMain bg-[#ECFEFF] px-4 py-2.5 text-sm font-bold text-heading shadow-sm transition hover:bg-cyanMain hover:text-white"
+          >
+            Glass Bottle
+          </button>
+        </div>
+
+        <!-- Clean Result Box -->
+        <div id="demo-sorter-result" class="bright-card mt-7 border-2 border-orangeBright bg-[#FFF7ED]/50 p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
+            <h3 id="demo-selected-name" data-i18n="demo.i1Name" class="font-display text-xl font-bold text-heading">
+              Chips Packet
+            </h3>
+            <span id="demo-selected-dot" class="h-3.5 w-3.5 rounded-full bg-orangeBright"></span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-[#E2E8F0] bg-white p-4">
+              <p data-i18n="demo.labelBin" class="text-[11px] font-bold uppercase tracking-wider text-muted">
+                Which Bin
+              </p>
+              <p id="demo-result-bin" data-i18n="demo.i1Bin" class="mt-1.5 text-sm font-bold text-heading">
+                Dry Non-Recyclable Bin
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#E2E8F0] bg-white p-4">
+              <p data-i18n="demo.labelWhere" class="text-[11px] font-bold uppercase tracking-wider text-muted">
+                Where It Goes
+              </p>
+              <p id="demo-result-where" data-i18n="demo.i1Where" class="mt-1.5 text-sm font-semibold text-heading">
+                Sent to a Cement Factory as Fuel — Zero Landfill!
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#86EFAC] bg-[#F0FDF4] p-4">
+              <p data-i18n="demo.labelReward" class="text-[11px] font-bold uppercase tracking-wider text-[#15803D]">
+                Your Reward
+              </p>
+              <p id="demo-result-reward" data-i18n="demo.i1Reward" class="mt-1.5 text-sm font-bold text-heading">
+                Log this at home to earn +15 to +30 Eco-Points
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: SIMPLE 3-STEP VISUAL FLOW (ECO-POINTS & STORE)
+    ========================================================== -->
+    <section id="points-flow" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="flow.eyebrow" class="inline-flex items-center rounded-full border border-yellowBright bg-[#FEF9C3] px-3.5 py-1 text-xs font-bold text-heading">
+            Eco-Points &amp; Eco-Store
+          </span>
+          <h2 data-i18n="flow.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            How Eco-Points &amp; Eco-Store Work
+          </h2>
+        </div>
+
+        <div class="mt-10 flex flex-col items-stretch gap-4 md:flex-row md:items-center">
+          <!-- Step 1: Yellow -->
+          <div class="bright-card flex-1 border-2 border-yellowBright bg-[#FEFCE8] p-6">
+            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full bg-yellowBright text-base font-extrabold text-heading shadow-sm">
+              1
+            </span>
+            <h3 data-i18n="flow.s1Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Sort &amp; Snap a Photo
+            </h3>
+            <p data-i18n="flow.s1Desc" class="mt-2 text-sm leading-relaxed text-heading/85">
+              Separate your home waste into clean bins and upload a quick photo on our website.
+            </p>
+          </div>
+
+          <div class="flex shrink-0 items-center justify-center text-cyanMain">
+            <i data-lucide="arrow-right" class="hidden h-6 w-6 md:block"></i>
+            <i data-lucide="arrow-down" class="h-6 w-6 md:hidden"></i>
+          </div>
+
+          <!-- Step 2: Green -->
+          <div class="bright-card flex-1 border-2 border-greenBright bg-[#F0FDF4] p-6">
+            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full bg-greenBright text-base font-extrabold text-white shadow-sm">
+              2
+            </span>
+            <h3 data-i18n="flow.s2Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Earn Eco-Points
+            </h3>
+            <p data-i18n="flow.s2Desc" class="mt-2 text-sm leading-relaxed text-heading/85">
+              Our system verifies your photo and instantly adds Eco-Points to your wallet.
+            </p>
+          </div>
+
+          <div class="flex shrink-0 items-center justify-center text-orangeBright">
+            <i data-lucide="arrow-right" class="hidden h-6 w-6 md:block"></i>
+            <i data-lucide="arrow-down" class="h-6 w-6 md:hidden"></i>
+          </div>
+
+          <!-- Step 3: Orange -->
+          <div class="bright-card flex-1 border-2 border-orangeBright bg-[#FFF7ED] p-6">
+            <span class="font-display flex h-10 w-10 items-center justify-center rounded-full bg-orangeBright text-base font-extrabold text-white shadow-sm">
+              3
+            </span>
+            <h3 data-i18n="flow.s3Title" class="font-display mt-4 text-lg font-bold text-heading">
+              Shop or Publish
+            </h3>
+            <p data-i18n="flow.s3Desc" class="mt-2 text-sm leading-relaxed text-heading/85">
+              Use your points in the Eco-Store to get recycled decor, notebooks, or shampoo bars—or make your own recycled crafts and publish them for others to buy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: QUICK FAQ ACCORDION (3 SIMPLE QUESTIONS)
+    ========================================================== -->
+    <section id="faq" class="border-t border-[#E2E8F0] bg-white py-16">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span data-i18n="faq.eyebrow" class="inline-flex items-center rounded-full border border-orangeBright bg-[#FFF7ED] px-3.5 py-1 text-xs font-bold text-[#C2410C]">
+            Quick FAQ
+          </span>
+          <h2 data-i18n="faq.title" class="font-display mt-3 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            Common Questions Answered Simply
+          </h2>
+        </div>
+
+        <div class="mt-10 space-y-3.5">
+          <!-- FAQ 1 -->
+          <div class="faq-item overflow-hidden rounded-2xl border-2 border-skyBlue bg-[#F0F9FF]/50">
+            <button
+              type="button"
+              aria-expanded="true"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-heading transition hover:bg-[#F0F9FF]"
+            >
+              <span data-i18n="faq.q1">Is this free for residents and students?</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 rotate-180 text-cyanMain transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel border-t border-skyBlue/40 bg-white px-5 py-4">
+              <p data-i18n="faq.a1" class="text-sm leading-relaxed text-muted">
+                Yes! Residents can sort waste, earn Eco-Points, and publish recycled crafts for free. Only large societies, schools, and offices pay a monthly plan for the tracking dashboard.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-heading transition hover:bg-[#F8FAFC]"
+            >
+              <span data-i18n="faq.q2">What happens to things that cannot be recycled, like chip packets?</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-muted transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
+              <p data-i18n="faq.a2" class="text-sm leading-relaxed text-muted">
+                When kept dry and clean, multi-layered wrappers are collected from nearby buildings and sent to cement factories to be used as industrial fuel (RDF) instead of going to a landfill.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-heading transition hover:bg-[#F8FAFC]"
+            >
+              <span data-i18n="faq.q3">Can I really sell or publish my own recycled crafts?</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-muted transition-transform duration-200"></i>
+            </button>
+            <div class="faq-panel hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
+              <p data-i18n="faq.a3" class="text-sm leading-relaxed text-muted">
+                Yes! Go to the Eco-Store, click &apos;+ Publish Recycled Item&apos;, upload a photo of what you made, and it goes live right away.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================

@@ -18,7 +18,11 @@ export function loadEcoPointsState() {
     if (typeof parsed?.points !== 'number' || !Array.isArray(parsed?.submissions)) {
       return createInitialEcoPointsState();
     }
-    return parsed;
+    return {
+      ...parsed,
+      orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+      publishedProducts: Array.isArray(parsed.publishedProducts) ? parsed.publishedProducts : [],
+    };
   } catch {
     return createInitialEcoPointsState();
   }

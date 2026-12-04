@@ -98,159 +98,177 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------------------------------------------------------
-     4. INTERACTIVE WASTE-SORTER WIDGET
+     4. LIVE INTERACTIVE WASTE SORTER DEMO (5 COLORFUL ITEMS)
   ---------------------------------------------------------- */
-  const sorterDatabase = [
-    {
-      keywords: ['chips', 'packet', 'wrapper', 'lays', 'kurkure', 'biscuit', 'snack', 'mlp', 'sachet', 'noodle'],
-      name: 'Chips Packet / Multi-Layer Wrapper',
-      bin: 'Dry Non-Recyclable',
-      theme: 'indigo',
-      route: 'Dry Non-Recyclable → Routed to Cement Kiln as RDF',
-      tip: 'Empty crumbs completely and keep dry—no rinsing required.',
+  const demoSorterMeta = {
+    1: {
+      activeBtn: 'border-orangeBright bg-orangeBright text-white',
+      idleBtn: 'border-orangeBright bg-[#FFF7ED] text-heading hover:bg-orangeBright hover:text-white',
+      box: 'bright-card mt-7 border-2 border-orangeBright bg-[#FFF7ED]/50 p-6 sm:p-7',
+      dot: 'h-3.5 w-3.5 rounded-full bg-orangeBright',
+      keys: ['demo.i1Name', 'demo.i1Bin', 'demo.i1Where', 'demo.i1Reward'],
+      fallback: {
+        name: 'Chips Packet',
+        bin: 'Dry Non-Recyclable Bin',
+        where: 'Sent to a Cement Factory as Fuel — Zero Landfill!',
+        reward: 'Log this at home to earn +15 to +30 Eco-Points',
+      },
     },
-    {
-      keywords: ['milk', 'carton', 'tetra', 'tetrapak', 'juice box'],
-      name: 'Milk Carton (Tetra Pak)',
-      bin: 'Dry Recyclable',
-      theme: 'teal',
-      route: 'Dry Recyclable → Pulped at Verified Paper & Carton Mill',
-      tip: 'Rinse lightly, flatten flat, and place in the Dry Recyclable bin.',
+    2: {
+      activeBtn: 'border-greenBright bg-greenBright text-white',
+      idleBtn: 'border-greenBright bg-[#F0FDF4] text-heading hover:bg-greenBright hover:text-white',
+      box: 'bright-card mt-7 border-2 border-greenBright bg-[#F0FDF4]/60 p-6 sm:p-7',
+      dot: 'h-3.5 w-3.5 rounded-full bg-greenBright',
+      keys: ['demo.i2Name', 'demo.i2Bin', 'demo.i2Where', 'demo.i2Reward'],
+      fallback: {
+        name: 'Vegetable Peels',
+        bin: 'Green Wet Compost Bin',
+        where: 'Composted on-site or locally into rich garden soil',
+        reward: 'Snap a quick compost bin photo to earn +25 Eco-Points',
+      },
     },
-    {
-      keywords: ['cardboard', 'box', 'amazon', 'flipkart', 'corrugated', 'paper', 'newspaper', 'magazine'],
-      name: 'Cardboard Box / Clean Paper',
-      bin: 'Dry Recyclable',
-      theme: 'teal',
-      route: 'Dry Recyclable → Direct Bulk Pickup to Paper Mill',
-      tip: 'Flatten boxes to save storage space and keep away from wet waste.',
+    3: {
+      activeBtn: 'border-skyBlue bg-skyBlue text-white',
+      idleBtn: 'border-skyBlue bg-[#F0F9FF] text-heading hover:bg-skyBlue hover:text-white',
+      box: 'bright-card mt-7 border-2 border-skyBlue bg-[#F0F9FF]/60 p-6 sm:p-7',
+      dot: 'h-3.5 w-3.5 rounded-full bg-skyBlue',
+      keys: ['demo.i3Name', 'demo.i3Bin', 'demo.i3Where', 'demo.i3Reward'],
+      fallback: {
+        name: 'Newspaper / Cardboard',
+        bin: 'Light Blue Dry Recyclable Bin',
+        where: 'Picked up clean by local kabadiwalas & recyclers 3x faster',
+        reward: 'Sort clean paper and log it to earn +15 to +30 Eco-Points',
+      },
     },
-    {
-      keywords: ['kitchen', 'scraps', 'food', 'peel', 'banana', 'vegetable', 'fruit', 'leftover', 'coffee', 'tea', 'organic'],
-      name: 'Kitchen Scraps & Food Waste',
-      bin: 'Wet / Organic',
-      theme: 'emerald',
-      route: 'Wet Organic → On-Site Composting or Biogas Plant',
-      tip: 'Keep free of plastic bags or spoons so compost stays 100% pure.',
+    4: {
+      activeBtn: 'border-redBright bg-redBright text-white',
+      idleBtn: 'border-redBright bg-[#FEF2F2] text-heading hover:bg-redBright hover:text-white',
+      box: 'bright-card mt-7 border-2 border-redBright bg-[#FEF2F2]/60 p-6 sm:p-7',
+      dot: 'h-3.5 w-3.5 rounded-full bg-redBright',
+      keys: ['demo.i4Name', 'demo.i4Bin', 'demo.i4Where', 'demo.i4Reward'],
+      fallback: {
+        name: 'Old Phone Charger',
+        bin: 'Red E-Waste / Hazardous Bin',
+        where: 'Sent safely to licensed e-waste dismantlers (never the dump)',
+        reward: 'Separate hazardous electronics to earn +30 Eco-Points',
+      },
     },
-    {
-      keywords: ['glass', 'bottle', 'jar'],
-      name: 'Glass Bottle / Jar',
-      bin: 'Dry Recyclable',
-      theme: 'teal',
-      route: 'Dry Recyclable → Crushed & Remelted at Glass Foundry',
-      tip: 'Empty liquids and keep intact (do not shatter) for safe handling.',
-    },
-    {
-      keywords: ['plastic bottle', 'pet', 'water bottle', 'coke', 'soda', 'hdpe', 'shampoo', 'can', 'tin', 'aluminum'],
-      name: 'PET Bottle / Metal Can',
-      bin: 'Dry Recyclable',
-      theme: 'teal',
-      route: 'Dry Recyclable → Verified Plastic / Metal Recycler',
-      tip: 'Crush bottles to reduce volume and leave caps screwed on.',
-    },
-    {
-      keywords: ['battery', 'ewaste', 'e-waste', 'charger', 'bulb', 'phone', 'cable'],
-      name: 'E-Waste / Batteries',
-      bin: 'Special E-Waste',
-      theme: 'purple',
-      route: 'Special Collection → Certified E-Waste Dismantler',
-      tip: 'Never mix with regular bins—drop in your building’s monthly e-waste box.',
-    },
-  ];
-
-  const themeClasses = {
-    emerald: {
-      badge: 'border border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]',
-      dot: 'bg-[#10B981]',
-    },
-    teal: {
-      badge: 'border border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]',
-      dot: 'bg-[#2563EB]',
-    },
-    indigo: {
-      badge: 'border border-[#C7D2FE] bg-[#EEF2FF] text-[#4338CA]',
-      dot: 'bg-[#6366F1]',
-    },
-    purple: {
-      badge: 'border border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]',
-      dot: 'bg-[#F43F5E]',
+    5: {
+      activeBtn: 'border-cyanMain bg-cyanMain text-white',
+      idleBtn: 'border-cyanMain bg-[#ECFEFF] text-heading hover:bg-cyanMain hover:text-white',
+      box: 'bright-card mt-7 border-2 border-cyanMain bg-[#ECFEFF]/60 p-6 sm:p-7',
+      dot: 'h-3.5 w-3.5 rounded-full bg-cyanMain',
+      keys: ['demo.i5Name', 'demo.i5Bin', 'demo.i5Where', 'demo.i5Reward'],
+      fallback: {
+        name: 'Glass Bottle',
+        bin: 'Cyan Clean Dry Glass Bin',
+        where: 'Sent to glass recyclers or upcycled into lamps in our Eco-Store',
+        reward: 'Clean glass boosts your streak by +15 to +30 Eco-Points',
+      },
     },
   };
 
-  const sorterForm = document.getElementById('sorter-form');
-  const sorterInput = document.getElementById('sorter-input');
-  const sorterChips = document.querySelectorAll('.sorter-chip');
-  const resultItemName = document.getElementById('result-item-name');
-  const resultBinBadge = document.getElementById('result-bin-badge');
-  const resultBinDot = document.getElementById('result-bin-dot');
-  const resultBinLabel = document.getElementById('result-bin-label');
-  const resultRoute = document.getElementById('result-route');
-  const resultTip = document.getElementById('result-tip');
+  const demoBtns = document.querySelectorAll('.demo-item-btn');
+  const demoResultBox = document.getElementById('demo-sorter-result');
+  const demoSelectedName = document.getElementById('demo-selected-name');
+  const demoSelectedDot = document.getElementById('demo-selected-dot');
+  const demoResultBin = document.getElementById('demo-result-bin');
+  const demoResultWhere = document.getElementById('demo-result-where');
+  const demoResultReward = document.getElementById('demo-result-reward');
 
-  function classifyWaste(rawQuery) {
-    const query = rawQuery.trim().toLowerCase();
-    if (!query) return null;
-
-    const match = sorterDatabase.find((entry) =>
-      entry.keywords.some((kw) => query.includes(kw) || kw.includes(query))
-    );
-
-    if (match) {
-      return {
-        displayName: rawQuery.trim(),
-        bin: match.bin,
-        theme: match.theme,
-        route: match.route,
-        tip: match.tip,
-      };
+  function getLocalizedDemoText(key, fallbackText) {
+    if (typeof window.__cyclieTranslate === 'function') {
+      const val = window.__cyclieTranslate(key);
+      if (val && val !== key) return val;
     }
-
-    return {
-      displayName: rawQuery.trim(),
-      bin: 'Dry Non-Recyclable',
-      theme: 'indigo',
-      route: 'Dry Non-Recyclable → Assessed & Routed via RDF Co-Processing',
-      tip: 'Keep dry and separate from wet kitchen waste. Our facility audit tags new items automatically.',
-    };
+    return fallbackText;
   }
 
-  function renderSorterResult(queryText, customDisplayName) {
-    const result = classifyWaste(queryText);
-    if (!result) return;
+  function selectDemoItem(idx) {
+    const config = demoSorterMeta[idx];
+    if (!config) return;
 
-    const palette = themeClasses[result.theme] || themeClasses.indigo;
+    demoBtns.forEach((btn) => {
+      const bIdx = btn.getAttribute('data-demo-idx');
+      const bCfg = demoSorterMeta[bIdx];
+      if (!bCfg) return;
+      const isSelected = String(bIdx) === String(idx);
+      btn.setAttribute('aria-pressed', String(isSelected));
+      btn.className = `demo-item-btn rounded-xl border-2 px-4 py-2.5 text-sm font-bold shadow-sm transition ${
+        isSelected ? bCfg.activeBtn : bCfg.idleBtn
+      }`;
+    });
 
-    if (resultItemName) resultItemName.textContent = customDisplayName || result.displayName;
-    if (resultBinLabel) resultBinLabel.textContent = result.bin;
-    if (resultBinBadge) {
-      resultBinBadge.className = `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${palette.badge}`;
+    if (demoResultBox) demoResultBox.className = config.box;
+    if (demoSelectedDot) demoSelectedDot.className = config.dot;
+
+    const [kName, kBin, kWhere, kReward] = config.keys;
+    if (demoSelectedName) {
+      demoSelectedName.setAttribute('data-i18n', kName);
+      demoSelectedName.textContent = getLocalizedDemoText(kName, config.fallback.name);
     }
-    if (resultBinDot) {
-      resultBinDot.className = `h-2 w-2 rounded-full ${palette.dot}`;
+    if (demoResultBin) {
+      demoResultBin.setAttribute('data-i18n', kBin);
+      demoResultBin.textContent = getLocalizedDemoText(kBin, config.fallback.bin);
     }
-    if (resultRoute) resultRoute.textContent = result.route;
-    if (resultTip) {
-      resultTip.innerHTML = `<strong class="text-[#0F172A]">Prep tip:</strong> ${result.tip}`;
+    if (demoResultWhere) {
+      demoResultWhere.setAttribute('data-i18n', kWhere);
+      demoResultWhere.textContent = getLocalizedDemoText(kWhere, config.fallback.where);
+    }
+    if (demoResultReward) {
+      demoResultReward.setAttribute('data-i18n', kReward);
+      demoResultReward.textContent = getLocalizedDemoText(kReward, config.fallback.reward);
     }
   }
 
-  sorterForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = sorterInput?.value || '';
-    if (val.trim()) renderSorterResult(val);
+  demoBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = btn.getAttribute('data-demo-idx');
+      if (idx) selectDemoItem(idx);
+    });
   });
 
-  sorterChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const itemKey = chip.getAttribute('data-item') || chip.textContent.trim();
-      const displayLabel = chip.textContent.trim();
-      if (sorterInput) sorterInput.value = displayLabel;
+  /* ---------------------------------------------------------
+     4B. QUICK FAQ ACCORDION
+  ---------------------------------------------------------- */
+  const faqToggles = document.querySelectorAll('.faq-toggle');
+  faqToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      const parentItem = toggle.closest('.faq-item');
+      const panel = parentItem?.querySelector('.faq-panel');
+      const chevron = toggle.querySelector('.faq-chevron');
 
-      sorterChips.forEach((c) => c.classList.remove('border-[#10B981]', 'bg-[#ECFDF5]', 'text-[#065F46]'));
-      chip.classList.add('border-[#10B981]', 'bg-[#ECFDF5]', 'text-[#065F46]');
+      // Close other FAQ panels for clean, calm spacing
+      faqToggles.forEach((otherToggle) => {
+        if (otherToggle === toggle) return;
+        otherToggle.setAttribute('aria-expanded', 'false');
+        const otherItem = otherToggle.closest('.faq-item');
+        const otherPanel = otherItem?.querySelector('.faq-panel');
+        const otherChevron = otherToggle.querySelector('.faq-chevron');
+        otherPanel?.classList.add('hidden');
+        otherChevron?.classList.remove('rotate-180', 'text-cyanMain');
+        otherChevron?.classList.add('text-muted');
+        if (otherItem) {
+          otherItem.className = 'faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white';
+        }
+      });
 
-      renderSorterResult(itemKey, displayLabel);
+      const nextExpanded = !isExpanded;
+      toggle.setAttribute('aria-expanded', String(nextExpanded));
+      panel?.classList.toggle('hidden', !nextExpanded);
+
+      if (chevron) {
+        chevron.classList.toggle('rotate-180', nextExpanded);
+        chevron.classList.toggle('text-cyanMain', nextExpanded);
+        chevron.classList.toggle('text-muted', !nextExpanded);
+      }
+
+      if (parentItem) {
+        parentItem.className = nextExpanded
+          ? 'faq-item overflow-hidden rounded-2xl border-2 border-skyBlue bg-[#F0F9FF]/50'
+          : 'faq-item overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white';
+      }
     });
   });
 
