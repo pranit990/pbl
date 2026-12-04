@@ -18,23 +18,27 @@ import { fileToThumbnailDataUrl } from '../utils/ecoPointsStorage';
 function generateSamplePhotoDataUrl(actionId) {
   const isFourWay = actionId === 'four-way';
   const label =
-    actionId === 'composting'
-      ? 'Balcony Compost Pot'
-      : actionId === 'zero-waste-switch'
-      ? 'Shampoo Bar & Cloth Bag'
+    actionId === 'compost-pit'
+      ? 'Vegetable Peel Compost Pit'
+      : actionId === 'ditch-sachets'
+      ? 'Refillable Bottle & Solid Bar'
+      : actionId === 'art-craft'
+      ? 'Upcycled Craft Proof'
       : isFourWay
       ? '4-Way Home Segregation'
       : '2-Way Wet & Dry Bins';
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" fill="#F8FAFC"/><rect x="18" y="34" width="60" height="114" rx="10" fill="#06B6D4"/><text x="48" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFF">WET</text><rect x="92" y="34" width="60" height="114" rx="10" fill="#0E7490"/><text x="122" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFF">DRY</text><rect x="166" y="34" width="60" height="114" rx="10" fill="${
-    isFourWay ? '#06B6D4' : '#E2E8F0'
-  }"/><text x="196" y="95" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="${
-    isFourWay ? '#FFF' : '#0E7490'
-  }">${isFourWay ? 'SANITARY' : 'KABADI'}</text><rect x="240" y="34" width="60" height="114" rx="10" fill="${
-    isFourWay ? '#7DD3FC' : '#E2E8F0'
-  }"/><text x="270" y="95" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#0F172A">${
-    isFourWay ? 'HAZARD' : 'COMPOST'
-  }</text><text x="160" y="178" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">${label}</text></svg>`;
+  const safeLabel = label.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" fill="#F8FAFC"/><rect x="18" y="34" width="60" height="114" rx="10" fill="#22C55E"/><text x="48" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFF">WET</text><rect x="92" y="34" width="60" height="114" rx="10" fill="#38BDF8"/><text x="122" y="95" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#0F172A">DRY</text><rect x="166" y="34" width="60" height="114" rx="10" fill="${
+    isFourWay ? '#FACC15' : '#06B6D4'
+  }"/><text x="196" y="95" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#0F172A">${
+    isFourWay ? 'SANITARY' : 'REFILL'
+  }</text><rect x="240" y="34" width="60" height="114" rx="10" fill="${
+    isFourWay ? '#EF4444' : '#F97316'
+  }"/><text x="270" y="95" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFF">${
+    isFourWay ? 'HAZARD' : 'CRAFT'
+  }</text><text x="160" y="178" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">${safeLabel}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
@@ -42,6 +46,7 @@ export default function EarnPointsModule({
   ecoState,
   onSubmitSegregationPhoto,
   onGoToStore,
+  onGoToPublishCraft,
 }) {
   const { t } = useLanguage();
   const [selectedActionId, setSelectedActionId] = useState('four-way');
@@ -187,6 +192,20 @@ export default function EarnPointsModule({
                   );
                 })}
               </div>
+              {selectedAction?.autoPublishReward && onGoToPublishCraft && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FACC15] bg-[#FEFCE8] px-3.5 py-2.5 text-xs">
+                  <span className="font-medium text-[#0F172A]">
+                    Tip: Publishing a craft in the Eco-Store awards <strong>+40 Eco-Points</strong> automatically!
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onGoToPublishCraft}
+                    className="rounded-lg bg-[#F97316] px-3 py-1.5 font-semibold text-white transition hover:bg-[#EA580C]"
+                  >
+                    {t('earn.publishCta')}
+                  </button>
+                </div>
+              )}
             </div>
 
             <div>

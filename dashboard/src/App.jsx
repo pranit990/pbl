@@ -86,6 +86,7 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logModalOpen, setLogModalOpen] = useState(false);
+  const [openPublishOnStore, setOpenPublishOnStore] = useState(false);
   const [toasts, setToasts] = useState([]);
 
   const [userProfile] = useState(() => {
@@ -127,6 +128,13 @@ export default function App() {
     window.addEventListener('hashchange', syncHashTab);
     return () => window.removeEventListener('hashchange', syncHashTab);
   }, []);
+
+  useEffect(() => {
+    const nextHash = `#${activeTab}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     const syncExternal = () => {
@@ -382,25 +390,39 @@ export default function App() {
     addToast(`Redeemed "${product.name}" (-${product.points} pts)!`);
   };
 
-  // Creator Publishing: Publish user-crafted recycled item to Eco-Store
+  // Creator Publishing: Publish user-crafted recycled item to Eco-Store & award +40 Eco-Points
   const handlePublishProduct = (newProduct) => {
     const item = {
       id: `creator-${Date.now().toString(36)}`,
       ...newProduct,
       isUserPublished: true,
     };
+    const bonusPoints = 40;
+    const craftSub = {
+      id: `SUB-${Math.floor(200 + Math.random() * 799)}`,
+      date: new Date().toISOString().slice(0, 10),
+      actionType: `Art & Craft Reuse: ${item.name}`,
+      weightKg: 0.8,
+      pointsEarned: bonusPoints,
+      status: 'Verified',
+      thumbnail: item.thumbnail,
+    };
+
     const nextEco = {
       ...ecoState,
+      points: (ecoState.points || 0) + bonusPoints,
+      streakDays: (ecoState.streakDays || 0) + 1,
       publishedProducts: [item, ...(ecoState.publishedProducts || [])],
+      submissions: [craftSub, ...(ecoState.submissions || [])],
     };
     setEcoState(nextEco);
     saveEcoPointsState(nextEco);
 
     setAppState((prev) => ({
       ...prev,
-      ...pushActivity(prev, `Published "${item.name}" to the Eco-Store.`),
+      ...pushActivity(prev, `Published "${item.name}" to Eco-Store (+40 Eco-Points earned).`),
     }));
-    addToast(`Published "${item.name}" to Eco-Store!`);
+    addToast(`Published "${item.name}"! +40 Eco-Points added to your wallet.`);
   };
 
   // Home 4-Way Photo Upload & Eco-Points Verification
@@ -622,6 +644,8 @@ export default function App() {
                   onRedeemProduct={handleRedeemProduct}
                   onPublishProduct={handlePublishProduct}
                   onGoToEarnPoints={() => setActiveTab('earnpoints')}
+                  initialPublishOpen={openPublishOnStore}
+                  onConsumePublishIntent={() => setOpenPublishOnStore(false)}
                 />
               )}
               {activeTab === 'earnpoints' && (
@@ -629,6 +653,10 @@ export default function App() {
                   ecoState={ecoState}
                   onSubmitSegregationPhoto={handleSubmitSegregationPhoto}
                   onGoToStore={() => setActiveTab('ecostore')}
+                  onGoToPublishCraft={() => {
+                    setOpenPublishOnStore(true);
+                    setActiveTab('ecostore');
+                  }}
                 />
               )}
               {activeTab === 'compliance' && (

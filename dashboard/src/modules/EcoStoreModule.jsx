@@ -1,80 +1,104 @@
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
-  BookOpen,
   CheckCircle2,
   Coins,
-  LampDesk,
-  Layers,
-  Leaf,
   Package,
   Plus,
-  ShoppingBag,
+  Search,
   Sparkles,
   UploadCloud,
   X,
 } from 'lucide-react';
 import AnimatedNumber from '../components/AnimatedNumber';
-import { ECO_STORE_PRODUCTS } from '../data/ecoStoreData';
+import {
+  ECO_STORE_FILTER_TABS,
+  ECO_STORE_PRODUCTS,
+  PUBLISH_CATEGORY_OPTIONS,
+} from '../data/ecoStoreData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fileToThumbnailDataUrl } from '../utils/ecoPointsStorage';
 
+const ITEMS_PER_PAGE = 12;
+
 function generateSampleCraftPhoto(title) {
-  const safe = (title || 'Upcycled Craft').slice(0, 26);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><rect width="320" height="180" fill="#FFF7ED"/><rect x="20" y="20" width="280" height="110" rx="14" fill="#FEF9C3" stroke="#F97316" stroke-width="3"/><circle cx="105" cy="75" r="28" fill="#22C55E"/><rect x="155" y="47" width="80" height="56" rx="10" fill="#38BDF8"/><text x="160" y="156" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0F172A">${safe}</text></svg>`;
+  const safe = (title || 'Upcycled Craft').slice(0, 26).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="168" viewBox="0 0 320 168"><rect width="320" height="168" fill="#FEFCE8"/><rect x="24" y="18" width="272" height="104" rx="14" fill="#FFF7ED" stroke="#F97316" stroke-width="3"/><circle cx="110" cy="70" r="26" fill="#22C55E" stroke="#0F172A" stroke-width="2"/><rect x="158" y="44" width="76" height="52" rx="10" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/><text x="160" y="148" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">${safe}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
-
-const PRODUCT_ICONS = {
-  sparkles: Sparkles,
-  leaf: Leaf,
-  'shopping-bag': ShoppingBag,
-  'lamp-desk': LampDesk,
-  layers: Layers,
-  'book-open': BookOpen,
-};
 
 export default function EcoStoreModule({
   ecoState,
   onRedeemProduct,
   onPublishProduct,
   onGoToEarnPoints,
+  initialPublishOpen = false,
+  onConsumePublishIntent,
 }) {
   const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
   const [ordersOpen, setOrdersOpen] = useState(false);
   const [shortfallAlert, setShortfallAlert] = useState(null);
   const [publishOpen, setPublishOpen] = useState(false);
 
   const [craftTitle, setCraftTitle] = useState('');
-  const [craftCategory, setCraftCategory] = useState('Home Decor');
-  const [craftPartner, setCraftPartner] = useState('');
-  const [craftImpact, setCraftImpact] = useState('');
-  const [craftPoints, setCraftPoints] = useState('200');
-  const [craftPriceInr, setCraftPriceInr] = useState('160');
+  const [craftCategory, setCraftCategory] = useState('Decorative');
+  const [craftPoints, setCraftPoints] = useState('150');
+  const [craftUses, setCraftUses] = useState('');
   const [craftPhoto, setCraftPhoto] = useState(null);
   const [craftPhotoName, setCraftPhotoName] = useState('');
   const [craftError, setCraftError] = useState('');
   const craftFileRef = useRef(null);
 
-  const categoryTabs = [
-    { id: 'All', label: t('store.catAll') },
-    { id: 'Home Decor', label: t('store.catDecor') },
-    { id: 'Plastic-Free Switch', label: t('store.catPlasticFree') },
-    { id: 'Bags & Utility', label: t('store.catBags') },
-    { id: 'Stationery', label: t('store.catStationery') },
-  ];
+  useEffect(() => {
+    if (initialPublishOpen) {
+      setPublishOpen(true);
+      onConsumePublishIntent?.();
+    }
+  }, [initialPublishOpen, onConsumePublishIntent]);
 
-  const allProducts = [...(ecoState.publishedProducts || []), ...ECO_STORE_PRODUCTS];
+  const allProducts = useMemo(
+    () => [...(ecoState.publishedProducts || []), ...ECO_STORE_PRODUCTS],
+    [ecoState.publishedProducts]
+  );
 
-  const filteredProducts =
-    selectedCategory === 'All'
-      ? allProducts
-      : allProducts.filter((p) => p.category === selectedCategory);
+  const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allProducts.filter((p) => {
+      if (selectedCategory === 'Eco-Friendly (Under ₹200)') {
+        if (!(p.category === 'Eco-Friendly Bars & Care' && Number(p.priceInr) < 200)) {
+          return false;
+        }
+      } else if (selectedCategory === 'Community Made') {
+        if (!p.isUserPublished) return false;
+      } else if (selectedCategory !== 'All') {
+        if (p.category !== selectedCategory) return false;
+      }
+
+      if (!q) return true;
+      const haystack = `${p.name || ''} ${p.category || ''} ${p.uses || ''} ${p.impact || ''} ${p.partner || ''}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [allProducts, selectedCategory, searchQuery]);
+
+  const visibleProducts = filteredProducts.slice(0, visibleCount);
+  const hasMore = filteredProducts.length > visibleCount;
+
+  const handleSelectCategory = (catId) => {
+    setSelectedCategory(catId);
+    setVisibleCount(ITEMS_PER_PAGE);
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setVisibleCount(ITEMS_PER_PAGE);
+  };
 
   const handleRedeem = (product) => {
-    const productName = product.nameKey ? t(product.nameKey) : product.name;
+    const productName = product.name;
     if (ecoState.points < product.points) {
       const needed = product.points - ecoState.points;
       setShortfallAlert({ productName, needed });
@@ -100,41 +124,61 @@ export default function EcoStoreModule({
   const handleSubmitPublish = (e) => {
     e.preventDefault();
     const name = craftTitle.trim();
-    const partner = craftPartner.trim() || 'Community Creator';
-    const impact = craftImpact.trim() || 'Handcrafted from clean household recyclables';
-    const points = Math.max(25, Math.min(2000, parseInt(craftPoints, 10) || 200));
-    const priceInr = Math.max(20, Math.min(10000, parseInt(craftPriceInr, 10) || 160));
+    const uses = craftUses.trim();
+    const rawPts = parseInt(craftPoints, 10);
+    const points = Number.isNaN(rawPts) ? 150 : Math.max(50, Math.min(500, rawPts));
+    const priceInr =
+      craftCategory === 'Eco-Friendly Bars & Care'
+        ? Math.min(195, Math.max(45, Math.round(points * 0.9)))
+        : Math.max(45, Math.round(points * 0.9));
 
-    if (!name) {
-      setCraftError('Please enter a name for your recycled craft.');
+    if (!craftPhoto) {
+      setCraftError('Please upload an item photo (or click Use Sample Craft Photo).');
       return;
     }
-    if (!craftPhoto) {
-      setCraftError('Please upload a craft photo or click Use Sample Photo.');
+    if (!name) {
+      setCraftError('Please enter an item name.');
       return;
+    }
+    if (!uses) {
+      setCraftError('Please describe the daily uses of this item.');
+      return;
+    }
+
+    let creatorName = 'Community Maker';
+    try {
+      const savedUser = localStorage.getItem('cyclie_auth_user');
+      if (savedUser) {
+        const parsed = JSON.parse(savedUser);
+        if (parsed?.name) creatorName = parsed.name;
+      }
+    } catch {
+      // Fallback to default creator name
     }
 
     onPublishProduct?.({
       name,
       category: craftCategory,
-      partner,
-      impact,
+      partner: creatorName,
+      uses,
       points,
       priceInr,
+      isEcoEssential: craftCategory === 'Eco-Friendly Bars & Care' && priceInr < 200,
       thumbnail: craftPhoto,
-      iconName: 'sparkles',
     });
 
     setCraftTitle('');
-    setCraftPartner('');
-    setCraftImpact('');
-    setCraftPoints('200');
-    setCraftPriceInr('160');
+    setCraftCategory('Decorative');
+    setCraftPoints('150');
+    setCraftUses('');
     setCraftPhoto(null);
     setCraftPhotoName('');
     setCraftError('');
     if (craftFileRef.current) craftFileRef.current.value = '';
     setPublishOpen(false);
+    setSelectedCategory('All');
+    setSearchQuery('');
+    setVisibleCount(ITEMS_PER_PAGE);
   };
 
   return (
@@ -169,10 +213,10 @@ export default function EcoStoreModule({
             <button
               type="button"
               onClick={() => setPublishOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#38BDF8] bg-[#F0F9FF] px-4 py-2.5 text-xs font-semibold text-[#0369A1] transition hover:bg-[#06B6D4] hover:text-white sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#06B6D4] bg-[#ECFEFF] px-4 py-2 text-xs font-bold text-[#0E7490] transition hover:bg-[#06B6D4] hover:text-white sm:text-sm"
             >
               <UploadCloud className="h-4 w-4" />
-              + Publish Recycled Item
+              {t('store.publishBtn')}
             </button>
           )}
           <button
@@ -231,115 +275,162 @@ export default function EcoStoreModule({
         )}
       </AnimatePresence>
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2">
-        {categoryTabs.map((cat) => {
-          const active = selectedCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                active
-                  ? 'border-[#F97316] bg-[#F97316] text-white'
-                  : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#F97316] hover:bg-[#FFF7ED] hover:text-[#0F172A]'
-              }`}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
+      {/* Search Bar + 7 Category Filter Tabs */}
+      <div className="space-y-3.5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1 sm:max-w-md">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={handleSearchChange}
+              placeholder={t('store.searchPlaceholder')}
+              aria-label="Search Eco-Store"
+              className="pop-input pl-10"
+            />
+          </div>
+          <p className="text-xs font-semibold text-[#475569]">
+            Showing <span className="text-[#0F172A]">{visibleProducts.length}</span> of{' '}
+            <span className="text-[#0F172A]">{filteredProducts.length}</span> items
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {ECO_STORE_FILTER_TABS.map((tab) => {
+            const active = selectedCategory === tab.id;
+            const isUnder200 = tab.id === 'Eco-Friendly (Under ₹200)';
+            const isCommunity = tab.id === 'Community Made';
+            let activeCls = 'border-[#F97316] bg-[#F97316] text-white';
+            if (isUnder200) activeCls = 'border-[#06B6D4] bg-[#06B6D4] text-white';
+            if (isCommunity) activeCls = 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]';
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleSelectCategory(tab.id)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? activeCls
+                    : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#06B6D4] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                }`}
+              >
+                {t(tab.labelKey) !== tab.labelKey ? t(tab.labelKey) : tab.fallback}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* 6 Realistic Product Cards */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {filteredProducts.map((product) => {
-          const Icon = PRODUCT_ICONS[product.iconName] || Package;
-          const canAfford = ecoState.points >= product.points;
-          const shortfall = product.points - ecoState.points;
-          const displayName = product.nameKey ? t(product.nameKey) : product.name;
-          const displayImpact = product.impactKey ? t(product.impactKey) : product.impact;
+      {/* Product Grid (12 items per page) */}
+      {visibleProducts.length === 0 ? (
+        <div className="pop-card p-10 text-center">
+          <Package className="mx-auto h-8 w-8 text-[#06B6D4]" />
+          <p className="font-display mt-3 text-base font-bold text-[#0F172A]">
+            No items match this filter yet
+          </p>
+          <p className="mt-1 text-xs text-[#475569]">
+            Try clearing your search or publish your own recycled craft!
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleProducts.map((product) => {
+            const canAfford = ecoState.points >= product.points;
+            const shortfall = product.points - ecoState.points;
+            const usesText = product.uses || product.impact || 'Practical daily eco-friendly reuse.';
 
-          return (
-            <div
-              key={product.id}
-              className="pop-card-hover flex flex-col justify-between p-5"
-            >
-              <div>
-                {product.thumbnail ? (
-                  <div className="relative overflow-hidden rounded-xl border border-[#FED7AA] bg-[#FFF7ED]">
+            return (
+              <div
+                key={product.id}
+                className="pop-card-hover flex flex-col justify-between p-4 sm:p-5"
+              >
+                <div>
+                  {/* 1. Photo of the Item + Badge Overlay */}
+                  <div className="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
                     <img
                       src={product.thumbnail}
-                      alt={displayName}
-                      className="h-32 w-full object-cover"
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-36 w-full object-cover"
                     />
-                    <span className="absolute left-2.5 top-2.5 rounded-full border border-[#FACC15] bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-bold text-[#0F172A]">
-                      Community Craft
-                    </span>
-                    <span className="font-display absolute right-2.5 top-2.5 rounded-lg bg-white/95 px-2.5 py-1 text-sm font-bold text-[#0F172A] shadow-sm">
-                      {product.points} pts
-                    </span>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between rounded-xl border border-[#FED7AA] bg-[#FFF7ED] p-4">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#FED7AA] bg-white text-[#F97316]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div className="text-right">
-                      <span className="inline-block rounded-full border border-[#FACC15] bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-bold text-[#0F172A]">
-                        {categoryTabs.find((c) => c.id === product.category)?.label || product.category}
+                    {product.isUserPublished ? (
+                      <span className="absolute left-2.5 top-2.5 rounded-full border border-[#FACC15] bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-bold text-[#0F172A] shadow-sm">
+                        {t('store.communityMadeBadge')}
                       </span>
-                      <div className="font-display mt-1 text-lg font-bold text-[#0F172A]">
-                        {product.points} pts
-                      </div>
-                    </div>
+                    ) : product.isEcoEssential ? (
+                      <span className="absolute left-2.5 top-2.5 rounded-full border border-[#06B6D4] bg-[#ECFEFF] px-2.5 py-0.5 text-[10px] font-bold text-[#0E7490] shadow-sm">
+                        {t('store.ecoEssentialBadge')}
+                      </span>
+                    ) : (
+                      <span className="absolute left-2.5 top-2.5 rounded-full border border-[#E2E8F0] bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold text-[#475569] shadow-sm">
+                        {product.category}
+                      </span>
+                    )}
                   </div>
-                )}
 
-                <h3 className="font-display mt-4 text-base font-bold leading-snug text-[#0F172A]">
-                  {displayName}
-                </h3>
-
-                <div className="mt-3 space-y-2 text-xs">
-                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
-                    <span className="text-[#475569]">{t('store.partnerLabel')}</span>
-                    <span className="text-right font-semibold text-[#0F172A]">{product.partner}</span>
+                  {/* 2. Points Required (Bright Green Badge) + Price */}
+                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-1 text-xs font-bold text-[#15803D]">
+                      <Coins className="h-3.5 w-3.5" />
+                      {product.points} Eco-Points
+                    </span>
+                    <span className="font-display text-sm font-bold text-[#0F172A]">
+                      ₹{product.priceInr}
+                    </span>
                   </div>
-                  <div className="rounded-lg border border-[#86EFAC] bg-[#F0FDF4] px-2.5 py-2">
-                    <span className="font-semibold text-[#15803D]">{t('store.impactLabel')}: </span>
-                    <span className="text-[#0F172A]">{displayImpact}</span>
+
+                  {/* Item Name */}
+                  <h3 className="font-display mt-2.5 text-base font-bold leading-snug text-[#0F172A]">
+                    {product.name}
+                  </h3>
+
+                  {/* 3. Clear "Uses:" Line */}
+                  <div className="mt-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs leading-relaxed">
+                    <span className="font-bold text-[#0F172A]">{t('store.usesLabel')}: </span>
+                    <span className="text-[#475569]">{usesText}</span>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-5 border-t border-[#E2E8F0] pt-4">
-                <div className="mb-3 flex items-center justify-between text-xs font-medium">
-                  <span className="text-[#475569]">
-                    {t('store.priceLabel')}: ₹{product.priceInr}
-                  </span>
-                  <span className={canAfford ? 'font-semibold text-[#15803D]' : 'font-semibold text-[#F97316]'}>
-                    {canAfford ? t('store.readyToRedeem') : `${t('store.needMorePts')} (+${shortfall})`}
-                  </span>
+                <div className="mt-4 border-t border-[#E2E8F0] pt-3.5">
+                  <div className="mb-2.5 flex items-center justify-between text-[11px] font-medium">
+                    <span className="truncate pr-2 text-[#475569]">{product.partner}</span>
+                    <span className={canAfford ? 'shrink-0 font-semibold text-[#15803D]' : 'shrink-0 font-semibold text-[#F97316]'}>
+                      {canAfford ? t('store.readyToRedeem') : `+${shortfall} pts needed`}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleRedeem(product)}
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                      canAfford
+                        ? 'bg-[#F97316] text-white hover:bg-[#EA580C]'
+                        : 'border border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C] hover:bg-[#FFEDD5]'
+                    }`}
+                  >
+                    <Coins className="h-4 w-4" />
+                    {t('store.redeemBtn')} ({product.points})
+                  </button>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleRedeem(product)}
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
-                    canAfford
-                      ? 'bg-[#F97316] text-white hover:bg-[#EA580C]'
-                      : 'border border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C] hover:bg-[#FFEDD5]'
-                  }`}
-                >
-                  <Coins className="h-4 w-4" />
-                  {t('store.redeemBtn')} ({product.points})
-                </button>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Clean Load More Pagination */}
+      {hasMore && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + ITEMS_PER_PAGE)}
+            className="inline-flex items-center gap-2 rounded-xl border-2 border-[#06B6D4] bg-white px-6 py-2.5 text-sm font-bold text-[#0E7490] shadow-sm transition hover:bg-[#06B6D4] hover:text-white"
+          >
+            {t('store.loadMore')} ({filteredProducts.length - visibleCount} remaining)
+          </button>
+        </div>
+      )}
 
       {/* My Orders Slide-Over Drawer */}
       <AnimatePresence>
@@ -397,10 +488,10 @@ export default function EcoStoreModule({
                       className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0E7490] border border-[#E2E8F0]">
+                        <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0E7490]">
                           {ord.id}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0E7490]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           {ord.status}
                         </span>
@@ -424,7 +515,7 @@ export default function EcoStoreModule({
         )}
       </AnimatePresence>
 
-      {/* Creator Publishing Modal */}
+      {/* Updated Creator Publishing Modal (+40 Eco-Points Auto Reward) */}
       <AnimatePresence>
         {publishOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -441,17 +532,15 @@ export default function EcoStoreModule({
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               role="dialog"
               aria-modal="true"
-              aria-label="Publish Recycled Item"
-              className="relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl"
+              aria-label={t('store.publishTitle')}
+              className="relative z-10 max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl"
             >
               <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                 <div>
                   <h3 className="font-display text-lg font-bold text-[#0F172A]">
-                    Publish Recycled Item
+                    {t('store.publishTitle')}
                   </h3>
-                  <p className="text-xs text-[#475569]">
-                    List your upcycled craft directly in the Eco-Store.
-                  </p>
+                  <p className="text-xs text-[#475569]">{t('store.publishSubtitle')}</p>
                 </div>
                 <button
                   type="button"
@@ -463,100 +552,18 @@ export default function EcoStoreModule({
                 </button>
               </div>
 
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#86EFAC] bg-[#F0FDF4] px-3 py-2 text-xs font-bold text-[#15803D]">
+                <Sparkles className="h-4 w-4 shrink-0" />
+                <span>{t('store.publishBonusBadge')}</span>
+              </div>
+
               <form onSubmit={handleSubmitPublish} className="mt-4 space-y-3.5">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                    Item Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={craftTitle}
-                    onChange={(e) => setCraftTitle(e.target.value)}
-                    placeholder="e.g., Upcycled Bottle Planter"
-                    className="pop-input"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                      Category
-                    </label>
-                    <select
-                      value={craftCategory}
-                      onChange={(e) => setCraftCategory(e.target.value)}
-                      className="pop-input"
-                    >
-                      <option value="Home Decor">Home Decor</option>
-                      <option value="Plastic-Free Switch">Plastic-Free Switch</option>
-                      <option value="Bags & Utility">Bags &amp; Utility</option>
-                      <option value="Stationery">Stationery</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                      Creator / Partner
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={craftPartner}
-                      onChange={(e) => setCraftPartner(e.target.value)}
-                      placeholder="e.g., Riya (Block C)"
-                      className="pop-input"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                    Recycled Material / Impact
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={craftImpact}
-                    onChange={(e) => setCraftImpact(e.target.value)}
-                    placeholder="e.g., Made from 3 reused glass bottles"
-                    className="pop-input"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                      Eco-Points
-                    </label>
-                    <input
-                      type="number"
-                      min="25"
-                      max="2000"
-                      required
-                      value={craftPoints}
-                      onChange={(e) => setCraftPoints(e.target.value)}
-                      className="pop-input"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                      Price (₹)
-                    </label>
-                    <input
-                      type="number"
-                      min="20"
-                      max="10000"
-                      required
-                      value={craftPriceInr}
-                      onChange={(e) => setCraftPriceInr(e.target.value)}
-                      className="pop-input"
-                    />
-                  </div>
-                </div>
-
+                {/* 1. Item Photo */}
                 <div>
                   <div className="mb-1 flex items-center justify-between">
-                    <label className="text-xs font-semibold text-[#0F172A]">Craft Photo</label>
+                    <label className="text-xs font-semibold text-[#0F172A]">
+                      {t('store.fieldPhoto')}
+                    </label>
                     <button
                       type="button"
                       onClick={() => {
@@ -594,10 +601,78 @@ export default function EcoStoreModule({
                     ) : (
                       <div className="flex flex-col items-center text-xs text-[#475569]">
                         <UploadCloud className="mb-1 h-5 w-5 text-[#06B6D4]" />
-                        <span>Click to upload craft photo</span>
+                        <span>Click to upload photo of your craft</span>
                       </div>
                     )}
                   </div>
+                </div>
+
+                {/* 2. Item Name */}
+                <div>
+                  <label htmlFor="publish-item-name" className="mb-1 block text-xs font-semibold text-[#0F172A]">
+                    {t('store.fieldName')}
+                  </label>
+                  <input
+                    id="publish-item-name"
+                    type="text"
+                    required
+                    value={craftTitle}
+                    onChange={(e) => setCraftTitle(e.target.value)}
+                    placeholder="e.g., Upcycled Bottle Pen Holder"
+                    className="pop-input"
+                  />
+                </div>
+
+                {/* 3. Category & 4. Points Required */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="publish-item-category" className="mb-1 block text-xs font-semibold text-[#0F172A]">
+                      {t('store.fieldCategory')}
+                    </label>
+                    <select
+                      id="publish-item-category"
+                      value={craftCategory}
+                      onChange={(e) => setCraftCategory(e.target.value)}
+                      className="pop-input"
+                    >
+                      {PUBLISH_CATEGORY_OPTIONS.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="publish-item-points" className="mb-1 block text-xs font-semibold text-[#0F172A]">
+                      {t('store.fieldPoints')}
+                    </label>
+                    <input
+                      id="publish-item-points"
+                      type="number"
+                      min="50"
+                      max="500"
+                      required
+                      value={craftPoints}
+                      onChange={(e) => setCraftPoints(e.target.value)}
+                      className="pop-input"
+                    />
+                  </div>
+                </div>
+
+                {/* 5. Uses of the Item */}
+                <div>
+                  <label htmlFor="publish-item-uses" className="mb-1 block text-xs font-semibold text-[#0F172A]">
+                    {t('store.fieldUses')}
+                  </label>
+                  <input
+                    id="publish-item-uses"
+                    type="text"
+                    required
+                    value={craftUses}
+                    onChange={(e) => setCraftUses(e.target.value)}
+                    placeholder="Use as a study desk pen holder or brush stand"
+                    className="pop-input"
+                  />
                 </div>
 
                 {craftError && (
@@ -606,10 +681,10 @@ export default function EcoStoreModule({
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#EA580C]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#EA580C]"
                 >
                   <Plus className="h-4 w-4" />
-                  Publish to Eco-Store
+                  {t('store.publishSubmit')}
                 </button>
               </form>
             </motion.div>
