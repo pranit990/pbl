@@ -16,43 +16,16 @@ export const PUBLISH_CATEGORY_OPTIONS = [
   'Bags & Utility',
 ];
 
-const CATEGORY_ARTWORK_PALETTE = {
-  'Eco-Friendly Bars & Care': { bg: '#ECFEFF', primary: '#06B6D4', secondary: '#22C55E', stroke: '#0E7490' },
-  Decorative: { bg: '#FFF7ED', primary: '#F97316', secondary: '#FACC15', stroke: '#C2410C' },
-  Stationery: { bg: '#F0F9FF', primary: '#38BDF8', secondary: '#FACC15', stroke: '#0369A1' },
-  'Plant Pots': { bg: '#F0FDF4', primary: '#22C55E', secondary: '#F97316', stroke: '#15803D' },
-  'Bags & Utility': { bg: '#FEFCE8', primary: '#FACC15', secondary: '#06B6D4', stroke: '#A16207' },
-};
+export const ECO_CRAFT_FALLBACK_PHOTO =
+  'https://images.pexels.com/photos/7852355/pexels-photo-7852355.jpeg?auto=compress&cs=tinysrgb&w=600';
 
-function makeProductSvgThumb(title, category, variantIdx = 0) {
-  const pal = CATEGORY_ARTWORK_PALETTE[category] || CATEGORY_ARTWORK_PALETTE.Decorative;
-  const shortTitle = title.length > 28 ? `${title.slice(0, 26)}…` : title;
-  const safeText = shortTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pexelsPhoto = (id) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
 
-  let illustration = '';
-  if (category === 'Eco-Friendly Bars & Care') {
-    illustration = variantIdx % 2 === 0
-      ? `<rect x="108" y="34" width="104" height="62" rx="14" fill="${pal.primary}" stroke="#0F172A" stroke-width="2.5"/><rect x="120" y="46" width="80" height="38" rx="8" fill="#FFFFFF" opacity="0.28"/><circle cx="222" cy="48" r="10" fill="${pal.secondary}" stroke="#0F172A" stroke-width="2"/><circle cx="98" cy="76" r="8" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>`
-      : `<rect x="94" y="64" width="132" height="22" rx="8" fill="#FACC15" stroke="#0F172A" stroke-width="2.5"/><rect x="108" y="36" width="38" height="28" rx="6" fill="${pal.secondary}" stroke="#0F172A" stroke-width="2"/><rect x="166" y="36" width="38" height="28" rx="6" fill="${pal.primary}" stroke="#0F172A" stroke-width="2"/>`;
-  } else if (category === 'Decorative') {
-    illustration = variantIdx % 2 === 0
-      ? `<path d="M138 30 h44 l8 62 c0 8 -8 12 -30 12 s-30 -4 -30 -12 z" fill="${pal.primary}" stroke="#0F172A" stroke-width="2.5"/><circle cx="160" cy="64" r="16" fill="${pal.secondary}" stroke="#0F172A" stroke-width="2"/><circle cx="160" cy="64" r="6" fill="#FFFFFF"/>`
-      : `<rect x="112" y="28" width="96" height="72" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/><circle cx="145" cy="58" r="14" fill="${pal.primary}"/><rect x="165" y="44" width="28" height="28" rx="6" fill="${pal.secondary}"/>`;
-  } else if (category === 'Stationery') {
-    illustration = variantIdx % 2 === 0
-      ? `<rect x="110" y="28" width="76" height="74" rx="8" fill="${pal.primary}" stroke="#0F172A" stroke-width="2.5"/><line x1="126" y1="46" x2="174" y2="46" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><line x1="126" y1="60" x2="174" y2="60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><rect x="196" y="34" width="14" height="66" rx="4" fill="${pal.secondary}" stroke="#0F172A" stroke-width="2"/>`
-      : `<rect x="104" y="34" width="112" height="62" rx="10" fill="${pal.secondary}" stroke="#0F172A" stroke-width="2.5"/><rect x="120" y="46" width="80" height="38" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/><circle cx="190" cy="65" r="7" fill="${pal.primary}"/>`;
-  } else if (category === 'Plant Pots') {
-    illustration = `<path d="M122 56 h76 l-10 46 h-56 z" fill="${pal.secondary}" stroke="#0F172A" stroke-width="2.5"/><path d="M160 56 V28" stroke="#15803D" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="142" cy="36" rx="16" ry="9" transform="rotate(-24 142 36)" fill="${pal.primary}" stroke="#0F172A" stroke-width="2"/><ellipse cx="178" cy="36" rx="16" ry="9" transform="rotate(24 178 36)" fill="${pal.primary}" stroke="#0F172A" stroke-width="2"/>`;
-  } else {
-    illustration = `<path d="M120 48 h80 l8 54 h-96 z" fill="${pal.primary}" stroke="#0F172A" stroke-width="2.5"/><path d="M140 48 c0 -18 40 -18 40 0" fill="none" stroke="#0F172A" stroke-width="3"/><circle cx="160" cy="74" r="14" fill="${pal.secondary}" stroke="#0F172A" stroke-width="2"/>`;
-  }
+const unsplashPhoto = (photoId) =>
+  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=600&q=80`;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="168" viewBox="0 0 320 168"><rect width="320" height="168" fill="${pal.bg}"/><circle cx="44" cy="38" r="24" fill="#FFFFFF" opacity="0.7"/><circle cx="276" cy="120" r="28" fill="#FFFFFF" opacity="0.6"/>${illustration}<text x="160" y="144" font-family="sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0F172A">${safeText}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
-function item(id, name, category, points, priceInr, uses, partner, idx, isEcoEssential = false) {
+function item(id, name, category, points, priceInr, uses, partner, imageUrl, isEcoEssential = false) {
   return {
     id,
     name,
@@ -63,66 +36,67 @@ function item(id, name, category, points, priceInr, uses, partner, idx, isEcoEss
     partner,
     isEcoEssential,
     isUserPublished: false,
-    thumbnail: makeProductSvgThumb(name, category, idx),
+    imageUrl,
+    thumbnail: imageUrl,
   };
 }
 
 export const ECO_STORE_PRODUCTS = [
   // Category 1: Eco-Friendly Bars & Care — From Our Side (10 Items — ALL Under ₹200)
-  item('bar-1', 'pH-Balanced Solid Shampoo Bar', 'Eco-Friendly Bars & Care', 190, 180, 'Replaces 2–3 plastic shampoo bottles; lasts 50–80 washes.', 'EarthLather Co.', 0, true),
-  item('bar-2', 'Neem & Tulsi Bathing Soap Bar (Paper-Wrapped)', 'Eco-Friendly Bars & Care', 100, 95, 'Zero-plastic daily body wash without liquid bottles.', 'EarthLather Co.', 1, true),
-  item('bar-3', 'Charcoal & Clay Solid Face Wash Bar', 'Eco-Friendly Bars & Care', 160, 150, 'Daily facial cleanser that replaces plastic face-wash tubes.', 'EarthLather Co.', 2, true),
-  item('bar-4', 'Slotted Bamboo Soap & Shampoo Draining Tray', 'Eco-Friendly Bars & Care', 110, 99, 'Keeps solid bars dry in the shower so they last longer.', 'GreenWeave Craft', 3, true),
-  item('bar-5', 'Traditional Herbal Hair Wash Powder (Reetha, Shikakai, Amla)', 'Eco-Friendly Bars & Care', 130, 120, 'Mix with water into a natural zero-plastic hair cleanser.', 'Ghaziabad Herb Collective', 4, true),
-  item('bar-6', 'Solid Lemon Dishwashing Bar', 'Eco-Friendly Bars & Care', 90, 85, 'Cleans kitchen utensils without plastic dish-gel bottles.', 'EarthLather Co.', 5, true),
-  item('bar-7', 'Biodegradable Bamboo Toothbrush (Pack of 2)', 'Eco-Friendly Bars & Care', 110, 99, 'Everyday brushing with a compostable bamboo handle.', 'EcoRoots India', 6, true),
-  item('bar-8', 'Natural Loofah Kitchen Scrub Pad (Set of 2)', 'Eco-Friendly Bars & Care', 80, 75, 'Plastic-free scrubber for washing dishes and pans.', 'Gramin Fibre Co.', 7, true),
-  item('bar-9', 'Reusable Cotton Produce & Grocery Bag', 'Eco-Friendly Bars & Care', 100, 90, 'Replaces single-use polythene bags at vegetable markets.', 'ReThread NGO', 8, true),
-  item('bar-10', 'Stainless Steel Reusable Straw + Brush Kit', 'Eco-Friendly Bars & Care', 120, 110, 'Reusable drinking straw for juices and shakes.', 'ZeroSip Collective', 9, true),
+  item('bar-1', 'pH-Balanced Solid Shampoo Bar', 'Eco-Friendly Bars & Care', 190, 180, 'Replaces 2–3 plastic shampoo bottles; lasts 50–80 washes.', 'EarthLather Co.', pexelsPhoto(7262414), true),
+  item('bar-2', 'Neem & Tulsi Bathing Soap Bar (Paper-Wrapped)', 'Eco-Friendly Bars & Care', 100, 95, 'Zero-plastic daily body wash without liquid bottles.', 'EarthLather Co.', pexelsPhoto(7852737), true),
+  item('bar-3', 'Charcoal & Clay Solid Face Wash Bar', 'Eco-Friendly Bars & Care', 160, 150, 'Daily facial cleanser that replaces plastic face-wash tubes.', 'EarthLather Co.', unsplashPhoto('photo-1638131164194-9f212bc5b54a'), true),
+  item('bar-4', 'Slotted Bamboo Soap & Shampoo Draining Tray', 'Eco-Friendly Bars & Care', 110, 99, 'Keeps solid bars dry in the shower so they last longer.', 'GreenWeave Craft', pexelsPhoto(33163129), true),
+  item('bar-5', 'Traditional Herbal Hair Wash Powder (Reetha, Shikakai, Amla)', 'Eco-Friendly Bars & Care', 130, 120, 'Mix with water into a natural zero-plastic hair cleanser.', 'Ghaziabad Herb Collective', unsplashPhoto('photo-1666818398897-381dd5eb9139'), true),
+  item('bar-6', 'Solid Lemon Dishwashing Bar', 'Eco-Friendly Bars & Care', 90, 85, 'Cleans kitchen utensils without plastic dish-gel bottles.', 'EarthLather Co.', unsplashPhoto('photo-1652607779025-55e89f9fcfe0'), true),
+  item('bar-7', 'Biodegradable Bamboo Toothbrush (Pack of 2)', 'Eco-Friendly Bars & Care', 110, 99, 'Everyday brushing with a compostable bamboo handle.', 'EcoRoots India', pexelsPhoto(7055289), true),
+  item('bar-8', 'Natural Loofah Kitchen Scrub Pad (Set of 2)', 'Eco-Friendly Bars & Care', 80, 75, 'Plastic-free scrubber for washing dishes and pans.', 'Gramin Fibre Co.', unsplashPhoto('photo-1649073005971-37babef31983'), true),
+  item('bar-9', 'Reusable Cotton Produce & Grocery Bag', 'Eco-Friendly Bars & Care', 100, 90, 'Replaces single-use polythene bags at vegetable markets.', 'ReThread NGO', unsplashPhoto('photo-1584473457406-6240486418e9'), true),
+  item('bar-10', 'Stainless Steel Reusable Straw + Brush Kit', 'Eco-Friendly Bars & Care', 120, 110, 'Reusable drinking straw for juices and shakes.', 'ZeroSip Collective', pexelsPhoto(6312717), true),
 
   // Category 2: Decorative Items (10 Items)
-  item('dec-1', 'Upcycled Glass Bottle Fairy Lamp', 'Decorative', 250, 220, 'Warm bedside night lamp or balcony decor.', 'GreenCraft Studio', 0),
-  item('dec-2', 'Rolled Newspaper Wall Clock', 'Decorative', 280, 250, 'Lightweight wall clock for study rooms or living rooms.', 'Kagzi Makers', 1),
-  item('dec-3', 'Jute-Wrapped Glass Flower Vase', 'Decorative', 160, 140, 'Holds fresh or dried flowers on tables and shelves.', 'EcoWeave Artisans', 2),
-  item('dec-4', 'Tin-Can Punched Lantern', 'Decorative', 140, 120, 'Decorative tealight candle holder for evenings and festivals.', 'MetalReborn NCR', 3),
-  item('dec-5', 'Bottle-Cap Mosaic Wall Frame', 'Decorative', 190, 170, 'Colorful wall art for bedrooms or hallways.', 'PolyReborn India', 4),
-  item('dec-6', 'Upcycled Denim Cushion Cover', 'Decorative', 210, 190, 'Durable, washable cover for sofa or bed pillows.', 'ReThread NGO', 5),
-  item('dec-7', 'Cardboard Geometric Mini Wall Shelf', 'Decorative', 240, 210, 'Holds small toys, keys, or lightweight figurines.', 'Kagzi Makers', 6),
-  item('dec-8', 'Painted Mason Jar Candle Holder', 'Decorative', 120, 110, 'Tabletop mood lighting for dining or study desks.', 'GreenCraft Studio', 7),
-  item('dec-9', 'Paper-Mache Entryway Bowl', 'Decorative', 130, 120, 'Keeps house keys, coins, and watches in one place.', 'Shilp Craft Wing', 8),
-  item('dec-10', 'Scrap-Wood Photo Clip Stand', 'Decorative', 110, 99, 'Displays family photos or daily reminder cards on a desk.', 'UrbanUpcycle Co.', 9),
+  item('dec-1', 'Upcycled Glass Bottle Fairy Lamp', 'Decorative', 250, 220, 'Warm bedside night lamp or balcony decor.', 'GreenCraft Studio', unsplashPhoto('photo-1576140704600-4c5b591c3e01')),
+  item('dec-2', 'Rolled Newspaper Wall Clock', 'Decorative', 280, 250, 'Lightweight wall clock for study rooms or living rooms.', 'Kagzi Makers', pexelsPhoto(277371)),
+  item('dec-3', 'Jute-Wrapped Glass Flower Vase', 'Decorative', 160, 140, 'Holds fresh or dried flowers on tables and shelves.', 'EcoWeave Artisans', unsplashPhoto('photo-1700721027942-6de825edcc68')),
+  item('dec-4', 'Tin-Can Punched Lantern', 'Decorative', 140, 120, 'Decorative tealight candle holder for evenings and festivals.', 'MetalReborn NCR', unsplashPhoto('photo-1704627172826-b73a778b9351')),
+  item('dec-5', 'Bottle-Cap Mosaic Wall Frame', 'Decorative', 190, 170, 'Colorful wall art for bedrooms or hallways.', 'PolyReborn India', unsplashPhoto('photo-1513519245088-0e12902e5a38')),
+  item('dec-6', 'Upcycled Denim Cushion Cover', 'Decorative', 210, 190, 'Durable, washable cover for sofa or bed pillows.', 'ReThread NGO', unsplashPhoto('photo-1568634045834-fe08ebaef31d')),
+  item('dec-7', 'Cardboard Geometric Mini Wall Shelf', 'Decorative', 240, 210, 'Holds small toys, keys, or lightweight figurines.', 'Kagzi Makers', unsplashPhoto('photo-1656811186271-f32154324cbf')),
+  item('dec-8', 'Painted Mason Jar Candle Holder', 'Decorative', 120, 110, 'Tabletop mood lighting for dining or study desks.', 'GreenCraft Studio', unsplashPhoto('photo-1572726729207-a78d6feb18d7')),
+  item('dec-9', 'Paper-Mache Entryway Bowl', 'Decorative', 130, 120, 'Keeps house keys, coins, and watches in one place.', 'Shilp Craft Wing', pexelsPhoto(29312155)),
+  item('dec-10', 'Scrap-Wood Photo Clip Stand', 'Decorative', 110, 99, 'Displays family photos or daily reminder cards on a desk.', 'UrbanUpcycle Co.', unsplashPhoto('photo-1634970064884-88918a3be8c8')),
 
   // Category 3: Stationery Items (10 Items)
-  item('sta-1', 'Recycled Paper Spiral Notebook (Set of 2)', 'Stationery', 130, 120, 'Daily school notes, homework, and journaling.', 'Kagzi Upcycle Collective', 0),
-  item('sta-2', 'Plantable Seed-Paper Pencils (Pack of 10)', 'Stationery', 100, 95, 'Everyday writing; plant the stub to grow herbs.', 'SeedWrite India', 1),
-  item('sta-3', 'Upcycled Newspaper Pen Stand', 'Stationery', 90, 80, 'Organizes pens, scissors, and rulers on a study desk.', 'Kagzi Makers', 2),
-  item('sta-4', 'Cardboard Multi-Slot Desk Organizer', 'Stationery', 170, 150, 'Holds notebooks, folders, and sticky notes neatly.', 'Kagzi Upcycle Collective', 3),
-  item('sta-5', 'Upcycled Denim Pencil Pouch', 'Stationery', 140, 130, 'Carries pens, erasers, and geometry tools to school.', 'ReThread NGO', 4),
-  item('sta-6', 'Recycled Kraft Sticky Note Cube', 'Stationery', 80, 70, 'Quick study reminders and textbook bookmarks.', 'Kagzi Upcycle Collective', 5),
-  item('sta-7', 'Magazine-Collage Bookmark Set (5 pcs)', 'Stationery', 60, 50, 'Marks pages in textbooks and storybooks.', 'Student Eco Club', 6),
-  item('sta-8', 'Painted Tin-Can Desk Caddy', 'Stationery', 110, 99, 'Stores paintbrushes, markers, and craft supplies.', 'MetalReborn NCR', 7),
-  item('sta-9', 'Recycled Paper Weekly Study Planner', 'Stationery', 130, 120, 'Tracks daily school tasks and exam schedules.', 'Kagzi Upcycle Collective', 8),
-  item('sta-10', 'Handmade Cotton-Rag Sketchbook', 'Stationery', 180, 160, 'Drawing, watercolor painting, and school art projects.', 'Kagzi Makers', 9),
+  item('sta-1', 'Recycled Paper Spiral Notebook (Set of 2)', 'Stationery', 130, 120, 'Daily school notes, homework, and journaling.', 'Kagzi Upcycle Collective', 'https://images.pexels.com/photos/163031/table-wood-record-notebook-163031.jpeg?auto=compress&cs=tinysrgb&w=600'),
+  item('sta-2', 'Plantable Seed-Paper Pencils (Pack of 10)', 'Stationery', 100, 95, 'Everyday writing; plant the stub to grow herbs.', 'SeedWrite India', unsplashPhoto('photo-1577226223550-3ded0358e870')),
+  item('sta-3', 'Upcycled Newspaper Pen Stand', 'Stationery', 90, 80, 'Organizes pens, scissors, and rulers on a study desk.', 'Kagzi Makers', unsplashPhoto('photo-1751107807635-a2ac6035e8dd')),
+  item('sta-4', 'Cardboard Multi-Slot Desk Organizer', 'Stationery', 170, 150, 'Holds notebooks, folders, and sticky notes neatly.', 'Kagzi Upcycle Collective', unsplashPhoto('photo-1639917290489-4a4eb2a6aa3a')),
+  item('sta-5', 'Upcycled Denim Pencil Pouch', 'Stationery', 140, 130, 'Carries pens, erasers, and geometry tools to school.', 'ReThread NGO', unsplashPhoto('photo-1517237284472-3b62e4863e4b')),
+  item('sta-6', 'Recycled Kraft Sticky Note Cube', 'Stationery', 80, 70, 'Quick study reminders and textbook bookmarks.', 'Kagzi Upcycle Collective', unsplashPhoto('photo-1542626991-cbc4e32524cc')),
+  item('sta-7', 'Magazine-Collage Bookmark Set (5 pcs)', 'Stationery', 60, 50, 'Marks pages in textbooks and storybooks.', 'Student Eco Club', unsplashPhoto('photo-1527176930608-09cb256ab504')),
+  item('sta-8', 'Painted Tin-Can Desk Caddy', 'Stationery', 110, 99, 'Stores paintbrushes, markers, and craft supplies.', 'MetalReborn NCR', unsplashPhoto('photo-1767116291082-8a34a33554d9')),
+  item('sta-9', 'Recycled Paper Weekly Study Planner', 'Stationery', 130, 120, 'Tracks daily school tasks and exam schedules.', 'Kagzi Upcycle Collective', unsplashPhoto('photo-1518082091569-ccaa5d0c845a')),
+  item('sta-10', 'Handmade Cotton-Rag Sketchbook', 'Stationery', 180, 160, 'Drawing, watercolor painting, and school art projects.', 'Kagzi Makers', unsplashPhoto('photo-1647966719678-bdbd66901c71')),
 
   // Category 4: Plant Pots (10 Items)
-  item('pot-1', 'Woven HDPE Plastic Bottle Planter', 'Plant Pots', 170, 150, 'Growing indoor money plants or desk succulents.', 'EcoWeave Artisans', 0),
-  item('pot-2', 'Self-Watering 2L Bottle Herb Pot', 'Plant Pots', 120, 110, 'Growing mint, coriander, or tulsi on kitchen windowsills.', 'GreenRoof Guild', 1),
-  item('pot-3', 'Painted Tin-Can Balcony Pot', 'Plant Pots', 110, 99, 'Compact pot for small flowering plants on railings.', 'MetalReborn NCR', 2),
-  item('pot-4', 'Coconut-Shell Hanging Planter', 'Plant Pots', 150, 135, 'Hanging trailing plants in balconies or verandas.', 'CoirCraft Studio', 3),
-  item('pot-5', 'Glass Jar Hydroponic Planter', 'Plant Pots', 140, 125, 'Growing bamboo or pothos cuttings in water indoors.', 'GreenCraft Studio', 4),
-  item('pot-6', 'Upcycled Ceramic Mug Succulent Pot', 'Plant Pots', 130, 115, 'Mini desk planter for cacti or small succulents.', 'ClayAgain Co.', 5),
-  item('pot-7', 'Recycled Plastic Wall-Pocket Planter', 'Plant Pots', 160, 145, 'Vertical balcony gardening for herbs and flowers.', 'PolyReborn India', 6),
-  item('pot-8', 'Newspaper-Pulp Seed Starter Pots (Set of 6)', 'Plant Pots', 90, 80, 'Starting vegetable seeds; plant directly into soil.', 'Kagzi Makers', 7),
-  item('pot-9', 'Old Tyre Painted Garden Planter (Mini)', 'Plant Pots', 220, 195, 'Sturdy outdoor planter for terrace or courtyard plants.', 'UrbanUpcycle Co.', 8),
-  item('pot-10', 'Bamboo-Cut Tabletop Planter', 'Plant Pots', 150, 140, 'Natural tabletop pot for indoor air-purifying plants.', 'GreenWeave Craft', 9),
+  item('pot-1', 'Woven HDPE Plastic Bottle Planter', 'Plant Pots', 170, 150, 'Growing indoor money plants or desk succulents.', 'EcoWeave Artisans', unsplashPhoto('photo-1614597408749-ed5e0f4f3dc7')),
+  item('pot-2', 'Self-Watering 2L Bottle Herb Pot', 'Plant Pots', 120, 110, 'Growing mint, coriander, or tulsi on kitchen windowsills.', 'GreenRoof Guild', unsplashPhoto('photo-1646983205802-0adf649e4a5a')),
+  item('pot-3', 'Painted Tin-Can Balcony Pot', 'Plant Pots', 110, 99, 'Compact pot for small flowering plants on railings.', 'MetalReborn NCR', unsplashPhoto('photo-1635184494625-f2f8c8c0c9e7')),
+  item('pot-4', 'Coconut-Shell Hanging Planter', 'Plant Pots', 150, 135, 'Hanging trailing plants in balconies or verandas.', 'CoirCraft Studio', unsplashPhoto('photo-1633594308237-3dcfa56b4e69')),
+  item('pot-5', 'Glass Jar Hydroponic Planter', 'Plant Pots', 140, 125, 'Growing bamboo or pothos cuttings in water indoors.', 'GreenCraft Studio', unsplashPhoto('photo-1639714795325-8d693145b44d')),
+  item('pot-6', 'Upcycled Ceramic Mug Succulent Pot', 'Plant Pots', 130, 115, 'Mini desk planter for cacti or small succulents.', 'ClayAgain Co.', unsplashPhoto('photo-1584643120673-423e99e581d4')),
+  item('pot-7', 'Recycled Plastic Wall-Pocket Planter', 'Plant Pots', 160, 145, 'Vertical balcony gardening for herbs and flowers.', 'PolyReborn India', unsplashPhoto('photo-1707586387441-c6657a1dfeae')),
+  item('pot-8', 'Newspaper-Pulp Seed Starter Pots (Set of 6)', 'Plant Pots', 90, 80, 'Starting vegetable seeds; plant directly into soil.', 'Kagzi Makers', unsplashPhoto('photo-1466692476868-aef1dfb1e735')),
+  item('pot-9', 'Old Tyre Painted Garden Planter (Mini)', 'Plant Pots', 220, 195, 'Sturdy outdoor planter for terrace or courtyard plants.', 'UrbanUpcycle Co.', unsplashPhoto('photo-1583896032413-005a00448e45')),
+  item('pot-10', 'Bamboo-Cut Tabletop Planter', 'Plant Pots', 150, 140, 'Natural tabletop pot for indoor air-purifying plants.', 'GreenWeave Craft', unsplashPhoto('photo-1780926539617-c023d009c7e7')),
 
   // Category 5: Bags & Daily Utility (6 Items)
-  item('bag-1', 'Upcycled Fabric & Denim Tote Bag', 'Bags & Utility', 190, 175, 'Carrying books, lunchboxes, or daily shopping.', 'ReThread NGO', 0),
-  item('bag-2', 'Recycled Chip-Wrapper (MLP) Coaster Set (4 pcs)', 'Bags & Utility', 130, 120, 'Protects tables from hot tea and coffee mugs.', 'PolyReborn India', 1),
-  item('bag-3', 'Braided Old T-Shirt Door Mat', 'Bags & Utility', 180, 165, 'Washable, absorbent mat for bedroom or balcony doors.', 'ReThread NGO', 2),
-  item('bag-4', 'Upcycled Glass Spice Storage Jars (Set of 3)', 'Bags & Utility', 150, 140, 'Airtight kitchen storage for spices, lentils, or dry fruits.', 'GreenCraft Studio', 3),
-  item('bag-5', 'Scrap-Fabric Kitchen Apron', 'Bags & Utility', 190, 180, 'Protects clothes during cooking or art & craft projects.', 'ReThread NGO', 4),
-  item('bag-6', 'Recycled Plastic Multipurpose Storage Basket', 'Bags & Utility', 200, 185, 'Organizes toys, laundry clips, or bathroom toiletries.', 'UrbanUpcycle Co.', 5),
+  item('bag-1', 'Upcycled Fabric & Denim Tote Bag', 'Bags & Utility', 190, 175, 'Carrying books, lunchboxes, or daily shopping.', 'ReThread NGO', pexelsPhoto(17836626)),
+  item('bag-2', 'Recycled Chip-Wrapper (MLP) Coaster Set (4 pcs)', 'Bags & Utility', 130, 120, 'Protects tables from hot tea and coffee mugs.', 'PolyReborn India', unsplashPhoto('photo-1519645480282-2bcc997ba3b0')),
+  item('bag-3', 'Braided Old T-Shirt Door Mat', 'Bags & Utility', 180, 165, 'Washable, absorbent mat for bedroom or balcony doors.', 'ReThread NGO', pexelsPhoto(6707628)),
+  item('bag-4', 'Upcycled Glass Spice Storage Jars (Set of 3)', 'Bags & Utility', 150, 140, 'Airtight kitchen storage for spices, lentils, or dry fruits.', 'GreenCraft Studio', unsplashPhoto('photo-1621318551436-68573392fd5c')),
+  item('bag-5', 'Scrap-Fabric Kitchen Apron', 'Bags & Utility', 190, 180, 'Protects clothes during cooking or art & craft projects.', 'ReThread NGO', pexelsPhoto(8176607)),
+  item('bag-6', 'Recycled Plastic Multipurpose Storage Basket', 'Bags & Utility', 200, 185, 'Organizes toys, laundry clips, or bathroom toiletries.', 'UrbanUpcycle Co.', unsplashPhoto('photo-1793281522539-8f76e2632b0e')),
 ];
 
 export const SEGREGATION_ACTIONS = [

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import AnimatedNumber from '../components/AnimatedNumber';
 import {
+  ECO_CRAFT_FALLBACK_PHOTO,
   ECO_STORE_FILTER_TABS,
   ECO_STORE_PRODUCTS,
   PUBLISH_CATEGORY_OPTIONS,
@@ -22,10 +23,11 @@ import { fileToThumbnailDataUrl } from '../utils/ecoPointsStorage';
 
 const ITEMS_PER_PAGE = 12;
 
-function generateSampleCraftPhoto(title) {
-  const safe = (title || 'Upcycled Craft').slice(0, 26).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="168" viewBox="0 0 320 168"><rect width="320" height="168" fill="#FEFCE8"/><rect x="24" y="18" width="272" height="104" rx="14" fill="#FFF7ED" stroke="#F97316" stroke-width="3"/><circle cx="110" cy="70" r="26" fill="#22C55E" stroke="#0F172A" stroke-width="2"/><rect x="158" y="44" width="76" height="52" rx="10" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/><text x="160" y="148" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">${safe}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+function handleProductImageError(event) {
+  const img = event.currentTarget;
+  if (img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+  img.src = ECO_CRAFT_FALLBACK_PHOTO;
 }
 
 export default function EcoStoreModule({
@@ -343,56 +345,59 @@ export default function EcoStoreModule({
             return (
               <div
                 key={product.id}
-                className="pop-card-hover flex flex-col justify-between p-4 sm:p-5"
+                className="pop-card-hover group flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   {/* 1. Photo of the Item + Badge Overlay */}
-                  <div className="relative overflow-hidden rounded-xl border-2 border-[#1E293B] bg-[#F8FAFC]">
+                  <div className="relative h-48 w-full overflow-hidden border-b-2 border-[#1E293B] bg-[#E6F9FA]">
                     <img
-                      src={product.thumbnail}
+                      src={product.imageUrl || product.thumbnail || ECO_CRAFT_FALLBACK_PHOTO}
                       alt={product.name}
                       loading="lazy"
-                      className="h-36 w-full object-cover"
+                      onError={handleProductImageError}
+                      className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     {product.isUserPublished ? (
-                      <span className="absolute left-2.5 top-2.5 rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                      <span className="absolute left-3 top-3 rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
                         {t('store.communityMadeBadge')}
                       </span>
                     ) : product.isEcoEssential ? (
-                      <span className="absolute left-2.5 top-2.5 rounded-full border-2 border-[#1E293B] bg-[#C2ECEF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                      <span className="absolute left-3 top-3 rounded-full border-2 border-[#1E293B] bg-[#C2ECEF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
                         {t('store.ecoEssentialBadge')}
                       </span>
                     ) : (
-                      <span className="absolute left-2.5 top-2.5 rounded-full border-2 border-[#1E293B] bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                      <span className="absolute left-3 top-3 rounded-full border-2 border-[#1E293B] bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
                         {product.category}
                       </span>
                     )}
                   </div>
 
-                  {/* 2. Points Required (Warm Yellow Neo Badge) + Price */}
-                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-2.5 py-1 text-xs font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-                      <Coins className="h-3.5 w-3.5" />
-                      {product.points} Eco-Points
-                    </span>
-                    <span className="font-display text-sm font-extrabold text-[#1E293B]">
-                      ₹{product.priceInr}
-                    </span>
-                  </div>
+                  <div className="px-4 pt-4 sm:px-5 sm:pt-5">
+                    {/* 2. Points Required (Warm Yellow Neo Badge) + Price */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-2.5 py-1 text-xs font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                        <Coins className="h-3.5 w-3.5" />
+                        {product.points} Eco-Points
+                      </span>
+                      <span className="font-display text-sm font-extrabold text-[#1E293B]">
+                        ₹{product.priceInr}
+                      </span>
+                    </div>
 
-                  {/* Item Name */}
-                  <h3 className="font-display mt-2.5 text-base font-extrabold leading-snug text-[#1E293B]">
-                    {product.name}
-                  </h3>
+                    {/* Item Name */}
+                    <h3 className="font-display mt-2.5 text-base font-extrabold leading-snug text-[#1E293B]">
+                      {product.name}
+                    </h3>
 
-                  {/* 3. Clear "Uses:" Line */}
-                  <div className="mt-2.5 rounded-xl border-2 border-[#1E293B] bg-[#F8FAFC] px-3 py-2 text-xs leading-relaxed">
-                    <span className="font-extrabold text-[#1E293B]">{t('store.usesLabel')}: </span>
-                    <span className="font-medium text-[#1E293B]/85">{usesText}</span>
+                    {/* 3. Clear "Uses:" Line */}
+                    <div className="mt-2.5 rounded-xl border-2 border-[#1E293B] bg-[#F8FAFC] px-3 py-2 text-xs leading-relaxed">
+                      <span className="font-extrabold text-[#1E293B]">{t('store.usesLabel')}: </span>
+                      <span className="font-medium text-[#1E293B]/85">{usesText}</span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-4 border-t-2 border-[#1E293B]/15 pt-3.5">
+                <div className="mx-4 mb-4 mt-4 border-t-2 border-[#1E293B]/15 pt-3.5 sm:mx-5 sm:mb-5">
                   <div className="mb-2.5 flex items-center justify-between text-[11px] font-bold">
                     <span className="truncate pr-2 text-[#1E293B]/75">{product.partner}</span>
                     <span className="shrink-0 font-extrabold text-[#1E293B]">
@@ -569,7 +574,7 @@ export default function EcoStoreModule({
                       onClick={() => {
                         setCraftError('');
                         setCraftPhotoName('upcycled-craft.jpg');
-                        setCraftPhoto(generateSampleCraftPhoto(craftTitle));
+                        setCraftPhoto(ECO_CRAFT_FALLBACK_PHOTO);
                       }}
                       className="rounded-lg border-2 border-[#1E293B] bg-[#C2ECEF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1E293B] hover:bg-[#FEF08A]"
                     >

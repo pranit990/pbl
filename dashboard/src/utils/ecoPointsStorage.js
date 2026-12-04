@@ -84,7 +84,7 @@ export function fileToThumbnailDataUrl(file) {
       const img = new Image();
       img.onerror = () => resolve(String(reader.result));
       img.onload = () => {
-        const maxW = 360;
+        const maxW = 560;
         const scale = img.width > maxW ? maxW / img.width : 1;
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
