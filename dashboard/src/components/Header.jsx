@@ -185,7 +185,7 @@ export default function Header({
                     Reset Demo
                   </button>
                   <a
-                    href="../../index.html"
+                    href="/index.html"
                     className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-[#1E293B] hover:bg-[#FFE4E6]"
                   >
                     <LogOut className="h-3 w-3" />

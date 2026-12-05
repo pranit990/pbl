@@ -4,11 +4,41 @@
   "cleanUrls": true,
   "buildCommand": "cd dashboard && npm install && npm run build && cd .. && rm -rf vercel-dist && mkdir -p vercel-dist/dashboard/dist vercel-dist/download-app vercel-dist/icons && cp index.html styles.css app.js manifest.json sw.js pwa-register.js vercel-dist/ && cp -R download-app/* vercel-dist/download-app/ && cp -R icons/* vercel-dist/icons/ && cp -R dashboard/dist/* vercel-dist/dashboard/dist/",
   "outputDirectory": "vercel-dist",
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/dashboard",
       "destination": "/dashboard/dist/",
       "permanent": false
+    },
+    {
+      "source": "/eco-store",
+      "destination": "/dashboard/dist/#ecostore",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/dashboard/(.*)",
+      "destination": "/dashboard/dist/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

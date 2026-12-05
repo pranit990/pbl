@@ -45,7 +45,7 @@ export default function Sidebar({
       <div>
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between border-b-2 border-[#1E293B] bg-[#C2ECEF] px-5">
-          <a href="../../index.html" className="flex items-center gap-2.5 group">
+          <a href="/index.html" className="flex items-center gap-2.5 group">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#FDBA74] text-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-transform group-hover:-translate-y-0.5">
               <Recycle className="h-5 w-5" strokeWidth={2.5} />
             </span>
@@ -105,13 +105,13 @@ export default function Sidebar({
       {/* Clean Footer: Home & PWA Install Link */}
       <div className="space-y-2.5 border-t-2 border-[#1E293B] p-3.5">
         <a
-          href={`../../download-app/?role=${encodeURIComponent(role)}`}
+          href={`/download-app/?role=${encodeURIComponent(role)}`}
           className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#1E293B] bg-[#FDBA74] px-3 py-2 text-xs font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B] transition hover:bg-[#FB923C]"
         >
           📱 {t('dash.getAppShortcut')}
         </a>
         <a
-          href="../../index.html"
+          href="/index.html"
           className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#1E293B] bg-white px-3 py-2.5 text-xs font-extrabold text-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition hover:bg-[#FDE68A]"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2.5} />

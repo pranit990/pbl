@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function redirectToDownloadApp(role) {
     const safeRole = ['individual', 'society', 'ngo', 'enterprise'].includes(role) ? role : 'individual';
     localStorage.setItem('cyclie_active_role', safeRole);
-    window.location.href = `./download-app/?role=${encodeURIComponent(safeRole)}`;
+    window.location.href = `/download-app/?role=${encodeURIComponent(safeRole)}`;
   }
 
   document.querySelectorAll('.auth-role-pill').forEach((btn) => {
@@ -571,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch {
       // Ignore parse errors
     }
-    window.location.href = `./dashboard/dist/?role=${encodeURIComponent(role)}`;
+    window.location.href = `/dashboard/dist/?role=${encodeURIComponent(role)}`;
   };
 
   document.getElementById('nav-dashboard-btn')?.addEventListener('click', openFullDashboard);

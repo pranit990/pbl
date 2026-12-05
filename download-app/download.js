@@ -107,7 +107,7 @@
     if (headlineEl) headlineEl.textContent = roleLabel;
     if (openRoleEl) openRoleEl.textContent = roleLabel;
     if (openBtn) {
-      openBtn.href = `../dashboard/dist/?role=${encodeURIComponent(activeRole)}#overview`;
+      openBtn.href = `/dashboard/dist/?role=${encodeURIComponent(activeRole)}#overview`;
     }
 
     if (highlightsEl) {
