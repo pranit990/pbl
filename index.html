@@ -41,8 +41,13 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- React Widgets Styles & Custom Styles -->
-  <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css?v=neo1" />
-  <link rel="stylesheet" href="styles.css?v=neo2" />
+  <meta name="theme-color" content="#2AC3C8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./dashboard/dist/widgets/landing-widgets.css?v=pwa1" />
+  <link rel="stylesheet" href="styles.css?v=pwa1" />
+  <script src="/pwa-register.js" defer></script>
 </head>
 <body class="bg-offWhite text-ink antialiased selection:bg-[#FDE68A] selection:text-[#1E293B]">
 
@@ -175,25 +180,25 @@
     <!-- =========================================================
          SECTION 1: HERO (TURQUOISE-TEAL GRADIENT + YELLOW-CORAL HIGHLIGHT BOX)
     ========================================================== -->
-    <section class="hero-turquoise relative overflow-hidden border-b-2 border-ink bg-gradient-to-br from-[#2AC3C8] to-[#22B8CF] py-16 sm:py-24">
+    <section class="hero-turquoise relative overflow-hidden border-b-2 border-ink bg-gradient-to-br from-[#2AC3C8] to-[#22B8CF] py-20 sm:py-28">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
         <!-- Floating Neo Circle (Top Left) -->
-        <svg class="neo-float-slow absolute left-4 top-8 h-16 w-16 opacity-[0.23] sm:left-12 sm:h-20 sm:w-20" viewBox="0 0 80 80" fill="none">
+        <svg class="neo-float-slow absolute left-4 top-8 h-16 w-16 opacity-[0.18] sm:left-12 sm:h-20 sm:w-20" viewBox="0 0 80 80" fill="none">
           <circle cx="40" cy="40" r="30" fill="#FDE68A" stroke="#1E293B" stroke-width="2" />
           <circle cx="40" cy="40" r="14" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="5 5" />
         </svg>
         <!-- Floating Leaf Line Icon (Top Right) -->
-        <svg class="neo-float-med absolute right-5 top-10 h-14 w-14 opacity-[0.23] sm:right-14 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
+        <svg class="neo-float-med absolute right-5 top-10 h-14 w-14 opacity-[0.18] sm:right-14 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
           <path d="M50 14C30 14 16 26 16 44C34 44 50 32 50 14Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
           <path d="M16 44L38 24" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
         </svg>
         <!-- Floating Rounded Square (Bottom Left) -->
-        <svg class="neo-float-alt absolute bottom-8 left-6 hidden h-14 w-14 opacity-[0.22] sm:block sm:left-20" viewBox="0 0 64 64" fill="none">
+        <svg class="neo-float-alt absolute bottom-8 left-6 hidden h-14 w-14 opacity-[0.18] sm:block sm:left-20" viewBox="0 0 64 64" fill="none">
           <rect x="8" y="8" width="48" height="48" rx="14" fill="#FDBA74" stroke="#1E293B" stroke-width="2" />
         </svg>
         <!-- Floating Recycling Arrows Badge (Bottom Right) -->
-        <svg class="neo-float-slow absolute bottom-8 right-6 h-16 w-16 opacity-[0.22] sm:right-20 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
+        <svg class="neo-float-slow absolute bottom-8 right-6 h-16 w-16 opacity-[0.18] sm:right-20 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
           <path d="M22 20L32 10L42 20" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M46 28L52 44H36" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M28 44H12L18 28" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -237,10 +242,10 @@
     <!-- =========================================================
          SECTION 2: THE PROBLEM (CRISP OFF-WHITE #F8FAFC)
     ========================================================== -->
-    <section id="the-problem" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
+    <section id="the-problem" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-20 sm:py-24">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
-        <svg class="neo-float-med absolute right-6 top-10 h-16 w-16 opacity-[0.20] sm:right-14" viewBox="0 0 64 64" fill="none">
+        <svg class="neo-float-med absolute right-6 top-10 h-16 w-16 opacity-[0.18] sm:right-14" viewBox="0 0 64 64" fill="none">
           <rect x="10" y="10" width="44" height="44" rx="12" fill="#FDBA74" stroke="#1E293B" stroke-width="2" />
         </svg>
       </div>
@@ -258,9 +263,9 @@
           </p>
         </div>
 
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
           <!-- Mistake 1 -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6 sm:p-8">
             <div class="flex items-center justify-between gap-3">
               <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-[#FCA5A5] text-ink shadow-[2px_2px_0px_#1E293B]">
                 <i data-lucide="droplets" class="h-5 w-5"></i>
@@ -278,7 +283,7 @@
           </div>
 
           <!-- Mistake 2 -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6 sm:p-8">
             <div class="flex items-center justify-between gap-3">
               <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-[#FDBA74] text-ink shadow-[2px_2px_0px_#1E293B]">
                 <i data-lucide="clock" class="h-5 w-5"></i>
@@ -296,7 +301,7 @@
           </div>
 
           <!-- Mistake 3 -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-[#FFF1F2] p-6 sm:p-8">
             <div class="flex items-center justify-between gap-3">
               <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-[#FCA5A5] text-ink shadow-[2px_2px_0px_#1E293B]">
                 <i data-lucide="package-x" class="h-5 w-5"></i>
@@ -326,10 +331,10 @@
     <!-- =========================================================
          SECTION 3: OUR SOLUTION (SOFT ICE-CYAN #E0F7FA)
     ========================================================== -->
-    <section id="our-solution" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+    <section id="our-solution" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-20 sm:py-24">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
-        <svg class="neo-float-slow absolute left-6 bottom-10 h-16 w-16 opacity-[0.21] sm:left-12" viewBox="0 0 64 64" fill="none">
+        <svg class="neo-float-slow absolute left-6 bottom-10 h-16 w-16 opacity-[0.18] sm:left-12" viewBox="0 0 64 64" fill="none">
           <circle cx="32" cy="32" r="24" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
         </svg>
       </div>
@@ -346,9 +351,9 @@
           </p>
         </div>
 
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
           <!-- Card 1: Clean Dry Waste -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6 sm:p-8">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-mintNav text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="recycle" class="h-5 w-5"></i>
             </span>
@@ -361,7 +366,7 @@
           </div>
 
           <!-- Card 2: Wet Waste -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6 sm:p-8">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-pastelYellow text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="sprout" class="h-5 w-5"></i>
             </span>
@@ -374,7 +379,7 @@
           </div>
 
           <!-- Card 3: Non-Recyclables -->
-          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6">
+          <div class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] bg-white p-6 sm:p-8">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-coralPeach text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="factory" class="h-5 w-5"></i>
             </span>
@@ -392,10 +397,10 @@
     <!-- =========================================================
          SECTION 4: THE INDIVIDUAL SOLUTION (CRISP OFF-WHITE #F8FAFC)
     ========================================================== -->
-    <section id="individual-solution" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
+    <section id="individual-solution" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-20 sm:py-24">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
-        <svg class="neo-float-alt absolute right-8 top-8 h-14 w-14 opacity-[0.20] sm:right-16" viewBox="0 0 64 64" fill="none">
+        <svg class="neo-float-alt absolute right-8 top-8 h-14 w-14 opacity-[0.18] sm:right-16" viewBox="0 0 64 64" fill="none">
           <path d="M50 14C30 14 16 26 16 44C34 44 50 32 50 14Z" fill="#FDE68A" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
         </svg>
       </div>
@@ -412,8 +417,8 @@
           </p>
         </div>
 
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <a href="./dashboard/dist/#sorter" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-softYellow p-6 focus:outline-none">
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
+          <a href="./dashboard/dist/?role=individual#earnpoints" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-softYellow p-6 sm:p-8 focus:outline-none">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="split" class="h-5 w-5"></i>
             </span>
@@ -425,7 +430,7 @@
             </p>
           </a>
 
-          <a href="./dashboard/dist/#earnpoints" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-mintNav p-6 focus:outline-none">
+          <a href="./dashboard/dist/?role=individual#earnpoints" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-mintNav p-6 sm:p-8 focus:outline-none">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="camera" class="h-5 w-5"></i>
             </span>
@@ -437,7 +442,7 @@
             </p>
           </a>
 
-          <a href="./dashboard/dist/#ecostore" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-coralPeach p-6 focus:outline-none">
+          <a href="./dashboard/dist/?role=individual#ecostore" class="neo-card border-2 border-ink rounded-2xl shadow-[4px_4px_0px_#1E293B] neo-card-press block bg-coralPeach p-6 sm:p-8 focus:outline-none">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[2px_2px_0px_#1E293B]">
               <i data-lucide="shopping-bag" class="h-5 w-5"></i>
             </span>
@@ -455,7 +460,7 @@
     <!-- =========================================================
          SECTION 5: LIVE INTERACTIVE DEMO — QUICK WASTE SORTER (SOFT ICE-CYAN)
     ========================================================== -->
-    <section id="waste-sorter" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+    <section id="waste-sorter" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-20 sm:py-24">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
@@ -561,7 +566,7 @@
     <!-- =========================================================
          SECTION 6: HOW ECO-POINTS & ECO-STORE WORK (CRISP OFF-WHITE)
     ========================================================== -->
-    <section id="points-flow" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
+    <section id="points-flow" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-20 sm:py-24">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
         <svg class="neo-float-med absolute left-6 top-8 h-14 w-14 opacity-[0.20] sm:left-12" viewBox="0 0 64 64" fill="none">
@@ -631,7 +636,7 @@
     <!-- =========================================================
          SECTION 7: SIMPLE, TRANSPARENT PRICING (SOFT ICE-CYAN #E0F7FA)
     ========================================================== -->
-    <section id="pricing" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-16">
+    <section id="pricing" class="relative overflow-hidden border-b-2 border-ink bg-iceCyan py-20 sm:py-24">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
         <svg class="neo-float-alt absolute left-6 bottom-12 h-16 w-16 opacity-[0.20] sm:left-12" viewBox="0 0 64 64" fill="none">
@@ -664,7 +669,7 @@
         </div>
 
         <!-- 3-Column Responsive B2B Pricing Grid -->
-        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-3 lg:items-stretch">
           <!-- Card 1: Basic — Schools & Small Societies -->
           <div class="neo-card flex flex-col justify-between rounded-2xl border-2 border-ink bg-white p-6 shadow-[4px_4px_0px_#1E293B] sm:p-7">
             <div>
@@ -819,7 +824,7 @@
     <!-- =========================================================
          SECTION 8: QUICK FAQ ACCORDION (CRISP OFF-WHITE)
     ========================================================== -->
-    <section id="faq" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-16">
+    <section id="faq" class="relative overflow-hidden border-b-2 border-ink bg-offWhite py-20 sm:py-24">
       <div class="blueprint-dots-layer" aria-hidden="true"></div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
         <svg class="neo-float-slow absolute right-6 bottom-8 h-14 w-14 opacity-[0.20] sm:right-14" viewBox="0 0 64 64" fill="none">
@@ -944,6 +949,28 @@
         <button type="button" id="tab-signup" data-auth-tab="signup" data-i18n="auth.signUpTitle" class="rounded-lg px-3 py-2 text-xs font-bold text-ink transition hover:bg-white">
           Sign Up
         </button>
+      </div>
+
+      <!-- Account Role Selector (Strictly Segregated Dashboards) -->
+      <div class="mt-4">
+        <label class="mb-1.5 block text-xs font-extrabold text-ink" data-i18n="auth.roleLabel">
+          Select Your Dashboard Role
+        </label>
+        <input type="hidden" id="auth-role-input" value="individual" />
+        <div id="auth-role-pills" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <button type="button" data-auth-role="individual" data-i18n="role.individual" class="auth-role-pill rounded-xl border-2 border-ink bg-pastelYellow px-2.5 py-2 text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B] transition">
+            Individual
+          </button>
+          <button type="button" data-auth-role="society" data-i18n="role.society" class="auth-role-pill rounded-xl border-2 border-ink bg-white px-2.5 py-2 text-xs font-bold text-ink hover:bg-iceCyan transition">
+            Society
+          </button>
+          <button type="button" data-auth-role="ngo" data-i18n="role.ngo" class="auth-role-pill rounded-xl border-2 border-ink bg-white px-2.5 py-2 text-xs font-bold text-ink hover:bg-iceCyan transition">
+            NGO
+          </button>
+          <button type="button" data-auth-role="enterprise" data-i18n="role.enterprise" class="auth-role-pill rounded-xl border-2 border-ink bg-white px-2.5 py-2 text-xs font-bold text-ink hover:bg-iceCyan transition">
+            Enterprise
+          </button>
+        </div>
       </div>
 
       <form id="signin-form" class="mt-5 space-y-3.5">
@@ -1071,7 +1098,7 @@
   ========================================================== -->
   <div id="toast-container" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
-  <script src="app.js?v=neo2"></script>
-  <script type="module" src="./dashboard/dist/widgets/landing-widgets.js?v=neo2"></script>
+  <script src="app.js?v=pwa1"></script>
+  <script type="module" src="./dashboard/dist/widgets/landing-widgets.js?v=pwa1"></script>
 </body>
 </html>

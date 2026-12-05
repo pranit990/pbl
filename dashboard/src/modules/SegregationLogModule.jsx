@@ -7,7 +7,7 @@ const FILTER_OPTIONS = [
   { id: 'All', label: 'All Entries' },
   { id: 'Dry Recyclable', label: 'Dry' },
   { id: 'Wet Compostable', label: 'Wet' },
-  { id: 'Non-Recyclable MLP/RDF', label: 'RDF' },
+  { id: 'Non-Recyclable MLP/RDF', label: 'E-Waste & MLP' },
   { id: 'Mixed/Contaminated', label: 'Mixed' },
 ];
 

@@ -1,17 +1,47 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, MapPin, PackageCheck, Star, Truck } from 'lucide-react';
+import { CheckCircle2, Download, MapPin, PackageCheck, ShieldCheck, Star, Truck } from 'lucide-react';
 import AnimatedNumber from '../components/AnimatedNumber';
 import { PICKUP_STEPS, VERIFIED_RECYCLERS } from '../data/seedData';
 import { formatINR } from '../utils/wasteMath';
 
 export default function RecyclerPickupsModule({
+  role = 'society',
+  facility,
   metrics,
   pickups,
   onSchedulePickup,
   onAdvancePickup,
+  onToast,
 }) {
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('Tomorrow, 9:00 AM');
+  const isEnterprise = role === 'enterprise';
+
+  const handleDownloadMonthlySwmCert = () => {
+    const monthLabel = new Date().toLocaleDateString('en-IN', {
+      month: 'long',
+      year: 'numeric',
+    });
+    const text = [
+      'CYCLIE — MONTHLY SWM RULES 2026 COMPLIANCE CERTIFICATE',
+      '======================================================',
+      `Facility: ${facility?.name || 'Greenview RWA Society'}`,
+      `Reporting Period: ${monthLabel}`,
+      `Waste Diverted from Landfill: ${Math.round(metrics.totalDivertedKg)} kg`,
+      `Segregation & Diversion Rate: ${metrics.diversionRatePct.toFixed(1)}%`,
+      `Participating Households: 368 / 420 Flats (87.6%)`,
+      `Verified Recycler Pickups Completed: ${pickups.filter((p) => p.statusIndex === PICKUP_STEPS.length - 1).length}`,
+      'Compliance Status: SWM Rules 2026 & Swachh Bharat Compliant',
+    ].join('\n');
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `SWM-2026-Certificate-${monthLabel.replace(/\s+/g, '-')}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    onToast?.(`Downloaded SWM Rules 2026 Certificate for ${monthLabel}!`);
+  };
 
   const completedPickupKg = pickups
     .filter((p) => p.statusIndex === PICKUP_STEPS.length - 1)
@@ -42,14 +72,14 @@ export default function RecyclerPickupsModule({
   return (
     <div className="space-y-6">
       {/* Ready-for-Pickup Inventory */}
-      <div className="pop-card p-6">
+      <div className="pop-card p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1E293B] pb-4">
           <div>
-            <span className="inline-block rounded-full bg-[#E0F7FA] px-3 py-0.5 text-xs font-semibold text-[#1E293B]">
-              Clean Dry Inventory
+            <span className="inline-block rounded-full border-2 border-[#1E293B] bg-[#E0F7FA] px-3 py-0.5 text-xs font-extrabold text-[#1E293B]">
+              {isEnterprise ? 'Bulk Commercial & Licensed E-Waste Inventory' : 'Clean Society Dry & Compostable Inventory'}
             </span>
             <h2 className="font-display mt-2 text-xl font-bold text-[#1E293B]">
-              Ready for Pickup: <AnimatedNumber value={availableDryKg} suffix=" kg" />
+              {isEnterprise ? 'Bulk Scrap & Cardboard Ready' : 'Ready for Pickup'}: <AnimatedNumber value={availableDryKg} suffix=" kg" />
             </h2>
           </div>
 
@@ -86,6 +116,34 @@ export default function RecyclerPickupsModule({
           ))}
         </div>
       </div>
+
+      {/* Society 1-Click Monthly SWM Rules 2026 Compliance Certificate */}
+      {!isEnterprise && (
+        <div className="pop-card bg-gradient-to-r from-[#FFFFFF] via-[#E6F9FA] to-[#FDE68A]/45 p-6 sm:p-7">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-[#DCFCE7] px-3 py-0.5 text-xs font-extrabold text-[#15803D]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                SWM Rules 2026 Monthly Certificate
+              </span>
+              <h3 className="font-display text-lg font-extrabold text-[#1E293B]">
+                1-Click Municipal Compliance Certificate for {facility?.name || 'Your Society'}
+              </h3>
+              <p className="text-xs font-semibold text-[#334155]">
+                Verified {metrics.diversionRatePct.toFixed(1)}% landfill diversion · 368 / 420 active flats · Zero hazardous mixing
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleDownloadMonthlySwmCert}
+              className="pop-btn shrink-0 bg-[#FDBA74] px-5 py-3 text-xs font-extrabold text-[#1E293B] hover:bg-[#FB923C]"
+            >
+              <Download className="h-4 w-4" />
+              Download SWM Certificate
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Verified Local Recyclers */}
       <div>

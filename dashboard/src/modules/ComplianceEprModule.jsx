@@ -148,7 +148,7 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
                 </p>
               </div>
               <div className="rounded-xl border-2 border-[#1E293B] bg-[#E0F7FA] p-4">
-                <p className="text-[11px] font-semibold text-[#1E293B]">RDF Co-Processed</p>
+                <p className="text-[11px] font-semibold text-[#1E293B]">E-Waste &amp; Packaging (MLP)</p>
                 <p className="font-display mt-1 text-2xl font-bold text-[#1E293B]">
                   <AnimatedNumber value={metrics.rdfKg} suffix=" kg" />
                 </p>
@@ -187,7 +187,7 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
               Verified EPR Credits for Brand Trading
             </h3>
             <p className="text-xs text-[#1E293B]/80">
-              (Dry Plastic {Math.round(metrics.dryPlasticKg)} kg + Non-Recyclable RDF{' '}
+              (Rigid Plastic {Math.round(metrics.dryPlasticKg)} kg + Packaging &amp; MLP{' '}
               {Math.round(metrics.rdfKg)} kg) / 1,000 = Metric Tons at ₹8,500 / credit
             </p>
           </div>
@@ -212,19 +212,44 @@ export default function ComplianceEprModule({ facility, metrics, logs }) {
           </div>
 
           <div className="rounded-xl border-2 border-[#1E293B] bg-white p-4">
-            <p className="text-xs font-semibold text-[#1E293B]/80">Multi-Layer Plastics (MLP / RDF)</p>
+            <p className="text-xs font-semibold text-[#1E293B]/80">Multi-Layer Packaging (MLP)</p>
             <p className="font-display mt-1 text-2xl font-bold text-[#1E293B]">
               {Math.round(metrics.rdfKg)} kg
             </p>
           </div>
 
           <div className="rounded-xl border-2 border-[#1E293B] bg-[#E0F7FA] p-4">
-            <p className="text-xs font-semibold text-[#1E293B]">Business Model Summary</p>
+            <p className="text-xs font-semibold text-[#1E293B]">Commercial Revenue Summary</p>
             <ul className="mt-2 space-y-1 text-xs font-medium text-[#1E293B]">
-              <li>1. SaaS Plan: ₹6,000/mo</li>
+              <li>1. Enterprise Plan: ₹6,000/mo</li>
               <li>2. Marketplace Fee (8%): {formatINR(metrics.platformCommissionInr)}</li>
               <li>3. EPR Credits: {formatINR(metrics.eprCreditsValueInr)}</li>
             </ul>
+          </div>
+        </div>
+
+        {/* CSR Sponsorship Impact Report Strip */}
+        <div className="mt-6 rounded-2xl border-2 border-[#1E293B] bg-[#FDE68A]/55 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="inline-block rounded-full border-2 border-[#1E293B] bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#1E293B]">
+                CSR Sponsorship Impact Report
+              </span>
+              <h4 className="font-display mt-2 text-base font-extrabold text-[#1E293B]">
+                Corporate-Funded Resident Rewards &amp; Mega Tech Pool
+              </h4>
+              <p className="mt-1 text-xs font-semibold text-[#334155]">
+                420+ families incentivized via CSR-backed Eco-Store rewards • 100% CPCB traceability
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <span className="rounded-xl border-2 border-[#1E293B] bg-white px-3.5 py-2 text-xs font-extrabold text-[#1E293B]">
+                ₹1,80,000 CSR Pool Funded
+              </span>
+              <span className="rounded-xl border-2 border-[#1E293B] bg-[#DCFCE7] px-3.5 py-2 text-xs font-extrabold text-[#15803D]">
+                128 Tech Rewards Unlocked
+              </span>
+            </div>
           </div>
         </div>
 

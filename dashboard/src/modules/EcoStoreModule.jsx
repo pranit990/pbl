@@ -17,6 +17,7 @@ import {
   ECO_STORE_FILTER_TABS,
   ECO_STORE_PRODUCTS,
   PUBLISH_CATEGORY_OPTIONS,
+  SOCIETY_RESIDENT_REDEMPTIONS,
 } from '../data/ecoStoreData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fileToThumbnailDataUrl } from '../utils/ecoPointsStorage';
@@ -31,10 +32,12 @@ function handleProductImageError(event) {
 }
 
 export default function EcoStoreModule({
+  role = 'individual',
   ecoState,
   onRedeemProduct,
   onPublishProduct,
   onGoToEarnPoints,
+  onNavigate,
   initialPublishOpen = false,
   onConsumePublishIntent,
 }) {
@@ -74,6 +77,10 @@ export default function EcoStoreModule({
         if (!(p.category === 'Eco-Friendly Bars & Care' && Number(p.priceInr) < 200)) {
           return false;
         }
+      } else if (selectedCategory === 'Mega Tech Rewards') {
+        if (!(p.isMegaTech || p.category === 'Mega Tech Rewards')) return false;
+      } else if (selectedCategory === 'Bulk Society & Office') {
+        if (!(p.isBulkSociety || p.isCorporateKit)) return false;
       } else if (selectedCategory === 'Community Made') {
         if (!p.isUserPublished) return false;
       } else if (selectedCategory !== 'All') {
@@ -221,14 +228,16 @@ export default function EcoStoreModule({
               {t('store.publishBtn')}
             </button>
           )}
-          <button
-            type="button"
-            onClick={onGoToEarnPoints}
-            className="pop-btn bg-[#FDE68A] px-4 py-2 text-xs font-extrabold text-[#1E293B] hover:bg-[#FEF08A] sm:text-sm"
-          >
-            <Sparkles className="h-4 w-4" />
-            {t('store.earnMore')}
-          </button>
+          {onGoToEarnPoints && (
+            <button
+              type="button"
+              onClick={onGoToEarnPoints}
+              className="pop-btn bg-[#FDE68A] px-4 py-2 text-xs font-extrabold text-[#1E293B] hover:bg-[#FEF08A] sm:text-sm"
+            >
+              <Sparkles className="h-4 w-4" />
+              {t('store.earnMore')}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setOrdersOpen(true)}
@@ -238,6 +247,84 @@ export default function EcoStoreModule({
             {t('store.myOrders')} ({ecoState.orders.length})
           </button>
         </div>
+      </div>
+
+      {/* Role-Specific Spotlight Banner & Quick Filters */}
+      <div className="pop-card bg-gradient-to-r from-[#FFFFFF] via-[#E6F9FA] to-[#FDE68A]/35 p-5 sm:p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <span className="inline-block rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-3 py-0.5 text-[11px] font-extrabold text-[#1E293B]">
+              {role === 'society'
+                ? t('store.socSpotlightBadge')
+                : role === 'ngo'
+                  ? t('store.ngoSpotlightBadge')
+                  : role === 'enterprise'
+                    ? t('store.entSpotlightBadge')
+                    : t('store.indSpotlightBadge')}
+            </span>
+            <h3 className="font-display mt-2 text-base font-extrabold text-[#1E293B] sm:text-lg">
+              {role === 'society'
+                ? t('store.socSpotlightTitle')
+                : role === 'ngo'
+                  ? t('store.ngoSpotlightTitle')
+                  : role === 'enterprise'
+                    ? t('store.entSpotlightTitle')
+                    : t('store.indSpotlightTitle')}
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(role === 'individual' || role === 'enterprise') && (
+              <button
+                type="button"
+                onClick={() => handleSelectCategory('Mega Tech Rewards')}
+                className="pop-btn bg-[#FDBA74] px-3.5 py-2 text-xs font-extrabold text-[#1E293B] hover:bg-[#FB923C]"
+              >
+                🎧 {t('store.catMegaTech')}
+              </button>
+            )}
+            {(role === 'society' || role === 'enterprise') && (
+              <button
+                type="button"
+                onClick={() => handleSelectCategory('Bulk Society & Office')}
+                className="pop-btn bg-[#C2ECEF] px-3.5 py-2 text-xs font-extrabold text-[#1E293B] hover:bg-[#2AC3C8]"
+              >
+                🏢 {t('store.catBulkKits')}
+              </button>
+            )}
+            {role === 'ngo' && onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate('mycrafts')}
+                className="pop-btn bg-[#FDBA74] px-3.5 py-2 text-xs font-extrabold text-[#1E293B] hover:bg-[#FB923C]"
+              >
+                🎨 {t('dash.ngoTabPublish')} →
+              </button>
+            )}
+          </div>
+        </div>
+
+        {role === 'society' && (
+          <div className="mt-4 pt-4 border-t-2 border-dashed border-[#94A3B8]">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#334155] mb-2.5">
+              {t('store.socRedemptionsTitle')}
+            </p>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              {SOCIETY_RESIDENT_REDEMPTIONS.map((red) => (
+                <div
+                  key={red.id}
+                  className="rounded-xl border-2 border-[#1E293B] bg-white px-3.5 py-2.5 text-xs"
+                >
+                  <p className="font-extrabold text-[#1E293B]">{red.flat}</p>
+                  <p className="truncate font-semibold text-[#475569]">{red.item}</p>
+                  <p className="mt-1 font-extrabold text-[#0E7490]">
+                    {red.pointsUsed} pts · {red.date}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Insufficient Points Alert */}
@@ -302,9 +389,11 @@ export default function EcoStoreModule({
             const active = selectedCategory === tab.id;
             const isUnder200 = tab.id === 'Eco-Friendly (Under ₹200)';
             const isCommunity = tab.id === 'Community Made';
+            const isMega = tab.id === 'Mega Tech Rewards';
+            const isBulk = tab.id === 'Bulk Society & Office';
             let activeCls = 'bg-[#FDBA74] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]';
-            if (isUnder200) activeCls = 'bg-[#C2ECEF] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]';
-            if (isCommunity) activeCls = 'bg-[#FDE68A] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]';
+            if (isUnder200 || isBulk) activeCls = 'bg-[#C2ECEF] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]';
+            if (isCommunity || isMega) activeCls = 'bg-[#FDE68A] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]';
 
             return (
               <button
@@ -389,11 +478,31 @@ export default function EcoStoreModule({
                       {product.name}
                     </h3>
 
-                    {/* 3. Clear "Uses:" Line */}
+        {/* 3. Clear "Uses:" Line */}
                     <div className="mt-2.5 rounded-xl border-2 border-[#1E293B] bg-[#F8FAFC] px-3 py-2 text-xs leading-relaxed">
                       <span className="font-extrabold text-[#1E293B]">{t('store.usesLabel')}: </span>
                       <span className="font-medium text-[#1E293B]/85">{usesText}</span>
                     </div>
+
+                    {/* Mega Tech Progress Tracker */}
+                    {product.isMegaTech && (
+                      <div className="mt-3 rounded-xl border-2 border-[#1E293B] bg-[#E6F9FA] px-3 py-2">
+                        <div className="flex items-center justify-between text-[11px] font-extrabold text-[#1E293B] mb-1">
+                          <span>{t('store.megaProgressLabel')}</span>
+                          <span>
+                            {Math.min(ecoState.points, product.points)} / {product.points} pts
+                          </span>
+                        </div>
+                        <div className="h-2.5 w-full overflow-hidden rounded-full border border-[#1E293B] bg-white">
+                          <div
+                            className="h-full bg-gradient-to-r from-[#2AC3C8] to-[#FB923C]"
+                            style={{
+                              width: `${Math.min(100, Math.round((ecoState.points / product.points) * 100))}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 

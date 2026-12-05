@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2AC3C8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Install Cyclie App — Choose & Launch Your Dashboard</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../dashboard/dist/widgets/landing-widgets.css" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="/pwa-register.js" defer></script>
+  </head>
+  <body class="min-h-screen bg-[#E6F9FA] text-[#1E293B] antialiased selection:bg-[#FDE68A] selection:text-[#1E293B] relative overflow-x-clip">
+    <!-- Subtle Neo-Brutalist animated backdrop (strictly z-0 behind UI) -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="blueprint-dots-layer"></div>
+      <svg class="hidden md:block absolute top-24 left-[6%] w-12 h-12 opacity-[0.18] float-slow" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="18" fill="#FDE68A" stroke="#1E293B" stroke-width="2" />
+      </svg>
+      <svg class="hidden md:block absolute top-28 right-[8%] w-12 h-12 opacity-[0.18] float-medium" viewBox="0 0 48 48" fill="none">
+        <rect x="8" y="8" width="32" height="32" rx="8" fill="#FDBA74" stroke="#1E293B" stroke-width="2" />
+      </svg>
+      <svg class="hidden md:block absolute bottom-20 left-[10%] w-14 h-14 opacity-[0.18] float-reverse" viewBox="0 0 56 56" fill="none">
+        <path d="M28 10L44 38H12L28 10Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      <svg class="hidden md:block absolute bottom-24 right-[10%] w-14 h-14 opacity-[0.18] float-slow" viewBox="0 0 56 56" fill="none">
+        <path d="M14 38C14 22 28 12 42 12C42 26 32 42 14 38Z" fill="#FDE68A" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      <svg class="hidden lg:block absolute top-1/2 left-[4%] w-10 h-10 opacity-[0.16] float-medium" viewBox="0 0 40 40" fill="none">
+        <path d="M20 7L29 19H23V33H17V19H11L20 7Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 bg-[#C2ECEF] border-b-2 border-[#1E293B]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="../index.html" class="flex items-center gap-2.5 group">
+          <span class="w-10 h-10 rounded-xl bg-[#2AC3C8] border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center font-extrabold text-[#1E293B] text-lg transition-transform group-hover:-translate-y-0.5">
+            ♻
+          </span>
+          <span class="font-extrabold text-xl tracking-tight text-[#1E293B]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            Cyclie
+          </span>
+        </a>
+        <div class="flex items-center gap-3">
+          <a
+            href="../index.html"
+            class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-white border-2 border-[#1E293B] text-xs font-extrabold text-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:bg-[#FDE68A] transition-colors"
+            data-i18n="dl.backHome"
+          >
+            Back to Home
+          </a>
+          <div id="landing-lang-root"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <div class="bg-white border-2 border-[#1E293B] rounded-[24px] p-6 sm:p-10 shadow-[6px_6px_0px_#1E293B]">
+        <!-- Top Status Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDE68A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-xs font-extrabold text-[#1E293B]">
+            <span class="w-2 h-2 rounded-full bg-[#22C55E] border border-[#1E293B]"></span>
+            <span data-i18n="dl.readyBadge">Installable Web & Mobile App (PWA)</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E6F9FA] border-2 border-[#1E293B] text-xs font-extrabold text-[#1E293B]">
+            <span data-i18n="dl.accountTypeLabel">Account:</span>
+            <strong id="dl-role-pill">Individual</strong>
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <h1
+          class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight text-[#1E293B]"
+          style="font-family: 'Plus Jakarta Sans', sans-serif;"
+        >
+          <span data-i18n="dl.welcomePrefix">Welcome to Cyclie! Get the App for Your</span>
+          <span
+            id="dl-role-headline"
+            class="inline-block px-2.5 py-0.5 mx-1 rounded-xl border-2 border-[#1E293B] bg-gradient-to-r from-[#FDE047] to-[#FB923C] shadow-[3px_3px_0px_#1E293B]"
+          >Individual</span>
+          <span data-i18n="dl.welcomeSuffix">Dashboard.</span>
+        </h1>
+
+        <p id="dl-role-subtitle" class="mt-4 text-sm sm:text-base text-[#334155] font-medium leading-relaxed" data-i18n="dl.subtitleDefault">
+          Install Cyclie on your phone or desktop in one tap for instant offline-ready access, mobile bottom tabs, and faster Eco-Points logging.
+        </p>
+
+        <!-- Role Highlights (3 clean chips) -->
+        <div id="dl-role-highlights" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <!-- Primary & Secondary Action Buttons -->
+        <div class="mt-8 space-y-4">
+          <button
+            id="install-pwa-btn"
+            type="button"
+            class="w-full py-4 px-6 rounded-2xl bg-[#FDBA74] hover:bg-[#FB923C] border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#1E293B] transition-all flex items-center justify-center gap-3 text-base font-extrabold text-[#1E293B]"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+            <span data-i18n="dl.installBtn">Download & Install Cyclie App</span>
+          </button>
+
+          <a
+            id="open-dashboard-btn"
+            href="../dashboard/dist/?role=individual#overview"
+            class="w-full py-4 px-6 rounded-2xl bg-[#F8FAFC] hover:bg-[#E6F9FA] border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#1E293B] transition-all flex items-center justify-center gap-2 text-base font-extrabold text-[#1E293B]"
+          >
+            <span data-i18n="dl.openPrefix">Open</span>
+            <span id="dl-open-role-name">Individual</span>
+            <span data-i18n="dl.openSuffix">App Now →</span>
+          </a>
+        </div>
+
+        <!-- Install Feedback Banner -->
+        <div
+          id="install-status-banner"
+          class="hidden mt-5 rounded-2xl bg-[#DCFCE7] border-2 border-[#1E293B] p-4 text-sm font-bold text-[#1E293B] shadow-[3px_3px_0px_#1E293B]"
+        ></div>
+
+        <!-- iOS / Manual Home Screen Guide -->
+        <div class="mt-6 rounded-2xl bg-[#E6F9FA] border-2 border-[#1E293B] p-5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-white border-2 border-[#1E293B] flex items-center justify-center text-base">📱</span>
+              <h2 class="text-sm font-extrabold text-[#1E293B]" data-i18n="dl.iosTitle">
+                iPhone / Safari or Manual Install (2 Quick Steps)
+              </h2>
+            </div>
+            <button
+              id="toggle-ios-guide-btn"
+              type="button"
+              class="px-3 py-1 rounded-lg bg-white border-2 border-[#1E293B] text-xs font-extrabold text-[#1E293B] hover:bg-[#FDE68A]"
+              data-i18n="dl.showSteps"
+            >
+              View Steps
+            </button>
+          </div>
+          <ol id="ios-guide-steps" class="mt-4 space-y-2.5 text-sm font-semibold text-[#1E293B]">
+            <li class="flex items-start gap-2.5 bg-white border-2 border-[#1E293B] rounded-xl px-3.5 py-2.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-[#FDE68A] border-2 border-[#1E293B] flex items-center justify-center text-xs font-extrabold">1</span>
+              <span data-i18n="dl.iosStep1">Tap the Share icon in Safari (or Install icon in Chrome's address bar).</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-white border-2 border-[#1E293B] rounded-xl px-3.5 py-2.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-[#FDBA74] border-2 border-[#1E293B] flex items-center justify-center text-xs font-extrabold">2</span>
+              <span data-i18n="dl.iosStep2">Choose "Add to Home Screen" (or "Install App") and launch Cyclie anytime.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Role Preview Switcher (Switch before opening if needed) -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-[#CBD5E1]">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-3" data-i18n="dl.switchRoleHint">
+            Switch workspace role before launching:
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="dl-role-switcher">
+            <button type="button" data-role="individual" class="dl-role-chip px-3 py-2 rounded-xl border-2 border-[#1E293B] text-xs font-extrabold transition-all" data-i18n="role.individual">Individual</button>
+            <button type="button" data-role="society" class="dl-role-chip px-3 py-2 rounded-xl border-2 border-[#1E293B] text-xs font-extrabold transition-all" data-i18n="role.society">Society</button>
+            <button type="button" data-role="ngo" class="dl-role-chip px-3 py-2 rounded-xl border-2 border-[#1E293B] text-xs font-extrabold transition-all" data-i18n="role.ngo">NGO</button>
+            <button type="button" data-role="enterprise" class="dl-role-chip px-3 py-2 rounded-xl border-2 border-[#1E293B] text-xs font-extrabold transition-all" data-i18n="role.enterprise">Enterprise</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../dashboard/dist/widgets/landing-widgets.js"></script>
+    <script src="./download.js"></script>
+  </body>
+</html>

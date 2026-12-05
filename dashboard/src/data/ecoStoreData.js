@@ -1,5 +1,7 @@
 export const ECO_STORE_FILTER_TABS = [
   { id: 'All', labelKey: 'store.catAll', fallback: 'All' },
+  { id: 'Mega Tech Rewards', labelKey: 'store.catMegaTech', fallback: 'Mega Tech Rewards' },
+  { id: 'Bulk Society & Office', labelKey: 'store.catBulkKits', fallback: 'Bulk Society & Office' },
   { id: 'Eco-Friendly (Under ₹200)', labelKey: 'store.catUnder200', fallback: 'Eco-Friendly (Under ₹200)' },
   { id: 'Decorative', labelKey: 'store.catDecorative', fallback: 'Decorative' },
   { id: 'Stationery', labelKey: 'store.catStationery', fallback: 'Stationery' },
@@ -25,7 +27,18 @@ const pexelsPhoto = (id) =>
 const unsplashPhoto = (photoId) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=600&q=80`;
 
-function item(id, name, category, points, priceInr, uses, partner, imageUrl, isEcoEssential = false) {
+function item(
+  id,
+  name,
+  category,
+  points,
+  priceInr,
+  uses,
+  partner,
+  imageUrl,
+  isEcoEssential = false,
+  flags = {},
+) {
   return {
     id,
     name,
@@ -36,6 +49,10 @@ function item(id, name, category, points, priceInr, uses, partner, imageUrl, isE
     partner,
     isEcoEssential,
     isUserPublished: false,
+    isMegaTech: Boolean(flags.isMegaTech),
+    isBulkSociety: Boolean(flags.isBulkSociety),
+    isCorporateKit: Boolean(flags.isCorporateKit),
+    csrSponsor: flags.csrSponsor || null,
     imageUrl,
     thumbnail: imageUrl,
   };
@@ -97,6 +114,118 @@ export const ECO_STORE_PRODUCTS = [
   item('bag-4', 'Upcycled Glass Spice Storage Jars (Set of 3)', 'Bags & Utility', 150, 140, 'Airtight kitchen storage for spices, lentils, or dry fruits.', 'GreenCraft Studio', unsplashPhoto('photo-1621318551436-68573392fd5c')),
   item('bag-5', 'Scrap-Fabric Kitchen Apron', 'Bags & Utility', 190, 180, 'Protects clothes during cooking or art & craft projects.', 'ReThread NGO', pexelsPhoto(8176607)),
   item('bag-6', 'Recycled Plastic Multipurpose Storage Basket', 'Bags & Utility', 200, 185, 'Organizes toys, laundry clips, or bathroom toiletries.', 'UrbanUpcycle Co.', unsplashPhoto('photo-1793281522539-8f76e2632b0e')),
+
+  // Category 6: Mega Tech Rewards (CSR & Points Milestones)
+  item(
+    'tech-1',
+    'TWS Bluetooth Earbuds (Zero-Plastic Pack)',
+    'Mega Tech Rewards',
+    1200,
+    1199,
+    'Earbuds milestone reward sponsored via clean-segregation Eco-Points.',
+    'Cyclie Rewards Pool',
+    unsplashPhoto('photo-1572569511254-d8f925fe2cbb'),
+    false,
+    { isMegaTech: true, csrSponsor: 'NCR CleanTech CSR Fund' },
+  ),
+  item(
+    'tech-2',
+    'Studio Over-Ear Wireless Headphones',
+    'Mega Tech Rewards',
+    2000,
+    1999,
+    '30h wireless headphones unlocked by consistent 4-bin sorting & compost streaks.',
+    'Cyclie Rewards Pool',
+    unsplashPhoto('photo-1505740420928-5e560c06d30e'),
+    false,
+    { isMegaTech: true, csrSponsor: 'GreenMetro Corporate CSR' },
+  ),
+  item(
+    'tech-3',
+    'Recycled-Shell Silent Wireless Mouse',
+    'Mega Tech Rewards',
+    900,
+    899,
+    'Rechargeable silent mouse in recycled ABS housing for students and home offices.',
+    'Cyclie Rewards Pool',
+    unsplashPhoto('photo-1527864550417-7fd91fc51a46'),
+    false,
+    { isMegaTech: true, csrSponsor: 'EcoCampus India CSR' },
+  ),
+
+  // Society & Corporate Bulk Kits
+  item(
+    'bulk-1',
+    '4-Way Color-Coded Society Bin Station (4 × 120L)',
+    'Bags & Utility',
+    2400,
+    2299,
+    'Heavy-duty Wet, Dry, Sanitary & Hazardous segregation station for towers and lobbies.',
+    'Cyclie Municipal Supply',
+    unsplashPhoto('photo-1790579941313-29964bfd626a'),
+    false,
+    { isBulkSociety: true, isCorporateKit: true },
+  ),
+  item(
+    'bulk-2',
+    'Society Garden & Terrace Aerator Compost Kit (50 kg)',
+    'Plant Pots',
+    1400,
+    1299,
+    'Breathable 50 kg rotary drum + cocopeat booster for apartment kitchen waste.',
+    'GreenRoof Guild',
+    unsplashPhoto('photo-1466692476868-aef1dfb1e735'),
+    false,
+    { isBulkSociety: true },
+  ),
+  item(
+    'bulk-3',
+    'Zero-Waste Employee & Event Eco Kit (Pack of 10)',
+    'Bags & Utility',
+    1800,
+    1750,
+    'Bulk pack of 10 upcycled denim totes, seed-paper pens & solid care bars for CSR gifting.',
+    'ReThread NGO + SeedWrite',
+    pexelsPhoto(17836626),
+    false,
+    { isCorporateKit: true },
+  ),
+];
+
+export const INDIVIDUAL_EARN_ACTIONS = [
+  {
+    id: 'four-way',
+    labelKey: 'earn.a2Label',
+    label: '4-Way Home Sorting (Wet, Dry, Sanitary, Hazardous)',
+    shortLabel: '4-Way Home Sorting',
+    points: 30,
+    badgeBg: 'bg-[#E6F9FA]',
+    description: 'Upload a clear photo of your 4 segregated home bins before handover.',
+  },
+  {
+    id: 'compost-pit',
+    labelKey: 'earn.a6Label',
+    label: 'Vegetable Peel Compost Pit',
+    shortLabel: 'Compost Pit',
+    points: 30,
+    badgeBg: 'bg-[#DCFCE7]',
+    description: 'Upload a photo of your balcony bin, khamba pot, or garden kitchen compost pit.',
+  },
+  {
+    id: 'ditch-sachets',
+    labelKey: 'earn.a5Label',
+    label: 'Ditch Sachets (Refillable Bottle or Solid Bar)',
+    shortLabel: 'Ditch Sachets',
+    points: 20,
+    badgeBg: 'bg-[#FDE68A]',
+    description: 'Upload a photo showing your refill bottle, solid shampoo bar, or plastic-free soap bar.',
+  },
+];
+
+export const SOCIETY_RESIDENT_REDEMPTIONS = [
+  { id: 'RED-408', flat: 'Tower B • 704', item: 'Solid Shampoo Bar', pointsUsed: 190, date: 'Today' },
+  { id: 'RED-407', flat: 'Tower A • 302', item: 'Seed-Paper Pencils (10)', pointsUsed: 100, date: 'Yesterday' },
+  { id: 'RED-406', flat: 'Tower C • 1105', item: 'Upcycled Denim Tote Bag', pointsUsed: 190, date: '2 days ago' },
 ];
 
 export const SEGREGATION_ACTIONS = [

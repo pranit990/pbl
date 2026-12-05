@@ -87,7 +87,7 @@ h1, h2, h3, h4, .font-display {
   inset: -28px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.15;
+  opacity: 0.12;
   background-image: radial-gradient(#1e293b 1.35px, transparent 1.35px);
   background-size: 24px 24px;
   will-change: transform;

@@ -13,7 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Award, Leaf, Recycle, TrendingUp, Trees } from 'lucide-react';
+import { Award, Building2, Hammer, Leaf, Recycle, TrendingUp, Trees, Users } from 'lucide-react';
 import AnimatedNumber from '../components/AnimatedNumber';
 import { CATEGORY_META } from '../data/seedData';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -53,7 +53,13 @@ function DonutTooltip({ active, payload }) {
   );
 }
 
-export default function OverviewModule({ metrics }) {
+export default function OverviewModule({
+  role = 'society',
+  metrics,
+  ecoState,
+  communityState,
+  onNavigate,
+}) {
   const { t } = useLanguage();
   const [rangeDays, setRangeDays] = useState(14);
   const [chartType, setChartType] = useState('bar');
@@ -69,119 +75,251 @@ export default function OverviewModule({ metrics }) {
     let label = item.name;
     if (item.name === 'Dry Recyclable') label = t('dash.catDry');
     else if (item.name === 'Wet Compostable') label = t('dash.catWet');
-    else if (item.name === 'Non-Recyclable (RDF)') label = t('dash.catRdf');
+    else if (item.name === 'Non-Recyclable (RDF)') label = t('dash.catPackaging');
     else label = t('dash.catMixed');
     return { ...item, label };
   });
 
+  const publishedArtisanCount = 12 + (ecoState?.publishedProducts?.length || 0);
+  const completedDrivesCount = communityState?.drives?.length || 4;
+  const scheduledPickupsCount = communityState?.bookings?.length || 2;
+
   return (
-    <div className="space-y-6">
-      {/* Row 1: 4 Clean Neo-Brutalist KPI Cards */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {/* KPI 1: Total Waste Diverted */}
-        <div className="pop-card-hover p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
-              {t('dash.kpiDiverted')}
-            </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#C2ECEF] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-              <Recycle className="h-4 w-4" />
-            </span>
+    <div className="space-y-8">
+      {/* Row 1: Role-Tailored 3-Card Clean KPI Row (Airy Spacing) */}
+      {role === 'ngo' ? (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="pop-card-hover p-6 sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                {t('dash.ngoKpiUpcycled')}
+              </span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#C2ECEF] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                <Recycle className="h-5 w-5" />
+              </span>
+            </div>
+            <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+              <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
+            </div>
+            <p className="mt-2 text-xs font-bold text-[#1E293B]/80">
+              {metrics.diversionRatePct.toFixed(1)}% {t('dash.ngoRecoveredRate')}
+            </p>
           </div>
-          <div className="font-display mt-3 text-3xl font-extrabold text-[#1E293B]">
-            <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
+
+          <div className="pop-card-hover p-6 sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                {t('dash.ngoKpiListings')}
+              </span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#FDE68A] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                <Hammer className="h-5 w-5" />
+              </span>
+            </div>
+            <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+              {publishedArtisanCount}
+            </div>
+            <div className="mt-2 flex items-center justify-between">
+              <span className="text-xs font-bold text-[#1E293B]/80">
+                {t('dash.ngoActiveMakers')}
+              </span>
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('mycrafts')}
+                  className="text-xs font-extrabold text-[#0E7490] underline"
+                >
+                  {t('dash.shortPublish')} →
+                </button>
+              )}
+            </div>
           </div>
-          <div className="mt-2.5 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1E293B]">
-              <TrendingUp className="h-3 w-3" />
-              {metrics.divertedDeltaPct >= 0 ? '+' : ''}
-              {metrics.divertedDeltaPct.toFixed(1)}%
-            </span>
-            <span className="text-xs font-bold text-[#1E293B]/75">
-              / <AnimatedNumber value={metrics.totalWasteKg} suffix=" kg" />
-            </span>
+
+          <div className="pop-card-hover p-6 sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                {t('dash.ngoKpiDrives')}
+              </span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#DCFCE7] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                <Users className="h-5 w-5" />
+              </span>
+            </div>
+            <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+              {completedDrivesCount}
+            </div>
+            <div className="mt-2 flex items-center justify-between">
+              <span className="text-xs font-bold text-[#1E293B]/80">
+                {scheduledPickupsCount} {t('dash.ngoPickupsActive')}
+              </span>
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('community')}
+                  className="text-xs font-extrabold text-[#0E7490] underline"
+                >
+                  {t('dash.shortDrives')} →
+                </button>
+              )}
+            </div>
           </div>
         </div>
+      ) : role === 'enterprise' ? (
+        <>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="pop-card-hover p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                  {t('dash.entKpiDiverted')}
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#C2ECEF] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                  <Building2 className="h-5 w-5" />
+                </span>
+              </div>
+              <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+                <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
+              </div>
+              <div className="mt-2.5 flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1E293B]">
+                  <TrendingUp className="h-3 w-3" />
+                  {clampedRate.toFixed(1)}%
+                </span>
+                <span className="text-xs font-bold text-[#1E293B]/75">
+                  / <AnimatedNumber value={metrics.totalWasteKg} suffix=" kg" />
+                </span>
+              </div>
+            </div>
 
-        {/* KPI 2: Landfill Diversion Rate */}
-        <div className="pop-card-hover p-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
-                {t('dash.kpiRate')}
-              </span>
-              <div className="font-display mt-3 text-3xl font-extrabold text-[#1E293B]">
-                <AnimatedNumber value={metrics.diversionRatePct} decimals={1} suffix="%" />
+            <div className="pop-card-hover p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                  {t('dash.entKpiRevenue')}
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#FDBA74] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                  <Award className="h-5 w-5" />
+                </span>
+              </div>
+              <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+                <AnimatedNumber value={metrics.totalEconomicValueInr} prefix="₹" />
               </div>
               <p className="mt-2 text-xs font-bold text-[#1E293B]/80">
-                Landfill: <span className="font-extrabold">{(100 - clampedRate).toFixed(1)}%</span>
+                <AnimatedNumber value={metrics.eprCreditsMT} decimals={2} /> MT EPR • 8% fee{' '}
+                {formatINR(metrics.platformCommissionInr)}
               </p>
             </div>
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
-              <svg className="h-14 w-14 -rotate-90" viewBox="0 0 60 60">
-                <circle
-                  cx="30"
-                  cy="30"
-                  r={ringRadius}
-                  stroke="#E0F7FA"
-                  strokeWidth="7"
-                  fill="none"
-                />
-                <circle
-                  cx="30"
-                  cy="30"
-                  r={ringRadius}
-                  stroke="#14B8A6"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                  fill="none"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                  style={{ transition: 'stroke-dashoffset 0.6s ease' }}
-                />
-              </svg>
-              <Leaf className="absolute h-4 w-4 text-[#1E293B]" />
+
+            <div className="pop-card-hover p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                  {t('dash.entKpiEsg')}
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#FEF08A] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                  <Trees className="h-5 w-5" />
+                </span>
+              </div>
+              <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+                <AnimatedNumber value={metrics.co2SavedKg} suffix=" kg" />
+              </div>
+              <p className="mt-2 text-xs font-bold text-[#1E293B]/80">
+                ≈ <AnimatedNumber value={metrics.treesEquivalent} /> trees · CPCB Audit Ready
+              </p>
             </div>
           </div>
-        </div>
 
-        {/* KPI 3: CO2 Emissions Saved */}
-        <div className="pop-card-hover p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
-              {t('dash.kpiCo2')}
-            </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#FEF08A] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-              <Trees className="h-4 w-4" />
-            </span>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              { name: 'Tower A — Corporate Tech Wing', diverted: '91%', kg: Math.round(metrics.dryKg * 0.45) },
+              { name: 'Food Court & Retail Concourse', diverted: '84%', kg: Math.round(metrics.wetKg * 0.52) },
+              { name: 'Logistics & Packaging Bay', diverted: '94%', kg: Math.round(metrics.dryCardboardKg * 0.6) },
+            ].map((wing) => (
+              <div key={wing.name} className="rounded-2xl border-2 border-[#1E293B] bg-white p-5 shadow-[3px_3px_0px_#1E293B]">
+                <p className="text-xs font-extrabold text-[#1E293B]">{wing.name}</p>
+                <div className="mt-2 flex items-baseline justify-between">
+                  <span className="font-display text-2xl font-extrabold text-[#1E293B]">{wing.kg} kg</span>
+                  <span className="rounded-full border-2 border-[#1E293B] bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-extrabold text-[#15803D]">
+                    {wing.diverted} diverted
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="font-display mt-3 text-3xl font-extrabold text-[#1E293B]">
-            <AnimatedNumber value={metrics.co2SavedKg} suffix=" kg" />
+        </>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {/* Society KPI 1: Building Waste Diverted */}
+          <div className="pop-card-hover p-6 sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                {t('dash.kpiDiverted')}
+              </span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#C2ECEF] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                <Recycle className="h-5 w-5" />
+              </span>
+            </div>
+            <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+              <AnimatedNumber value={metrics.totalDivertedKg} suffix=" kg" />
+            </div>
+            <div className="mt-2.5 flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#FDE68A] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1E293B]">
+                <TrendingUp className="h-3 w-3" />
+                {metrics.divertedDeltaPct >= 0 ? '+' : ''}
+                {metrics.divertedDeltaPct.toFixed(1)}%
+              </span>
+              <span className="text-xs font-bold text-[#1E293B]/75">
+                {clampedRate.toFixed(1)}% {t('dash.kpiRate')}
+              </span>
+            </div>
           </div>
-          <p className="mt-2 text-xs font-bold text-[#1E293B]/80">
-            ≈ <AnimatedNumber value={metrics.treesEquivalent} /> trees equivalent
-          </p>
-        </div>
 
-        {/* KPI 4: EPR Credits & Scrap Value */}
-        <div className="pop-card-hover p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
-              {t('dash.kpiValue')}
-            </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#FDBA74] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-              <Award className="h-4 w-4" />
-            </span>
+          {/* Society KPI 2: CO2 Emissions Saved */}
+          <div className="pop-card-hover p-6 sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                {t('dash.kpiCo2')}
+              </span>
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
+                <svg className="h-12 w-12 -rotate-90" viewBox="0 0 60 60">
+                  <circle cx="30" cy="30" r={ringRadius} stroke="#E0F7FA" strokeWidth="7" fill="none" />
+                  <circle
+                    cx="30"
+                    cy="30"
+                    r={ringRadius}
+                    stroke="#14B8A6"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    fill="none"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={strokeDashoffset}
+                  />
+                </svg>
+                <Leaf className="absolute h-4 w-4 text-[#1E293B]" />
+              </div>
+            </div>
+            <div className="font-display mt-2 text-3xl font-extrabold text-[#1E293B]">
+              <AnimatedNumber value={metrics.co2SavedKg} suffix=" kg" />
+            </div>
+            <p className="mt-2 text-xs font-bold text-[#1E293B]/80">
+              ≈ <AnimatedNumber value={metrics.treesEquivalent} /> trees equivalent
+            </p>
           </div>
-          <div className="font-display mt-3 text-3xl font-extrabold text-[#1E293B]">
-            <AnimatedNumber value={metrics.totalEconomicValueInr} prefix="₹" />
+
+          {/* Society KPI 3: Active Participating Flats */}
+          <div className="pop-card-hover p-6 sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-[#1E293B]/80">
+                {t('dash.socKpiFlats')}
+              </span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E293B] bg-[#FDE68A] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                <Users className="h-5 w-5" />
+              </span>
+            </div>
+            <div className="font-display mt-4 text-3xl font-extrabold text-[#1E293B]">
+              368 <span className="text-lg font-bold text-[#475569]">/ 420</span>
+            </div>
+            <p className="mt-2 text-xs font-bold text-[#1E293B]/80">
+              87.6% {t('dash.socFlatsHint')} · {formatINR(metrics.totalEconomicValueInr)} {t('dash.socRecoveryLabel')}
+            </p>
           </div>
-          <p className="mt-2 text-xs font-bold text-[#1E293B]/80">
-            <AnimatedNumber value={metrics.eprCreditsMT} decimals={2} /> MT EPR • 8% fee{' '}
-            {formatINR(metrics.platformCommissionInr)}
-          </p>
         </div>
-      </div>
+      )}
 
       {/* Row 2: Recharts (Teal #14B8A6, Coral #FB923C, Warm Yellow #FACC15, Deep Ink #1E293B) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -240,7 +378,7 @@ export default function OverviewModule({ metrics }) {
                   <Tooltip content={<ChartTooltip />} />
                   <Bar dataKey="dry" name={t('dash.catDry')} stackId="a" fill="#14B8A6" stroke="#1E293B" strokeWidth={1.5} />
                   <Bar dataKey="wet" name={t('dash.catWet')} stackId="a" fill="#FACC15" stroke="#1E293B" strokeWidth={1.5} />
-                  <Bar dataKey="rdf" name={t('dash.catRdf')} stackId="a" fill="#FB923C" stroke="#1E293B" strokeWidth={1.5} />
+                  <Bar dataKey="rdf" name={t('dash.catPackaging')} stackId="a" fill="#FB923C" stroke="#1E293B" strokeWidth={1.5} />
                   <Bar dataKey="mixed" name={t('dash.catMixed')} stackId="a" fill="#1E293B" stroke="#1E293B" strokeWidth={1.5} radius={[4, 4, 0, 0]} />
                 </BarChart>
               ) : (
@@ -251,7 +389,7 @@ export default function OverviewModule({ metrics }) {
                   <Tooltip content={<ChartTooltip />} />
                   <Area type="monotone" dataKey="dry" name={t('dash.catDry')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#14B8A6" fillOpacity={0.85} />
                   <Area type="monotone" dataKey="wet" name={t('dash.catWet')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#FACC15" fillOpacity={0.85} />
-                  <Area type="monotone" dataKey="rdf" name={t('dash.catRdf')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#FB923C" fillOpacity={0.85} />
+                  <Area type="monotone" dataKey="rdf" name={t('dash.catPackaging')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#FB923C" fillOpacity={0.85} />
                   <Area type="monotone" dataKey="mixed" name={t('dash.catMixed')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#1E293B" fillOpacity={0.8} />
                 </AreaChart>
               )}

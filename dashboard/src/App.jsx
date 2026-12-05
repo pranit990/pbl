@@ -1,19 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Info, RotateCcw } from 'lucide-react';
+import BottomNav from './components/BottomNav';
 import Header from './components/Header';
 import LogWasteModal from './components/LogWasteModal';
 import Sidebar from './components/Sidebar';
+import {
+  getRoleConfig,
+  normalizeTabForRole,
+  persistActiveRole,
+  resolveActiveRole,
+} from './config/roles';
 import { INITIAL_FACILITIES, PICKUP_STEPS } from './data/seedData';
 import CommunityDrivesModule from './modules/CommunityDrivesModule';
 import ComplianceEprModule from './modules/ComplianceEprModule';
+import CraftStudioModule from './modules/CraftStudioModule';
 import EarnPointsModule from './modules/EarnPointsModule';
 import EcoStoreModule from './modules/EcoStoreModule';
+import IndividualHomeModule from './modules/IndividualHomeModule';
 import OverviewModule from './modules/OverviewModule';
-import RdfDiversionModule from './modules/RdfDiversionModule';
 import RecyclerPickupsModule from './modules/RecyclerPickupsModule';
 import SegregationLogModule from './modules/SegregationLogModule';
-import SmartSorterModule from './modules/SmartSorterModule';
 import {
   COMMUNITY_EVENT,
   DASHBOARD_EVENT,
@@ -66,24 +73,19 @@ export default function App() {
   const [appState, setAppState] = useState(loadSavedState);
   const [ecoState, setEcoState] = useState(loadEcoPointsState);
   const [communityState, setCommunityState] = useState(loadCommunityState);
+  const [currentRole, setCurrentRole] = useState(resolveActiveRole);
 
   const [activeTab, setActiveTab] = useState(() => {
+    const initialRole = resolveActiveRole();
     const hash = window.location.hash.replace('#', '');
-    const allowed = [
-      'overview',
-      'segregation',
-      'sorter',
-      'pickups',
-      'rdf',
-      'community',
-      'ecostore',
-      'earnpoints',
-      'compliance',
-    ];
-    return allowed.includes(hash) ? hash : 'overview';
+    return normalizeTabForRole(initialRole, hash);
   });
 
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const roleConfig = getRoleConfig(currentRole);
+  const roleTabs = roleConfig.tabs;
+  const safeActiveTab = normalizeTabForRole(currentRole, activeTab);
+  const currentTabObj = roleTabs.find((tab) => tab.id === safeActiveTab) || roleTabs[0];
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logModalOpen, setLogModalOpen] = useState(false);
   const [openPublishOnStore, setOpenPublishOnStore] = useState(false);
@@ -110,31 +112,19 @@ export default function App() {
   useEffect(() => {
     const syncHashTab = () => {
       const hash = window.location.hash.replace('#', '');
-      const allowed = [
-        'overview',
-        'segregation',
-        'sorter',
-        'pickups',
-        'rdf',
-        'community',
-        'ecostore',
-        'earnpoints',
-        'compliance',
-      ];
-      if (allowed.includes(hash)) {
-        setActiveTab(hash);
-      }
+      setActiveTab(normalizeTabForRole(currentRole, hash));
     };
     window.addEventListener('hashchange', syncHashTab);
     return () => window.removeEventListener('hashchange', syncHashTab);
-  }, []);
+  }, [currentRole]);
 
   useEffect(() => {
-    const nextHash = `#${activeTab}`;
-    if (window.location.hash !== nextHash) {
-      window.history.replaceState(null, '', nextHash);
-    }
-  }, [activeTab]);
+    persistActiveRole(currentRole);
+    const url = new URL(window.location.href);
+    url.searchParams.set('role', currentRole);
+    url.hash = `#${safeActiveTab}`;
+    window.history.replaceState(null, '', url.toString());
+  }, [currentRole, safeActiveTab]);
 
   useEffect(() => {
     const syncExternal = () => {
@@ -164,22 +154,6 @@ export default function App() {
     () => computeWasteMetrics(currentFacility.logs),
     [currentFacility.logs]
   );
-
-  const extraDispatchedShare = Math.max(
-    0,
-    currentFacility.rdfDispatches
-      .slice(0, Math.max(0, currentFacility.rdfDispatches.length - 1))
-      .reduce((acc, d) => acc + Number(d.buildingShareKg || 0), 0)
-  );
-  const pendingBuildingRdfKg = Math.max(
-    45,
-    Math.round(metrics.rdfKg - extraDispatchedShare)
-  );
-  const partnerPoolSum = currentFacility.partnerPoolBuildings.reduce(
-    (acc, b) => acc + Number(b.kg || 0),
-    0
-  );
-  const pendingRdfPoolKg = pendingBuildingRdfKg + partnerPoolSum;
 
   const pushActivity = (prevState, text) => {
     const item = {
@@ -327,41 +301,13 @@ export default function App() {
     }
   };
 
-  const handleDispatchRdf = ({ plant, totalPoolKg, buildingShareKg, volumeSavedM3 }) => {
-    const dispatchRecord = {
-      id: `RDF-${Math.floor(300 + Math.random() * 699)}`,
-      plant,
-      totalPoolKg,
-      buildingShareKg,
-      volumeSavedM3,
-      date: new Date().toISOString().slice(0, 10),
-    };
-
-    setAppState((prev) => {
-      const fac = prev.facilities[prev.activeFacilityId];
-      const refreshedPartners = fac.partnerPoolBuildings.map((b) => ({
-        ...b,
-        kg: Math.round(b.kg * 0.28),
-      }));
-      const activity = pushActivity(
-        prev,
-        `Dispatched ${totalPoolKg} kg pooled RDF to ${plant} (${volumeSavedM3} m³ saved).`
-      );
-      return {
-        ...prev,
-        ...activity,
-        facilities: {
-          ...prev.facilities,
-          [fac.id]: {
-            ...fac,
-            partnerPoolBuildings: refreshedPartners,
-            rdfDispatches: [dispatchRecord, ...fac.rdfDispatches],
-          },
-        },
-      };
-    });
-
-    addToast(`Dispatched ${totalPoolKg} kg RDF (${volumeSavedM3} m³ landfill saved)!`);
+  const handleSwitchRole = (nextRole) => {
+    const saved = persistActiveRole(nextRole);
+    const nextCfg = getRoleConfig(saved);
+    setCurrentRole(saved);
+    setActiveTab(nextCfg.defaultTab);
+    setMobileMenuOpen(false);
+    addToast(`Switched to ${nextCfg.defaultLabel} Dashboard (Demo)`, 'info');
   };
 
   // Eco-Store Redemption
@@ -390,14 +336,14 @@ export default function App() {
     addToast(`Redeemed "${product.name}" (-${product.points} pts)!`);
   };
 
-  // Creator Publishing: Publish user-crafted recycled item to Eco-Store & award +40 Eco-Points
-  const handlePublishProduct = (newProduct) => {
+  // Creator & NGO Publishing: Publish recycled item to Eco-Store
+  const handlePublishProduct = (newProduct, options = {}) => {
     const item = {
-      id: `creator-${Date.now().toString(36)}`,
+      id: newProduct.id || `creator-${Date.now().toString(36)}`,
       ...newProduct,
       isUserPublished: true,
     };
-    const bonusPoints = 40;
+    const bonusPoints = options.awardBonusPoints ?? 40;
     const craftSub = {
       id: `SUB-${Math.floor(200 + Math.random() * 799)}`,
       date: new Date().toISOString().slice(0, 10),
@@ -411,18 +357,27 @@ export default function App() {
     const nextEco = {
       ...ecoState,
       points: (ecoState.points || 0) + bonusPoints,
-      streakDays: (ecoState.streakDays || 0) + 1,
+      streakDays: bonusPoints > 0 ? (ecoState.streakDays || 0) + 1 : ecoState.streakDays || 0,
       publishedProducts: [item, ...(ecoState.publishedProducts || [])],
-      submissions: [craftSub, ...(ecoState.submissions || [])],
+      submissions: bonusPoints > 0 ? [craftSub, ...(ecoState.submissions || [])] : ecoState.submissions || [],
     };
     setEcoState(nextEco);
     saveEcoPointsState(nextEco);
 
     setAppState((prev) => ({
       ...prev,
-      ...pushActivity(prev, `Published "${item.name}" to Eco-Store (+40 Eco-Points earned).`),
+      ...pushActivity(
+        prev,
+        bonusPoints > 0
+          ? `Published "${item.name}" to Eco-Store (+${bonusPoints} Eco-Points earned).`
+          : `Published NGO listing "${item.name}" to Eco-Store.`,
+      ),
     }));
-    addToast(`Published "${item.name}"! +40 Eco-Points added to your wallet.`);
+    addToast(
+      bonusPoints > 0
+        ? `Published "${item.name}"! +${bonusPoints} Eco-Points added to your wallet.`
+        : `Published "${item.name}" to Eco-Store catalog!`,
+    );
   };
 
   // Home 4-Way Photo Upload & Eco-Points Verification
@@ -564,90 +519,103 @@ export default function App() {
   return (
     <div className="flex min-h-screen">
       <Sidebar
-        activeTab={activeTab}
+        role={currentRole}
+        tabs={roleTabs}
+        activeTab={safeActiveTab}
         onSelectTab={setActiveTab}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        facilityShortName={currentFacility.shortName}
-        userProfile={userProfile}
-        ecoPoints={ecoState.points}
       />
 
       <div className="relative flex min-w-0 flex-1 flex-col overflow-x-clip bg-[#E6F9FA]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <div className="dash-dots-layer" />
           {/* Top-right Teal Circle */}
-          <svg className="dash-float-a absolute right-6 top-20 h-20 w-20 opacity-[0.14]" viewBox="0 0 80 80" fill="none">
+          <svg className="dash-float-a absolute right-6 top-20 h-20 w-20 opacity-[0.17]" viewBox="0 0 80 80" fill="none">
             <circle cx="40" cy="40" r="30" fill="#14B8A6" stroke="#1E293B" strokeWidth="2" />
             <circle cx="40" cy="40" r="14" fill="none" stroke="#1E293B" strokeWidth="2" strokeDasharray="4 4" />
           </svg>
           {/* Top-left Warm Yellow Rounded Square */}
-          <svg className="dash-float-b absolute left-4 top-24 h-16 w-16 opacity-[0.14]" viewBox="0 0 64 64" fill="none">
-            <rect x="8" y="8" width="48" height="48" rx="14" fill="#FACC15" stroke="#1E293B" strokeWidth="2" />
+          <svg className="dash-float-b absolute left-4 top-24 h-16 w-16 opacity-[0.17]" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="8" width="48" height="48" rx="14" fill="#FDE68A" stroke="#1E293B" strokeWidth="2" />
+          </svg>
+          {/* Mid-right Soft Coral Circle */}
+          <svg className="dash-float-a absolute right-14 top-1/2 h-14 w-14 opacity-[0.17]" viewBox="0 0 56 56" fill="none">
+            <rect x="10" y="10" width="36" height="36" rx="18" fill="#FDBA74" stroke="#1E293B" strokeWidth="2" />
           </svg>
           {/* Bottom-left Teal Leaf */}
-          <svg className="dash-float-a absolute bottom-10 left-8 h-16 w-16 opacity-[0.13]" viewBox="0 0 64 64" fill="none">
+          <svg className="dash-float-a absolute bottom-20 left-8 h-16 w-16 opacity-[0.16]" viewBox="0 0 64 64" fill="none">
             <path d="M50 14C30 14 16 26 16 44C34 44 50 32 50 14Z" fill="#14B8A6" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
           </svg>
           {/* Bottom-right Warm Yellow Triangle */}
-          <svg className="dash-float-b absolute bottom-12 right-10 h-16 w-16 opacity-[0.14]" viewBox="0 0 64 64" fill="none">
-            <polygon points="32,10 54,50 10,50" fill="#FACC15" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          <svg className="dash-float-b absolute bottom-20 right-10 h-16 w-16 opacity-[0.17]" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,10 54,50 10,50" fill="#FDE68A" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
           </svg>
         </div>
 
         <Header
-          activeTab={activeTab}
+          currentRole={currentRole}
+          onSwitchRole={handleSwitchRole}
+          currentTabObj={currentTabObj}
           facilityId={appState.activeFacilityId}
           facilities={appState.facilities}
-          onSelectFacility={handleSelectFacility}
+          onFacilityChange={handleSelectFacility}
           onOpenLogModal={() => setLogModalOpen(true)}
           onResetDemo={handleResetDemo}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          notifications={appState.notifications}
-          unreadCount={appState.unreadCount}
-          onMarkNotificationsRead={handleMarkNotificationsRead}
+          recentActivity={appState.notifications}
+          userProfile={userProfile}
         />
 
-        <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
+        <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 p-5 pb-28 sm:p-8 lg:pb-10">
           <AnimatePresence mode="wait">
             <motion.div
-              key={`${activeTab}-${appState.activeFacilityId}`}
+              key={`${currentRole}-${safeActiveTab}-${appState.activeFacilityId}`}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
             >
-              {activeTab === 'overview' && <OverviewModule metrics={metrics} />}
-              {activeTab === 'segregation' && (
+              {safeActiveTab === 'home' && (
+                <IndividualHomeModule ecoState={ecoState} onNavigate={setActiveTab} />
+              )}
+              {safeActiveTab === 'overview' && (
+                <OverviewModule
+                  role={currentRole}
+                  metrics={metrics}
+                  ecoState={ecoState}
+                  communityState={communityState}
+                  onNavigate={setActiveTab}
+                />
+              )}
+              {safeActiveTab === 'segregation' && (
                 <SegregationLogModule
                   logs={currentFacility.logs}
                   onAddLog={handleAddLog}
                   onDeleteLog={handleDeleteLog}
                 />
               )}
-              {activeTab === 'sorter' && (
-                <SmartSorterModule onQuickLogItem={handleAddLog} />
-              )}
-              {activeTab === 'pickups' && (
+              {safeActiveTab === 'pickups' && (
                 <RecyclerPickupsModule
+                  role={currentRole}
+                  facility={currentFacility}
                   metrics={metrics}
                   pickups={currentFacility.pickups}
                   onSchedulePickup={handleSchedulePickup}
                   onAdvancePickup={handleAdvancePickup}
+                  onToast={addToast}
                 />
               )}
-              {activeTab === 'rdf' && (
-                <RdfDiversionModule
-                  facility={currentFacility}
-                  metrics={metrics}
-                  pendingBuildingRdfKg={pendingBuildingRdfKg}
-                  pendingPoolKg={pendingRdfPoolKg}
-                  onDispatchRdf={handleDispatchRdf}
+              {safeActiveTab === 'mycrafts' && (
+                <CraftStudioModule
+                  mode={currentRole === 'ngo' ? 'ngo' : 'individual'}
+                  ecoState={ecoState}
+                  onPublishCraft={handlePublishProduct}
+                  onNavigate={setActiveTab}
+                  onToast={addToast}
                 />
               )}
-              {activeTab === 'community' && (
+              {safeActiveTab === 'community' && (
                 <CommunityDrivesModule
                   facility={currentFacility}
                   metrics={metrics}
@@ -659,28 +627,33 @@ export default function App() {
                   onLogCompostBatch={handleLogCompostBatch}
                 />
               )}
-              {activeTab === 'ecostore' && (
+              {safeActiveTab === 'ecostore' && (
                 <EcoStoreModule
+                  role={currentRole}
                   ecoState={ecoState}
                   onRedeemProduct={handleRedeemProduct}
-                  onPublishProduct={handlePublishProduct}
-                  onGoToEarnPoints={() => setActiveTab('earnpoints')}
+                  onPublishProduct={
+                    currentRole === 'individual' || currentRole === 'ngo'
+                      ? handlePublishProduct
+                      : undefined
+                  }
+                  onGoToEarnPoints={
+                    currentRole === 'individual' ? () => setActiveTab('earnpoints') : undefined
+                  }
+                  onNavigate={setActiveTab}
                   initialPublishOpen={openPublishOnStore}
                   onConsumePublishIntent={() => setOpenPublishOnStore(false)}
                 />
               )}
-              {activeTab === 'earnpoints' && (
+              {safeActiveTab === 'earnpoints' && (
                 <EarnPointsModule
                   ecoState={ecoState}
                   onSubmitSegregationPhoto={handleSubmitSegregationPhoto}
                   onGoToStore={() => setActiveTab('ecostore')}
-                  onGoToPublishCraft={() => {
-                    setOpenPublishOnStore(true);
-                    setActiveTab('ecostore');
-                  }}
+                  onGoToPublishCraft={() => setActiveTab('mycrafts')}
                 />
               )}
-              {activeTab === 'compliance' && (
+              {safeActiveTab === 'compliance' && (
                 <ComplianceEprModule
                   facility={currentFacility}
                   metrics={metrics}
@@ -692,6 +665,8 @@ export default function App() {
         </main>
       </div>
 
+      <BottomNav tabs={roleTabs} activeTab={safeActiveTab} onSelectTab={setActiveTab} />
+
       <LogWasteModal
         isOpen={logModalOpen}
         onClose={() => setLogModalOpen(false)}
@@ -702,7 +677,7 @@ export default function App() {
       {/* Slide-In Toast Notifications */}
       <div
         aria-live="polite"
-        className="no-print pointer-events-none fixed bottom-5 right-5 z-[60] flex max-w-sm flex-col gap-2"
+        className="no-print pointer-events-none fixed bottom-24 right-5 z-[60] flex max-w-sm flex-col gap-2 lg:bottom-5"
       >
         <AnimatePresence>
           {toasts.map((t) => (

@@ -336,8 +336,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function saveCurrentUser(user) {
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+    if (user?.role) {
+      localStorage.setItem('cyclie_active_role', user.role);
+    }
     renderAuthState();
   }
+
+  function getSelectedAuthRole() {
+    const val = (document.getElementById('auth-role-input')?.value || '').trim().toLowerCase();
+    return ['individual', 'society', 'ngo', 'enterprise'].includes(val) ? val : 'individual';
+  }
+
+  function setSelectedAuthRole(nextRole) {
+    const safeRole = ['individual', 'society', 'ngo', 'enterprise'].includes(nextRole)
+      ? nextRole
+      : 'individual';
+    const hiddenInput = document.getElementById('auth-role-input');
+    if (hiddenInput) hiddenInput.value = safeRole;
+
+    document.querySelectorAll('.auth-role-pill').forEach((btn) => {
+      const isSelected = btn.getAttribute('data-auth-role') === safeRole;
+      btn.className = isSelected
+        ? 'auth-role-pill rounded-xl border-2 border-ink bg-pastelYellow px-2.5 py-2 text-xs font-extrabold text-ink shadow-[2px_2px_0px_#1E293B] transition'
+        : 'auth-role-pill rounded-xl border-2 border-ink bg-white px-2.5 py-2 text-xs font-bold text-ink hover:bg-iceCyan transition';
+    });
+  }
+
+  function redirectToDownloadApp(role) {
+    const safeRole = ['individual', 'society', 'ngo', 'enterprise'].includes(role) ? role : 'individual';
+    localStorage.setItem('cyclie_active_role', safeRole);
+    window.location.href = `./download-app/?role=${encodeURIComponent(safeRole)}`;
+  }
+
+  document.querySelectorAll('.auth-role-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setSelectedAuthRole(btn.getAttribute('data-auth-role'));
+    });
+  });
 
   function setProfileDropdown(open) {
     if (!profileDropdown || !profilePillBtn) return;
@@ -454,9 +489,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = document.getElementById('signup-name')?.value.trim();
     const facility = document.getElementById('signup-facility')?.value.trim();
     const email = document.getElementById('signup-email')?.value.trim();
+    const role = getSelectedAuthRole();
     if (!name || !facility || !email) return;
 
-    const newUser = { name, facility, email };
+    const newUser = { name, facility, email, role };
     const existing = getRegisteredUsers().filter((u) => u.email.toLowerCase() !== email.toLowerCase());
     existing.push(newUser);
     localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(existing));
@@ -465,12 +501,14 @@ document.addEventListener('DOMContentLoaded', () => {
     signUpForm.reset();
     closeAuthModal();
     showToast(`Welcome to Cyclie, ${name}!`);
+    redirectToDownloadApp(role);
   });
 
   // Sign In submit
   signInForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const email = document.getElementById('signin-email')?.value.trim();
+    const role = getSelectedAuthRole();
     if (!email) return;
 
     const matched = getRegisteredUsers().find((u) => u.email.toLowerCase() === email.toLowerCase());
@@ -479,28 +517,35 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/[._-]/g, ' ')
       .replace(/\b\w/g, (c) => c.toUpperCase());
 
-    const user = matched || {
-      name: fallbackName || 'Facility Admin',
-      facility: 'Greenwood Residency (RWA)',
-      email,
-    };
+    const user = matched
+      ? { ...matched, role }
+      : {
+          name: fallbackName || 'Facility Admin',
+          facility: 'Greenwood Residency (RWA)',
+          email,
+          role,
+        };
 
     saveCurrentUser(user);
     signInForm.reset();
     closeAuthModal();
     showToast(`Signed in as ${user.name}`);
+    redirectToDownloadApp(role);
   });
 
   // 1-Click Quick Demo Login
   quickDemoLoginBtn?.addEventListener('click', () => {
+    const role = getSelectedAuthRole();
     const demoUser = {
       name: 'Aarav Mehta',
       facility: 'Greenwood Residency (RWA)',
       email: 'aarav@greenwoodrwa.in',
+      role,
     };
     saveCurrentUser(demoUser);
     closeAuthModal();
-    showToast('Quick Demo Login active — Greenwood Residency');
+    showToast(`Quick Demo Login active (${role})`);
+    redirectToDownloadApp(role);
   });
 
   // Profile dropdown & Dashboard triggers
@@ -519,7 +564,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const openFullDashboard = () => {
-    window.location.href = './dashboard/dist/';
+    let role = localStorage.getItem('cyclie_active_role') || 'individual';
+    try {
+      const savedUser = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null');
+      if (savedUser?.role) role = savedUser.role;
+    } catch {
+      // Ignore parse errors
+    }
+    window.location.href = `./dashboard/dist/?role=${encodeURIComponent(role)}`;
   };
 
   document.getElementById('nav-dashboard-btn')?.addEventListener('click', openFullDashboard);

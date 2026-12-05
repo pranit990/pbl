@@ -11,7 +11,7 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import AnimatedNumber from '../components/AnimatedNumber';
-import { SEGREGATION_ACTIONS } from '../data/ecoStoreData';
+import { INDIVIDUAL_EARN_ACTIONS as SEGREGATION_ACTIONS } from '../data/ecoStoreData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { fileToThumbnailDataUrl } from '../utils/ecoPointsStorage';
 
@@ -58,7 +58,7 @@ export default function EarnPointsModule({
   const fileInputRef = useRef(null);
 
   const selectedAction =
-    SEGREGATION_ACTIONS.find((a) => a.id === selectedActionId) || SEGREGATION_ACTIONS[1];
+    SEGREGATION_ACTIONS.find((a) => a.id === selectedActionId) || SEGREGATION_ACTIONS[0];
 
   const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
@@ -166,7 +166,7 @@ export default function EarnPointsModule({
               <label className="mb-1.5 block text-xs font-extrabold text-[#1E293B]">
                 {t('earn.step1')}
               </label>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {SEGREGATION_ACTIONS.map((act) => {
                   const active = selectedActionId === act.id;
                   return (

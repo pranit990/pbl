@@ -1,0 +1,32 @@
+{
+  "name": "Cyclie — Smart Waste & Recycling Platform",
+  "short_name": "Cyclie",
+  "description": "4-way waste segregation, photo-verified Eco-Points, upcycled Eco-Store, and role-based dashboards for Individuals, Societies, NGOs, and Enterprises.",
+  "start_url": "/dashboard/dist/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2AC3C8",
+  "background_color": "#E6F9FA",
+  "categories": ["lifestyle", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
