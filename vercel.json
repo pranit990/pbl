@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "cleanUrls": true,
   "buildCommand": "sh build.sh",
   "outputDirectory": "vercel-dist",
   "headers": [
@@ -32,6 +31,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/download-app",
+      "destination": "/download-app/index.html"
+    },
     {
       "source": "/dashboard/(.*)",
       "destination": "/dashboard/dist/index.html"
