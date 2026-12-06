@@ -439,6 +439,8 @@ export const mr = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };
 
 export const gu = {
@@ -882,6 +884,8 @@ export const gu = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };
 
 export const pa = {
@@ -1325,4 +1329,6 @@ export const pa = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };

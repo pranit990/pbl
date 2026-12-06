@@ -1,10 +1,11 @@
-const CACHE_NAME = 'cyclie-pwa-v1';
+const CACHE_NAME = 'cyclie-pwa-v2';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/theme.js',
   '/pwa-register.js',
   '/manifest.json',
   '/download-app/',

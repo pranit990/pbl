@@ -3,6 +3,7 @@ import { Bell, ChevronDown, LogOut, Menu, Plus, RotateCcw, Sparkles, UserCheck }
 import { getRoleConfig, ROLES_CONFIG, VALID_ROLES } from '../config/roles';
 import { useLanguage } from '../i18n/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header({
   currentRole = 'individual',
@@ -97,6 +98,7 @@ export default function Header({
             </select>
           )}
 
+          <ThemeToggle />
           <LanguageSwitcher compact />
 
           {showFacilityControls && (

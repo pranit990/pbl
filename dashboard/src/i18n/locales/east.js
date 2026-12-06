@@ -439,6 +439,8 @@ export const bn = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };
 
 export const or = {
@@ -882,6 +884,8 @@ export const or = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };
 
 export const as = {
@@ -1325,4 +1329,6 @@ export const as = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };

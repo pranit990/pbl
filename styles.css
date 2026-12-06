@@ -103,17 +103,20 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
-.neo-float-slow {
+.neo-float-slow,
+.float-slow {
   will-change: transform;
   animation: neo-bob-slow 8s ease-in-out infinite;
 }
 
-.neo-float-med {
+.neo-float-med,
+.float-medium {
   will-change: transform;
   animation: neo-bob-med 6.5s ease-in-out infinite;
 }
 
-.neo-float-alt {
+.neo-float-alt,
+.float-reverse {
   will-change: transform;
   animation: neo-bob-alt 9.5s ease-in-out infinite;
 }
@@ -170,8 +173,307 @@ h1, h2, h3, h4, .font-display {
   .blueprint-dots-layer,
   .neo-float-slow,
   .neo-float-med,
-  .neo-float-alt {
+  .neo-float-alt,
+  .float-slow,
+  .float-medium,
+  .float-reverse {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* ==========================================================================
+   Cyclie Dark Mode — Deep Dark Teal & Mint-Green Neo-Brutalist Theme
+   ========================================================================== */
+body,
+header,
+nav,
+aside,
+section,
+footer,
+.neo-card,
+.neo-btn,
+.neo-pill {
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 0.14s ease;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #071a1a !important;
+  color: #ecfdf5 !important;
+}
+
+/* Hero Section: Deep Dark Teal-to-Mint Gradient */
+html.dark .hero-turquoise {
+  background: linear-gradient(135deg, #0b2e2e 0%, #0f3d3a 100%) !important;
+  border-color: rgba(45, 212, 191, 0.55) !important;
+}
+
+/* Navbar, Header & Footer Surface: Dark Pine-Teal */
+html.dark header,
+html.dark .bg-mintNav,
+html.dark .bg-\[\#C2ECEF\] {
+  background-color: #0d2626 !important;
+}
+
+html.dark footer {
+  background-color: #0d2626 !important;
+  border-top: 2px solid rgba(45, 212, 191, 0.55);
+}
+
+/* Canvas & Alternating Section Backgrounds */
+html.dark .bg-offWhite,
+html.dark .bg-iceCyan,
+html.dark .bg-dashCyan,
+html.dark .bg-\[\#E6F9FA\],
+html.dark .bg-\[\#E0F7FA\],
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #071a1a !important;
+}
+
+html.dark section#our-solution,
+html.dark section#waste-sorter,
+html.dark section#pricing {
+  background-color: #092020 !important;
+}
+
+/* Elevated Cards, Modals & Containers */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .neo-card,
+html.dark #mobile-menu {
+  background-color: #113131 !important;
+}
+
+/* Sub-containers inside cards (#F8FAFC, #E6F9FA, #E0F7FA inside .neo-card or main card) */
+html.dark .neo-card .bg-offWhite,
+html.dark .neo-card .bg-iceCyan,
+html.dark .neo-card .bg-\[\#E6F9FA\],
+html.dark .neo-card .bg-\[\#E0F7FA\],
+html.dark .neo-card .bg-\[\#F8FAFC\],
+html.dark .bg-white .bg-\[\#E6F9FA\],
+html.dark .bg-white .bg-\[\#F8FAFC\],
+html.dark .bg-white .bg-offWhite {
+  background-color: #0c2525 !important;
+}
+
+/* Problem / Alert Tinted Cards */
+html.dark .bg-\[\#FFF1F2\],
+html.dark .bg-\[\#FFE4E6\],
+html.dark .bg-\[\#FEE2E2\] {
+  background-color: #26141a !important;
+}
+
+html.dark .bg-\[\#FCA5A5\],
+html.dark .bg-\[\#FECACA\] {
+  background-color: #7f1d1d !important;
+  color: #fee2e2 !important;
+}
+
+html.dark .bg-\[\#DCFCE7\] {
+  background-color: #0b352a !important;
+}
+
+/* Borders & Hard Offset Shadows */
+html.dark .border-ink,
+html.dark .border-\[\#1E293B\],
+html.dark .neo-card,
+html.dark .neo-btn,
+html.dark .neo-pill {
+  border-color: rgba(45, 212, 191, 0.58) !important;
+}
+
+html.dark .border-ink\/15,
+html.dark .border-ink\/20,
+html.dark .border-\[\#CBD5E1\] {
+  border-color: rgba(45, 212, 191, 0.25) !important;
+}
+
+html.dark .neo-card,
+html.dark [class*="shadow-[4px_4px_0px_#1E293B]"] {
+  box-shadow: 4px 4px 0px #020a0a !important;
+}
+
+html.dark .neo-card-press:hover {
+  box-shadow: 5px 5px 0px #020a0a !important;
+}
+
+html.dark .neo-btn,
+html.dark [class*="shadow-[3px_3px_0px_#1E293B]"] {
+  box-shadow: 3px 3px 0px #020a0a !important;
+}
+
+html.dark .neo-pill,
+html.dark [class*="shadow-[2px_2px_0px_#1E293B]"] {
+  box-shadow: 2px 2px 0px #020a0a !important;
+}
+
+html.dark [class*="shadow-[6px_6px_0px_#1E293B]"] {
+  box-shadow: 6px 6px 0px #020a0a !important;
+}
+
+/* Primary & Secondary Typography */
+html.dark .text-ink,
+html.dark .text-\[\#1E293B\],
+html.dark .text-\[\#0F172A\],
+html.dark .text-ink\/90 {
+  color: #ecfdf5 !important;
+}
+
+html.dark .text-ink\/85,
+html.dark .text-ink\/80,
+html.dark .text-ink\/75,
+html.dark .text-ink\/70,
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#475569\],
+html.dark .text-\[\#64748B\] {
+  color: #99c2bc !important;
+}
+
+/* Bright Warm Yellow & Coral Accents Keep Dark Ink Text (#071A1A) */
+html.dark .bg-pastelYellow,
+html.dark .bg-softYellow,
+html.dark .bg-\[\#FDE68A\],
+html.dark .bg-\[\#FEF08A\],
+html.dark .bg-\[\#FDE047\],
+html.dark .bg-\[\#FACC15\] {
+  background-color: #fde047 !important;
+  color: #071a1a !important;
+}
+
+html.dark .bg-coralPeach,
+html.dark .bg-coralHover,
+html.dark .bg-\[\#FDBA74\],
+html.dark .bg-\[\#FB923C\],
+html.dark .bg-\[\#F59E6C\] {
+  background-color: #fb923c !important;
+  color: #071a1a !important;
+}
+
+html.dark .yellow-coral-grad,
+html.dark .from-\[\#FDE047\].to-\[\#FB923C\] {
+  background: linear-gradient(90deg, #fde047 0%, #fb923c 100%) !important;
+  color: #071a1a !important;
+}
+
+html.dark :is(
+  .bg-pastelYellow,
+  .bg-softYellow,
+  .bg-\[\#FDE68A\],
+  .bg-\[\#FEF08A\],
+  .bg-\[\#FDE047\],
+  .bg-\[\#FACC15\],
+  .bg-coralPeach,
+  .bg-coralHover,
+  .bg-\[\#FDBA74\],
+  .bg-\[\#FB923C\],
+  .bg-\[\#F59E6C\],
+  .yellow-coral-grad
+) :is(span, p, h1, h2, h3, strong, li, svg, i, .text-ink, .text-\[\#1E293B\], .text-ink\/85, .text-\[\#334155\]) {
+  color: #071a1a !important;
+}
+
+/* Exception: icon chip with .bg-white inside a yellow/coral card gets #071A1A dark circle/box with #FDE047 icon */
+html.dark :is(.bg-pastelYellow, .bg-softYellow, .bg-coralPeach, .bg-\[\#FDE68A\], .bg-\[\#FDBA74\]) .bg-white {
+  background-color: #071a1a !important;
+  border-color: #071a1a !important;
+  color: #fde047 !important;
+}
+
+html.dark :is(.bg-pastelYellow, .bg-softYellow, .bg-coralPeach, .bg-\[\#FDE68A\], .bg-\[\#FDBA74\]) .bg-white :is(svg, i) {
+  color: #fde047 !important;
+}
+
+/* Inputs & Interactive Hovers */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #071a1a !important;
+  color: #ecfdf5 !important;
+  border-color: rgba(45, 212, 191, 0.58) !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  background-color: #0f3332 !important;
+  border-color: #fde047 !important;
+  color: #ecfdf5 !important;
+}
+
+html.dark .hover\:bg-softYellow:hover,
+html.dark .hover\:bg-pastelYellow:hover,
+html.dark .hover\:bg-\[\#FDE68A\]:hover,
+html.dark .hover\:bg-\[\#FEF08A\]:hover {
+  background-color: #fde047 !important;
+  color: #071a1a !important;
+}
+
+html.dark .hover\:bg-coralHover:hover,
+html.dark .hover\:bg-\[\#FB923C\]:hover {
+  background-color: #f59e6c !important;
+  color: #071a1a !important;
+}
+
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-iceCyan:hover,
+html.dark .hover\:bg-\[\#E6F9FA\]:hover,
+html.dark .hover\:bg-\[\#F1F5F9\]:hover {
+  background-color: #164242 !important;
+  color: #ecfdf5 !important;
+}
+
+html.dark .bg-pastelYellow\/60,
+html.dark .bg-softYellow\/40,
+html.dark .bg-coralPeach\/40 {
+  background-color: rgba(45, 212, 191, 0.14) !important;
+}
+
+/* Dark Mode Blueprint Dot-Grid & Floating Background SVGs */
+html.dark .blueprint-dots-layer {
+  opacity: 0.16 !important;
+  background-image: radial-gradient(#2dd4bf 1.35px, transparent 1.35px) !important;
+}
+
+html.dark :is(.neo-float-slow, .neo-float-med, .neo-float-alt, .float-slow, .float-medium, .float-reverse) {
+  opacity: 0.16 !important;
+}
+
+html.dark :is(.neo-float-slow, .neo-float-med, .neo-float-alt, .float-slow, .float-medium, .float-reverse) [stroke="#1E293B"] {
+  stroke: #2dd4bf !important;
+}
+
+html.dark :is(.neo-float-slow, .neo-float-med, .neo-float-alt, .float-slow, .float-medium, .float-reverse) [fill="#FFFFFF"] {
+  fill: rgba(45, 212, 191, 0.32) !important;
+}
+
+html.dark :is(.neo-float-slow, .neo-float-med, .neo-float-alt, .float-slow, .float-medium, .float-reverse) [fill="#FDE68A"] {
+  fill: rgba(253, 224, 71, 0.4) !important;
+}
+
+html.dark :is(.neo-float-slow, .neo-float-med, .neo-float-alt, .float-slow, .float-medium, .float-reverse) [fill="#FDBA74"] {
+  fill: rgba(251, 146, 60, 0.38) !important;
+}
+
+html.dark [data-theme-toggle] {
+  background-color: #113131 !important;
+  border-color: #2dd4bf !important;
+  color: #fde047 !important;
+  box-shadow: 3px 3px 0px #020a0a !important;
+}
+
+html.dark [data-theme-toggle]:hover,
+html.dark [data-theme-toggle]:focus-visible {
+  background-color: #164242 !important;
+  border-color: #fde047 !important;
+  color: #fde047 !important;
+}
+
+html.dark [data-theme-toggle] [data-theme-icon="sun"],
+html.dark [data-theme-toggle]:hover [data-theme-icon="sun"] {
+  color: #fde047 !important;
+  stroke: #fde047 !important;
 }

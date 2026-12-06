@@ -8,6 +8,7 @@
     color: #1e293b;
     background-color: #e6f9fa;
     min-height: 100vh;
+    transition: background-color 300ms ease, color 300ms ease;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -17,19 +18,19 @@
 
 @layer components {
   .pop-card {
-    @apply rounded-2xl border-2 border-[#1E293B] bg-white shadow-[4px_4px_0px_#1E293B] transition-all duration-150;
+    @apply rounded-2xl border-2 border-[#1E293B] bg-white shadow-[4px_4px_0px_#1E293B] transition-all duration-300;
   }
 
   .pop-card-hover {
-    @apply rounded-2xl border-2 border-[#1E293B] bg-white shadow-[4px_4px_0px_#1E293B] transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_#1E293B];
+    @apply rounded-2xl border-2 border-[#1E293B] bg-white shadow-[4px_4px_0px_#1E293B] transition-all duration-300 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_#1E293B];
   }
 
   .pop-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#1E293B] font-bold text-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_#1E293B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#1E293B] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#1E293B] font-bold text-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-all duration-300 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_#1E293B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#1E293B] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .pop-input {
-    @apply w-full rounded-xl border-2 border-[#1E293B] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1E293B] placeholder:text-[#64748B] shadow-[2px_2px_0px_#1E293B] focus:bg-[#FEF9C3] focus:outline-none;
+    @apply w-full rounded-xl border-2 border-[#1E293B] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1E293B] placeholder:text-[#64748B] shadow-[2px_2px_0px_#1E293B] transition-colors duration-300 focus:bg-[#FEF9C3] focus:outline-none;
   }
 }
 
@@ -125,4 +126,320 @@
     box-shadow: none !important;
     border: 2px solid #1e293b !important;
   }
+}
+
+/* ==========================================================================
+   Dashboard Dark Mode — Deep Dark Teal & Mint-Green Neo-Brutalist Theme
+   ========================================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #071a1a;
+  color: #ecfdf5;
+}
+
+/* Canvas & Alternate Teal Backgrounds */
+html.dark .bg-\[\#E6F9FA\],
+html.dark .bg-\[\#E0F7FA\] {
+  background-color: #071a1a;
+}
+
+/* Sidebar, Header, Mobile BottomNav */
+html.dark .bg-\[\#C2ECEF\],
+html.dark .bg-\[\#CCFBF1\] {
+  background-color: #0d2626;
+}
+
+/* Elevated Cards, Drawers & Dropdowns */
+html.dark .bg-white,
+html.dark .pop-card,
+html.dark .pop-card-hover {
+  background-color: #113131;
+}
+
+/* Nested chips/tables/wells inside elevated cards */
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#F1F5F9\],
+html.dark .bg-\[\#E2E8F0\],
+html.dark .pop-card .bg-\[\#E6F9FA\],
+html.dark .pop-card .bg-\[\#E0F7FA\],
+html.dark .pop-card-hover .bg-\[\#E6F9FA\],
+html.dark .bg-white .bg-\[\#E6F9FA\],
+html.dark .bg-white .bg-\[\#E0F7FA\],
+html.dark .bg-white .bg-\[\#F8FAFC\] {
+  background-color: #0c2525;
+}
+
+/* Role Gradient Section Hero Banners */
+html.dark .bg-gradient-to-br.from-\[\#FFFFFF\],
+html.dark .bg-gradient-to-r.from-\[\#FFFFFF\] {
+  --tw-gradient-from: #0d2c2b !important;
+  --tw-gradient-via: #113131 !important;
+  --tw-gradient-to: #153b38 !important;
+  background-image: linear-gradient(135deg, #0d2c2b 0%, #113131 60%, #153b38 100%) !important;
+}
+
+/* Success / Green Tints */
+html.dark .bg-\[\#DCFCE7\],
+html.dark .bg-\[\#ECFDF5\] {
+  background-color: #0b352a;
+}
+
+/* Alert / Error / Problem Tints */
+html.dark .bg-\[\#FFF1F2\],
+html.dark .bg-\[\#FFE4E6\],
+html.dark .bg-\[\#FEE2E2\] {
+  background-color: #2d1219;
+}
+
+html.dark .bg-\[\#FCA5A5\],
+html.dark .bg-\[\#FECACA\] {
+  background-color: #7f1d1d;
+  color: #fee2e2;
+}
+
+html.dark .bg-\[\#FDE68A\]\/55 {
+  background-color: rgba(253, 224, 71, 0.14);
+}
+
+/* Progress track bars */
+html.dark .overflow-hidden.rounded-full.bg-\[\#E6F9FA\] {
+  background-color: #071a1a;
+}
+
+/* Borders & Hard Offset Shadows */
+html.dark .border-\[\#1E293B\] {
+  border-color: rgba(45, 212, 191, 0.58);
+}
+
+html.dark .border-\[\#1E293B\]\/15,
+html.dark .border-\[\#1E293B\]\/20,
+html.dark .border-\[\#94A3B8\],
+html.dark .border-\[\#CBD5E1\],
+html.dark .border-\[\#E2E8F0\],
+html.dark .divide-\[\#E2E8F0\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(45, 212, 191, 0.25);
+}
+
+html.dark .pop-card,
+html.dark .pop-card-hover,
+html.dark [class*="shadow-[4px_4px_0px_#1E293B]"] {
+  box-shadow: 4px 4px 0px #020a0a;
+}
+
+html.dark .pop-card-hover:hover,
+html.dark [class*="shadow-[5px_5px_0px_#1E293B]"] {
+  box-shadow: 5px 5px 0px #020a0a;
+}
+
+html.dark .pop-btn,
+html.dark [class*="shadow-[3px_3px_0px_#1E293B]"] {
+  box-shadow: 3px 3px 0px #020a0a;
+}
+
+html.dark [class*="shadow-[2px_2px_0px_#1E293B]"] {
+  box-shadow: 2px 2px 0px #020a0a;
+}
+
+html.dark [class*="shadow-[6px_6px_0px_#1E293B]"] {
+  box-shadow: 6px 6px 0px #020a0a;
+}
+
+html.dark [class*="shadow-[-6px_0px_0px_#1E293B]"] {
+  box-shadow: -6px 0px 0px #020a0a;
+}
+
+/* Typography Hierarchy */
+html.dark .text-\[\#1E293B\],
+html.dark .text-\[\#0F172A\] {
+  color: #ecfdf5;
+}
+
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#475569\],
+html.dark .text-\[\#64748B\],
+html.dark .text-\[\#1E293B\]\/80,
+html.dark .text-\[\#1E293B\]\/85,
+html.dark .text-\[\#1E293B\]\/75,
+html.dark .text-\[\#1E293B\]\/65 {
+  color: #99c2bc;
+}
+
+html.dark .text-\[\#0E7490\],
+html.dark .text-\[\#15803D\],
+html.dark .text-\[\#065F46\],
+html.dark .text-\[\#10B981\] {
+  color: #2dd4bf;
+}
+
+/* Warm Yellow & Coral Accents KEEP Crisp Dark Ink Text (#071A1A) */
+html.dark .bg-\[\#FDE68A\],
+html.dark .bg-\[\#FEF08A\],
+html.dark .bg-\[\#FDE047\],
+html.dark .bg-\[\#FACC15\],
+html.dark .bg-\[\#FEF9C3\] {
+  background-color: #fde047;
+  color: #071a1a;
+}
+
+html.dark .bg-\[\#FDBA74\],
+html.dark .bg-\[\#FB923C\],
+html.dark .bg-\[\#F59E6C\],
+html.dark .bg-\[\#FFEDD5\] {
+  background-color: #fb923c;
+  color: #071a1a;
+}
+
+html.dark .bg-\[\#2AC3C8\],
+html.dark .bg-\[\#0891B2\] {
+  background-color: #2dd4bf;
+  color: #071a1a;
+}
+
+html.dark :is(
+  .bg-\[\#FDE68A\],
+  .bg-\[\#FEF08A\],
+  .bg-\[\#FDE047\],
+  .bg-\[\#FACC15\],
+  .bg-\[\#FEF9C3\],
+  .bg-\[\#FDBA74\],
+  .bg-\[\#FB923C\],
+  .bg-\[\#F59E6C\],
+  .bg-\[\#FFEDD5\],
+  .bg-\[\#2AC3C8\]
+),
+html.dark :is(
+  .bg-\[\#FDE68A\],
+  .bg-\[\#FEF08A\],
+  .bg-\[\#FDE047\],
+  .bg-\[\#FACC15\],
+  .bg-\[\#FEF9C3\],
+  .bg-\[\#FDBA74\],
+  .bg-\[\#FB923C\],
+  .bg-\[\#F59E6C\],
+  .bg-\[\#FFEDD5\],
+  .bg-\[\#2AC3C8\]
+) :is(span, p, div, h1, h2, h3, strong, li, svg) {
+  color: #071a1a;
+}
+
+/* Nested icon boxes inside Yellow/Coral KPI cards turn deep dark teal with glowing yellow icon */
+html.dark :is(.bg-\[\#FDE68A\], .bg-\[\#FEF08A\], .bg-\[\#FDE047\], .bg-\[\#FDBA74\], .bg-\[\#FB923C\]) .bg-white,
+html.dark :is(.bg-\[\#FDE68A\], .bg-\[\#FEF08A\], .bg-\[\#FDE047\], .bg-\[\#FDBA74\], .bg-\[\#FB923C\]) .bg-white :is(span, svg) {
+  background-color: #071a1a;
+  border-color: #071a1a;
+  color: #fde047;
+}
+
+/* Inputs, Selects & Focus States */
+html.dark .pop-input,
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #071a1a;
+  color: #ecfdf5;
+  border-color: rgba(45, 212, 191, 0.58);
+}
+
+html.dark .pop-input::placeholder,
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #99c2bc;
+}
+
+html.dark .pop-input:focus,
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  background-color: #0f3332;
+  border-color: #fde047;
+  color: #ecfdf5;
+}
+
+/* Hover States */
+html.dark .hover\:bg-\[\#FDE68A\]:hover,
+html.dark .hover\:bg-\[\#FEF08A\]:hover,
+html.dark .hover\:bg-\[\#FEF9C3\]:hover,
+html.dark .hover\:bg-\[\#FACC15\]:hover {
+  background-color: #fde047;
+  color: #071a1a;
+}
+
+html.dark .hover\:bg-\[\#FDE68A\]:hover *,
+html.dark .hover\:bg-\[\#FEF08A\]:hover * {
+  color: #071a1a;
+}
+
+html.dark .hover\:bg-\[\#FB923C\]:hover,
+html.dark .hover\:bg-\[\#F59E6C\]:hover {
+  background-color: #f59e6c;
+  color: #071a1a;
+}
+
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-white\/70:hover,
+html.dark .hover\:bg-\[\#E6F9FA\]:hover,
+html.dark .hover\:bg-\[\#E0F7FA\]:hover,
+html.dark .hover\:bg-\[\#C2ECEF\]:hover,
+html.dark .hover\:bg-\[\#F8FAFC\]:hover {
+  background-color: #164242;
+  color: #ecfdf5;
+}
+
+html.dark .hover\:bg-\[\#2AC3C8\]:hover {
+  background-color: #2dd4bf;
+  color: #071a1a;
+}
+
+html.dark .hover\:bg-\[\#FFE4E6\]:hover {
+  background-color: #4c1d28;
+  color: #fecdd3;
+}
+
+/* Dashboard Background Animations in Dark Mode */
+html.dark .dash-dots-layer {
+  opacity: 0.16;
+  background-image: radial-gradient(#2dd4bf 1.35px, transparent 1.35px);
+}
+
+html.dark :is(.dash-float-a, .dash-float-b) {
+  opacity: 0.17;
+}
+
+html.dark :is(.dash-float-a, .dash-float-b) [stroke="#1E293B"] {
+  stroke: #2dd4bf;
+}
+
+html.dark :is(.dash-float-a, .dash-float-b) [fill="#14B8A6"] {
+  fill: rgba(45, 212, 191, 0.35);
+}
+
+html.dark :is(.dash-float-a, .dash-float-b) :is([fill="#FACC15"], [fill="#FDE68A"]) {
+  fill: rgba(253, 224, 71, 0.38);
+}
+
+html.dark :is(.dash-float-a, .dash-float-b) [fill="#FDBA74"] {
+  fill: rgba(251, 146, 60, 0.38);
+}
+
+html.dark [data-testid="theme-toggle-btn"] {
+  background-color: #113131;
+  border-color: #2dd4bf;
+  color: #fde047;
+  box-shadow: 3px 3px 0px #020a0a;
+}
+
+html.dark [data-testid="theme-toggle-btn"]:hover,
+html.dark [data-testid="theme-toggle-btn"]:focus-visible {
+  background-color: #164242;
+  border-color: #fde047;
+  color: #fde047;
+}
+
+html.dark [data-testid="theme-toggle-btn"] svg,
+html.dark [data-testid="theme-toggle-btn"]:hover svg {
+  color: #fde047;
+  stroke: #fde047;
 }

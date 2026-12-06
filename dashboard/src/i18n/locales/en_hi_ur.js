@@ -439,6 +439,8 @@ export const en = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };
 
 export const hi = {
@@ -882,6 +884,8 @@ export const hi = {
   "earn.itemCatLabel": "श्रेणी",
   "earn.priceInrLabel": "अनुमानित मूल्य",
   "earn.howUsedLabel": "उपयोग विधि",
+  "theme.switchDark": "डार्क मोड चालू करें",
+  "theme.switchLight": "लाइट मोड चालू करें",
 };
 
 export const ur = {
@@ -1325,4 +1329,6 @@ export const ur = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };

@@ -439,6 +439,8 @@ export const kn = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };
 
 export const ml = {
@@ -882,4 +884,6 @@ export const ml = {
   "earn.itemCatLabel": "Category",
   "earn.priceInrLabel": "Estimated Value",
   "earn.howUsedLabel": "How It Is Used",
+  "theme.switchDark": "Switch to Dark Mode",
+  "theme.switchLight": "Switch to Light Mode",
 };

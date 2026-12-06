@@ -16,6 +16,7 @@ import {
 import { Award, Building2, Hammer, Leaf, Recycle, TrendingUp, Trees, Users } from 'lucide-react';
 import AnimatedNumber from '../components/AnimatedNumber';
 import { CATEGORY_META } from '../data/seedData';
+import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { formatINR } from '../utils/wasteMath';
 
@@ -61,6 +62,7 @@ export default function OverviewModule({
   onNavigate,
 }) {
   const { t } = useLanguage();
+  const { isDark } = useTheme();
   const [rangeDays, setRangeDays] = useState(14);
   const [chartType, setChartType] = useState('bar');
 
@@ -277,12 +279,12 @@ export default function OverviewModule({
               </span>
               <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
                 <svg className="h-12 w-12 -rotate-90" viewBox="0 0 60 60">
-                  <circle cx="30" cy="30" r={ringRadius} stroke="#E0F7FA" strokeWidth="7" fill="none" />
+                  <circle cx="30" cy="30" r={ringRadius} stroke={isDark ? '#134E4A' : '#E0F7FA'} strokeWidth="7" fill="none" />
                   <circle
                     cx="30"
                     cy="30"
                     r={ringRadius}
-                    stroke="#14B8A6"
+                    stroke={isDark ? '#2DD4BF' : '#14B8A6'}
                     strokeWidth="7"
                     strokeLinecap="round"
                     fill="none"
@@ -372,25 +374,25 @@ export default function OverviewModule({
             <ResponsiveContainer width="100%" height="100%">
               {chartType === 'bar' ? (
                 <BarChart data={chartData} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#CBD5E1" />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fontWeight: 600, fill: '#1E293B' }} />
-                  <YAxis tick={{ fontSize: 11, fontWeight: 600, fill: '#1E293B' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={isDark ? 'rgba(45, 212, 191, 0.2)' : '#CBD5E1'} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fontWeight: 600, fill: isDark ? '#99C2BC' : '#1E293B' }} />
+                  <YAxis tick={{ fontSize: 11, fontWeight: 600, fill: isDark ? '#99C2BC' : '#1E293B' }} />
                   <Tooltip content={<ChartTooltip />} />
-                  <Bar dataKey="dry" name={t('dash.catDry')} stackId="a" fill="#14B8A6" stroke="#1E293B" strokeWidth={1.5} />
-                  <Bar dataKey="wet" name={t('dash.catWet')} stackId="a" fill="#FACC15" stroke="#1E293B" strokeWidth={1.5} />
-                  <Bar dataKey="rdf" name={t('dash.catPackaging')} stackId="a" fill="#FB923C" stroke="#1E293B" strokeWidth={1.5} />
-                  <Bar dataKey="mixed" name={t('dash.catMixed')} stackId="a" fill="#1E293B" stroke="#1E293B" strokeWidth={1.5} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="dry" name={t('dash.catDry')} stackId="a" fill="#14B8A6" stroke={isDark ? '#071A1A' : '#1E293B'} strokeWidth={1.5} />
+                  <Bar dataKey="wet" name={t('dash.catWet')} stackId="a" fill="#FACC15" stroke={isDark ? '#071A1A' : '#1E293B'} strokeWidth={1.5} />
+                  <Bar dataKey="rdf" name={t('dash.catPackaging')} stackId="a" fill="#FB923C" stroke={isDark ? '#071A1A' : '#1E293B'} strokeWidth={1.5} />
+                  <Bar dataKey="mixed" name={t('dash.catMixed')} stackId="a" fill={isDark ? '#64748B' : '#1E293B'} stroke={isDark ? '#071A1A' : '#1E293B'} strokeWidth={1.5} radius={[4, 4, 0, 0]} />
                 </BarChart>
               ) : (
                 <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#CBD5E1" />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fontWeight: 600, fill: '#1E293B' }} />
-                  <YAxis tick={{ fontSize: 11, fontWeight: 600, fill: '#1E293B' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={isDark ? 'rgba(45, 212, 191, 0.2)' : '#CBD5E1'} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fontWeight: 600, fill: isDark ? '#99C2BC' : '#1E293B' }} />
+                  <YAxis tick={{ fontSize: 11, fontWeight: 600, fill: isDark ? '#99C2BC' : '#1E293B' }} />
                   <Tooltip content={<ChartTooltip />} />
-                  <Area type="monotone" dataKey="dry" name={t('dash.catDry')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#14B8A6" fillOpacity={0.85} />
-                  <Area type="monotone" dataKey="wet" name={t('dash.catWet')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#FACC15" fillOpacity={0.85} />
-                  <Area type="monotone" dataKey="rdf" name={t('dash.catPackaging')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#FB923C" fillOpacity={0.85} />
-                  <Area type="monotone" dataKey="mixed" name={t('dash.catMixed')} stackId="1" stroke="#1E293B" strokeWidth={2} fill="#1E293B" fillOpacity={0.8} />
+                  <Area type="monotone" dataKey="dry" name={t('dash.catDry')} stackId="1" stroke={isDark ? '#2DD4BF' : '#1E293B'} strokeWidth={2} fill="#14B8A6" fillOpacity={0.85} />
+                  <Area type="monotone" dataKey="wet" name={t('dash.catWet')} stackId="1" stroke={isDark ? '#FDE047' : '#1E293B'} strokeWidth={2} fill="#FACC15" fillOpacity={0.85} />
+                  <Area type="monotone" dataKey="rdf" name={t('dash.catPackaging')} stackId="1" stroke={isDark ? '#FB923C' : '#1E293B'} strokeWidth={2} fill="#FB923C" fillOpacity={0.85} />
+                  <Area type="monotone" dataKey="mixed" name={t('dash.catMixed')} stackId="1" stroke={isDark ? '#94A3B8' : '#1E293B'} strokeWidth={2} fill={isDark ? '#64748B' : '#1E293B'} fillOpacity={0.8} />
                 </AreaChart>
               )}
             </ResponsiveContainer>
@@ -417,7 +419,7 @@ export default function OverviewModule({
                   innerRadius={56}
                   outerRadius={84}
                   paddingAngle={3}
-                  stroke="#1E293B"
+                  stroke={isDark ? '#071A1A' : '#1E293B'}
                   strokeWidth={2}
                 >
                   {localizedComp.map((entry) => (

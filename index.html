@@ -15,6 +15,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -36,6 +37,7 @@
       },
     };
   </script>
+  <script src="/theme.js"></script>
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -45,8 +47,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/dashboard/dist/widgets/landing-widgets.css?v=pwa1" />
-  <link rel="stylesheet" href="/styles.css?v=pwa1" />
+  <link rel="stylesheet" href="/dashboard/dist/widgets/landing-widgets.css?v=dark1" />
+  <link rel="stylesheet" href="/styles.css?v=dark1" />
   <script src="/pwa-register.js" defer></script>
 </head>
 <body class="bg-offWhite text-ink antialiased selection:bg-[#FDE68A] selection:text-[#1E293B]">
@@ -74,8 +76,26 @@
         <a href="#faq" class="rounded-full px-3 py-1 text-xs font-bold text-ink transition hover:bg-softYellow">FAQ</a>
       </nav>
 
-      <!-- Right Controls: Language Switcher + Warm Yellow Dashboard + Auth -->
+      <!-- Right Controls: Theme Toggle + Language Switcher + Warm Yellow Dashboard + Auth -->
       <div class="hidden shrink-0 items-center gap-2.5 whitespace-nowrap lg:flex">
+        <button
+          type="button"
+          id="theme-toggle-desktop"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to Dark Mode"
+          title="Switch to Dark Mode"
+          class="neo-btn inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white text-ink shadow-[3px_3px_0px_#1E293B] hover:bg-softYellow"
+        >
+          <svg data-theme-icon="sun" class="hidden h-4 w-4 text-[#FDE047]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+          </svg>
+          <svg data-theme-icon="moon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
         <div id="landing-lang-root"></div>
 
         <a href="/dashboard/dist/" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-pastelYellow px-4 py-1.5 text-xs font-extrabold text-ink shadow-[3px_3px_0px_#1E293B]">
@@ -124,11 +144,31 @@
         </div>
       </div>
 
-      <!-- Mobile/Tablet Hamburger Button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex items-center justify-center rounded-xl bg-white p-2 text-ink lg:hidden">
-        <i data-lucide="menu" id="menu-icon-open" class="h-5 w-5"></i>
-        <i data-lucide="x" id="menu-icon-close" class="hidden h-5 w-5"></i>
-      </button>
+      <!-- Mobile/Tablet Theme + Hamburger Controls -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <button
+          type="button"
+          id="theme-toggle-mobile-bar"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to Dark Mode"
+          title="Switch to Dark Mode"
+          class="neo-btn inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[3px_3px_0px_#1E293B]"
+        >
+          <svg data-theme-icon="sun" class="hidden h-4 w-4 text-[#FDE047]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+          </svg>
+          <svg data-theme-icon="moon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="neo-btn border-2 border-ink shadow-[3px_3px_0px_#1E293B] inline-flex items-center justify-center rounded-xl bg-white p-2 text-ink">
+          <i data-lucide="menu" id="menu-icon-open" class="h-5 w-5"></i>
+          <i data-lucide="x" id="menu-icon-close" class="hidden h-5 w-5"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile/Tablet Drawer -->
@@ -143,8 +183,24 @@
         <a href="/dashboard/dist/" data-i18n="nav.dashboard" class="mobile-nav-link rounded-xl border-2 border-ink bg-pastelYellow px-3 py-2.5 text-base font-extrabold text-ink shadow-[2px_2px_0px_#1E293B]">Dashboard</a>
       </nav>
 
-      <div class="mt-4 border-t-2 border-ink/15 pt-4">
+      <div class="mt-4 flex items-center justify-between gap-3 border-t-2 border-ink/15 pt-4">
         <div id="landing-lang-mobile-root"></div>
+        <button
+          type="button"
+          id="theme-toggle-mobile"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to Dark Mode"
+          class="neo-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-[2px_2px_0px_#1E293B]"
+        >
+          <svg data-theme-icon="sun" class="hidden h-4 w-4 text-[#FDE047]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+          </svg>
+          <svg data-theme-icon="moon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
       </div>
 
       <!-- Mobile Logged-Out Auth -->
@@ -1098,7 +1154,7 @@
   ========================================================== -->
   <div id="toast-container" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
-  <script src="/app.js?v=pwa1"></script>
-  <script type="module" src="/dashboard/dist/widgets/landing-widgets.js?v=pwa1"></script>
+  <script src="/app.js?v=dark1"></script>
+  <script type="module" src="/dashboard/dist/widgets/landing-widgets.js?v=dark1"></script>
 </body>
 </html>
